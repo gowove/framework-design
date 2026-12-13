@@ -6,11 +6,14 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 - Philosophy, architecture, the three contracts and the first decisions written down
 - Testing strategy, performance budgets and the test projects described
 - Name decided
+- GitHub organization created under that name, and this repository moved into it
 - Open questions in RFC 0001 answered, or deliberately postponed
 
 **Done when:** someone who wasn't part of the discussions can read this repository and explain the project back.
 
 ## Phase 1: Tests, contract and engine
+Starts once the name and the organization exist, because the repositories' names become import paths.
+
 1. **Test setup first:**
    - CI that runs unit tests with the race detector, fuzz tests, end-to-end tests and benchmarks
    - The reference app's shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists

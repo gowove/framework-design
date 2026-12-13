@@ -12,7 +12,8 @@ Open an issue with the **Open question** template. Questions that need a real di
 ## Proposing a change
 1. Copy the outline in [rfcs/README.md](rfcs/README.md) into `rfcs/NNNN-short-title.md`.
 2. Open a pull request. The pull request template has the same sections.
-3. Discussion happens on the pull request.
+3. Discussion happens on the pull request, and anyone may comment.
+4. For now, Sebastian Johansson (SebbeJohansson on GitHub) approves or rejects every RFC (see [decision 0009](decisions/0009-code-home-and-reviews.md)).
 
 ## Recording a decision
 When an RFC is settled, copy [decisions/0000-template.md](decisions/0000-template.md) into a new numbered file, and mark the RFC as accepted or rejected.

@@ -34,4 +34,4 @@ A running list of questions that need answers before or during phase 1. Each que
 ## Project
 - Name (see decision 0005) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))
 - License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19))
-- Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20))
+- Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20)) **Answered:** a GitHub organization named after the framework, with plain GitHub import paths; this repository stays separate; Sebastian Johansson reviews RFCs for now. See [decision 0009](../decisions/0009-code-home-and-reviews.md).
