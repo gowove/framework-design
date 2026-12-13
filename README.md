@@ -1,10 +1,10 @@
-# Framework design (working title)
+# Wove: framework design
 
 Design documents for a Go web framework that is **spiritually similar to Nuxt**: strong conventions, full-stack, type-safe, and simple to deploy. It is not a port of Nuxt.
 
 This repository holds writing only: philosophy, architecture, contracts, decisions, RFCs, reviews, the roadmap, the testing strategy, the glossary and research. Code lives elsewhere, starting in phase 1 with the contracts as drafts (see [decision 0030](decisions/0030-contract-lifecycle.md)).
 
-> **Name:** not decided yet. See [decisions/0005-naming.md](decisions/0005-naming.md). Until then, these documents refer to the parts by their role: *the framework*, *the engine*, *the contract*, *adapters*.
+> **Name:** the framework is called **Wove** (see [decisions/0005-naming.md](decisions/0005-naming.md)). It lives in the GitHub organization [`gowove`](https://github.com/gowove), and its Go module is `github.com/gowove/wove`. Only the framework has a name: these documents refer to the other parts by their role, *the engine*, *the contract* and *adapters*.
 
 ## In one paragraph
 

@@ -1,10 +1,9 @@
 # 0005: Naming
 
-**Status:** proposed
+**Status:** accepted
 **Date:** 2026-12-13
-**Answers:** issue #18, not decided yet
-
-> This record is a proposal, so it has no Decision or Consequences sections yet. They are added when #18 is decided.
+**Answers:** issue #18, through [RFC 0005](../rfcs/0005-name.md)
+**Related:** decisions 0004 and 0009
 
 ## Context
 The framework is inspired by Nuxt, which was itself inspired by Next.js (the name is widely read as a play on "Next"). Using "nuxt" in our name would be a mistake:
@@ -14,6 +13,28 @@ The framework is inspired by Nuxt, which was itself inspired by Next.js (the nam
 
 There are four parts to name: the **framework**, the **engine**, the **contract** and the **adapters** (used as a prefix, for example `x-vue`, `x-live`).
 
+## Decision
+- **The framework is called Wove.** It is a plain English word, the past tense of *weave*: server and client woven together.
+- **Only the framework gets a name.** The engine, the contract and the adapters are named by role, as Go packages: `.../engine`, `.../contract`, `.../adapter/vue`. The engine can get a name of its own if it is ever used without Wove, the way Nitro left Nuxt ("Loom" is noted as an idea).
+- **The GitHub organization is `gowove`,** because the bare name `wove` isn't available. The framework's repository and Go module is **`github.com/gowove/wove`**, so users write `wove.New()`. Other repositories are named by role: `gowove/docs`, `gowove/examples`, `gowove/testapps`, and this design repository once moved.
+- **The engine stays at `github.com/gowove/wove/engine`,** also when it becomes its own Go module in phase 4 (a nested module in the same repository), so no import path changes.
+- **The npm organization is `@gowove`,** for the Vue adapter's JavaScript packages from phase 2 (for example `@gowove/vue`).
+- **No domain for now.** Import paths stay on GitHub (decision 0009), and the docs can be served from GitHub Pages.
+- **Spelling:** `wove` in code and the CLI (`wove dev`), *Wove* in prose.
+
+## Why
+- Wove is easy to say and spell in English and Swedish, and it hints at what the framework does.
+- Its image fits the design: Go and the view layer woven together through a contract.
+- No Go module uses the name, and a first trademark search found no mark for developer tools or web frameworks.
+- None of the original candidates worked out. Byggo didn't land, Gogard sounds like "go guard", and Vove, the runner-up, can be read as *vovve* (dog) in Swedish. See [RFC 0005](../rfcs/0005-name.md) for all the rounds.
+
+## Consequences
+- Phase 1 can start: the organization exists, and the import paths are known.
+- "wove" is a common word, so searches need "wove go" or "gowove" at first.
+- The unscoped npm package `wove` belongs to someone else. This doesn't matter, since every package is published under `@gowove`.
+- **Trademark follow-ups:** EUIPO, PRV and the goods of US serial 99774574 are still unchecked. Live "Wove" marks in the software classes cover other markets (Pershing's wealth-management platform among them). If a real conflict turns up, a new RFC changes the name before any code is published.
+- The five-person test wasn't run. It matters less for a plain English word than for a coined one.
+
 ## What a good name needs
 - **Describes its role**, the way "Nitro" says "a speed boost for the server"
 - Short and easy to say in both Swedish and English
@@ -21,7 +42,7 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 - Free on GitHub and on Go's package index, with no trademark problems
 - Not confusable with an existing framework or tool
 
-## Proposal
+## Earlier proposal (not chosen)
 
 | Part | Name | Origin |
 |---|---|---|
@@ -32,13 +53,13 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 
 **Alternative framework name: Gogard.** Go + *gard* (a yard or realm, as in Asgard and Midgard): "the realm of Go". "Go" sits at the start, so it needs no styling to be seen. It may sound slightly "fantasy".
 
-### Styling Byggo
+### Styling Byggo (not chosen)
 - **Logo:** *bygg* and *go* share the same "g", so both words stay whole. Tagline: **"Bygg. Go."** ("Build. Go.").
 - **Don't** split it as byg**go**: "byg" isn't Swedish (in Danish it means "barley", or "build!").
 - **Code:** always lowercase (`byggo`, `kerno`, `ting`, `vy-vue`). **Prose:** capitalised.
 - Avoid Go's official logo and exact brand blue, and Vue's V-shaped logo.
 
-### Known concerns about Byggo
+### Known concerns about Byggo (not chosen)
 - In Swedish, an "-o" ending often makes a slangy nickname for a person (*fyllo*, *pucko*), so *Byggo* can sound like a joking name for a builder.
 - Pronunciation varies: "BIG-go" (English), "BÜG-go" (Swedish), sometimes "BYE-go".
 - An "-go" ending alone doesn't say "Go" (compare Django and Mongo), so a description such as "a full-stack framework for Go" helps.
@@ -110,7 +131,5 @@ These could be mixed across families if one family doesn't work as a whole.
 | Argo, Cargo, Hugo, Nesto, Domo | Well-known projects or companies |
 
 ## Next steps
-1. Run the five-person test on Byggo and Gogard.
-2. Check availability for Byggo, Gogard, Kerno, Ting and Vy: GitHub, Go's package index and trademarks.
-3. Try each in real use: import paths, CLI commands, package names in code, a logo sketch.
-4. Decide through an RFC ([decision 0029](0029-rfcs-for-every-decision.md)); the same pull request marks this record as accepted.
+1. Move this repository into the `gowove` organization.
+2. Do the trademark follow-ups (EUIPO, PRV, US serial 99774574).
