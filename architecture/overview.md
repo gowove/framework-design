@@ -36,7 +36,7 @@ The adapters: **Go templates** (`tmpl`, no JavaScript, built first in phase 1), 
 | Contract | The definitions of page, loader result, renderer and module | Yes, for adapter authors |
 | Engine | Routing, handlers, middleware, caching, storage, background tasks, route rules | Yes, for any `net/http` app |
 | Adapters | Turning a page and its props into a response for one frontend technology | Yes |
-| Framework | File conventions, code generation, CLI (`dev`, `build`, `generate`, `add`), sensible defaults | No |
+| Framework | File conventions, code generation, CLI (`dev`, `build`, `generate`, and `add`, which creates files from templates like `nuxi add`), sensible defaults | No |
 
 ## Project conventions (first draft)
 
@@ -71,7 +71,7 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 9. The adapter writes the page or error page; the engine writes redirects, unless the adapter declares that it writes them. If any loader returned an error, or the page stopped, the response is not cached.
 10. If there are deferred loaders, the browser fetches them straight afterwards, through a partial rerun.
 
-A **partial rerun** follows the same flow, including server middleware and route middleware, but never uses the cache (step 3) and runs only the named loaders. A **static build** runs the flow once per page at build time, with empty shared values, and fails on a required-loader failure, an explicit stop or a panic.
+A **partial rerun** follows the same flow, including server middleware and route middleware, but never uses the cache (step 3) and runs only the named loaders. A **static build** runs the flow once per page at build time, with empty shared values. Failing pages are skipped and listed in a report; the build only fails with a fail-on-error flag ([decision 0027](../decisions/0027-static-build-errors.md)).
 
 ## Code generation
 

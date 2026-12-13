@@ -18,7 +18,7 @@ The testing strategy needs a load-testing tool for throughput, response times, m
 - Good reports, and a large community. The tool itself is written in Go.
 
 ## Consequences
-- Load-test scripts are written in JavaScript, k6's scripting language. They live with each test project.
+- Load-test scripts are written in JavaScript, k6's scripting language. They live with each test project; for the twin reference apps, in their shared test repository (decision 0026).
 - k6 has to be installed on the runners that run load tests (decision 0016).
 - k6 thresholds are kept in line with the performance budgets in testing.md.
 

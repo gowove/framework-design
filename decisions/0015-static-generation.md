@@ -1,6 +1,6 @@
 # 0015: Static generation: adapters declare support; links plus explicit lists
 
-**Status:** accepted
+**Status:** accepted, amended by [0027](0027-static-build-errors.md)
 **Date:** 2026-12-13
 **Answers:** issue #9
 
@@ -27,7 +27,7 @@ Our adapters differ: the Go templates adapter produces plain HTML easily; the Vu
 ### What runs at build time
 - **Every loader runs once, at build time.** Deferred loaders run at build time too, because there's no server afterwards to fetch them.
 - **Shared values are empty on static pages**, because there's no request and no logged-in user. Nuxt has the same limitation for pre-rendered pages.
-- Decision 0010's rules apply at build time: a required loader that fails, an explicit stop, or a panic **fails the build** for that page, with a clear message.
+- *Amended by decision 0027:* a page with any loader error, an explicit stop or a panic is **skipped and listed in a report**. The build only fails if a fail-on-error flag is set.
 - **Page data is saved as files** next to the HTML, so adapters that navigate in the browser (such as the Vue adapter) work without a server. Partial reruns aren't available without a server; the adapter falls back to loading the saved page data.
 
 ## Why

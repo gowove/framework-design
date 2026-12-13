@@ -40,7 +40,7 @@ Each project has a **default adapter**, and a route can **override** it through 
 
 | Adapter | Status | Notes |
 |---|---|---|
-| Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs a Node process. Declares deferred loaders and partial reruns (Inertia's deferred props and partial reloads), and static generation from phase 3, when `generate` exists. |
+| Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs Node on the host: the binary embeds the server bundle and starts Node itself, and server rendering can be turned off ([decision 0025](../decisions/0025-node-for-server-rendering.md)). Declares deferred loaders and partial reruns (Inertia's deferred props and partial reloads), and static generation from phase 3, when `generate` exists. |
 | LiveView-style | Experiment, phase 4 | State lives on the server, updates travel over a WebSocket, and a tiny JS client applies HTML diffs. Doesn't declare static generation. |
 | Go templates | Official, phase 1 (test use), production-ready in phase 3 | Fully server-rendered, no JavaScript required. The official option for teams that want no frontend build. Also the adapter used to prove the contract in phase 1. Declares static generation from phase 3, when `generate` exists; deferred loaders and partial reruns fall back. |
 

@@ -95,9 +95,9 @@ Three projects, each in its own repository, used across the test levels so that 
 | **RealWorld** (*Conduit*) | Login, route middleware, forms, API routes, create/read/update/delete, and comparison with other frameworks | Phase 2 |
 | **Yggdrasil** | Real use: Sebastian Johansson's existing Go agent project, whose custom Nuxt frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for the LiveView-style adapter. | Phase 4 |
 
-Two supporting pieces live inside the framework repository:
-- **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale.
-- **Recorded API responses** (fixtures) for the reference app, so end-to-end and performance results don't depend on the live API. A nightly smoke test runs against the live API to catch changes.
+Supporting pieces:
+- **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale. It lives inside the framework repository.
+- **A shared test repository** for the twin reference apps, with the shared end-to-end suite, the k6 scripts and the **recorded API responses** (fixtures), so end-to-end and performance results don't depend on the live API. A nightly smoke test runs against the live API to catch changes. Both reference-app repositories pull a pinned version of it ([decision 0026](decisions/0026-shared-test-repository.md)).
 
 ## When the tests run
 

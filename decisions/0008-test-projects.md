@@ -58,7 +58,7 @@ Three projects, each with a different job. Each lives in **its own repository**.
 - **Yggdrasil is the main audience's migration path in practice**: a Go backend with a Nuxt frontend, moved into one framework (decision 0007).
 
 ## Consequences
-- Three new repositories, plus a Nuxt 4 version of the reference app to maintain.
+- Three new repositories, plus a Nuxt 4 version of the reference app to maintain, and a shared test repository for the two reference apps (decision 0026).
 - The reference app's tests must not depend on the live API: fixtures are required.
 - Scale testing beyond about 250 pages, such as code-generator speed, uses a generated benchmark project inside the framework repository rather than an app.
 - Yggdrasil arrives late (phase 4), so real-world feedback comes late. RealWorld partly makes up for this in phase 2.

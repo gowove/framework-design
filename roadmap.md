@@ -16,7 +16,7 @@ Starts once the name and the organization exist, because the repositories' names
 
 1. **Test setup first:**
    - CI that runs unit tests with the race detector, fuzz tests, end-to-end tests and benchmarks
-   - The reference app's shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists. Each test is **tagged with the phase and feature it needs**, and each phase runs only the tags that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
+   - The shared test repository for the twin reference apps ([decision 0026](decisions/0026-shared-test-repository.md)), with the shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists. Each test is **tagged with the phase and feature it needs**, and each phase runs only the tags that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
    - The Nuxt 4 version of the reference app, so the whole shared suite is proven against a known-good implementation
    - Benchmarks and budgets prepared for route matching and rendering
    - **Load-test tooling:** k6 on free runners with side-by-side runs ([decision 0016](decisions/0016-performance-machines.md)), and a simple way to run benchmarks locally and save the results with a machine profile ([decision 0019](decisions/0019-local-results.md))
@@ -62,7 +62,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - A Nuxt developer can build the reference app in under an hour, without reading the source
 - A Go developer without Nuxt experience can build the reference app in under an hour, and the code passes `go vet` and `staticcheck` without warnings
 - The "Coming from Nuxt" guide covers every concept in the reference app
-- `build` produces a single binary within the size budget
+- `build` produces a single binary within the size budget; it starts Node itself for Vue server rendering, and runs without Node when server rendering is off ([decision 0025](decisions/0025-node-for-server-rendering.md))
 - Startup time and code-generation time are within budget
 - A **first, preliminary comparison with Nuxt, with caching off**, has been measured and published. It's labelled preliminary, because the caching-on half needs route rules (phase 3).
 - The postponed questions [#10](https://github.com/SebbeJohansson/framework-design/issues/10) (code-generation speed), [#11](https://github.com/SebbeJohansson/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/SebbeJohansson/framework-design/issues/12) (test helpers) are answered
@@ -79,9 +79,9 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 **Done when:**
 - The reference app passes the whole shared end-to-end suite, just like the Nuxt 4 version, including one overridden route
 - The full comparison with Nuxt, caching off and on, has been measured and published ([decision 0017](decisions/0017-fair-nuxt-comparison.md))
-- `generate` builds the reference app as a static site, and the Go templates adapter and the Vue adapter pass the static-generation part of the conformance suite
+- `generate` builds the reference app as a static site with an empty report, using the fail-on-error flag ([decision 0027](decisions/0027-static-build-errors.md)), and the Go templates adapter and the Vue adapter pass the static-generation part of the conformance suite
 - The Go templates adapter covers every page of the reference app
-- The module system passes its conformance suite, and at least one official module uses it
+- The module system passes its conformance suite, with both its build part and its runtime part ([decision 0028](decisions/0028-module-build-and-runtime.md)), and at least one official module uses it
 - Load tests on the reference app and RealWorld run every night without breaking any budget
 - The engine's standalone example runs and is covered by tests
 - The postponed questions [#5](https://github.com/SebbeJohansson/framework-design/issues/5) (typed hooks) and [#6](https://github.com/SebbeJohansson/framework-design/issues/6) (module order) are answered
