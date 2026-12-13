@@ -1,4 +1,4 @@
-# 0022: How pages and API routes are written
+# 0022: How pages and API routes are written: the view files decide the route
 
 **Status:** accepted
 **Date:** 2026-12-13
@@ -8,73 +8,72 @@
 Nothing said how a page declares its loaders, layout, middleware, route rule, head and parameter list, or how an API route is written.
 
 How Nuxt does it:
-- **Pages:** one file per route, such as `pages/countries/[code].vue`. `definePageMeta({ layout, middleware })` sets the page's options, `useFetch` loads data inside the component, `useHead` sets the head, and route rules usually live in `nuxt.config` (`routeRules`).
-- **API routes:** one file per route, such as `server/api/countries.get.ts`, exporting `defineEventHandler(...)`. The HTTP method is a file name suffix, the return value becomes JSON, and `$fetch` in the browser is typed from it.
+- **Pages:** one view file per route, such as `pages/countries/[code].vue`. `definePageMeta({ layout, middleware })` sets the page's options, `useFetch` loads data inside the component, `useHead` sets the head, and route rules usually live in `nuxt.config` (`routeRules`).
+- **API routes:** one file per route, such as `server/api/countries/[code].get.ts`, exporting `defineEventHandler(...)`. The return value becomes JSON, and `$fetch` in the browser is typed from it.
 
-Two Go limits shape the answer. Both were tested with Go 1.24:
-- **Go rejects `[` in file and folder names.** `[code].go` fails with "invalid input file name", a `[code]` folder can't be imported, and an embedded `[code].html` fails too. Names starting with `@`, `+` or `-` are rejected, and names starting with `_` are silently ignored.
+Go sets two limits. Both were tested with Go 1.24:
+- **Go rejects `[` in the names of Go files and of folders that hold Go code.** `[code].go` fails with "invalid input file name", a `[code]` folder with Go code can't be imported, and `go:embed` rejects `[code].html`. Names starting with `@`, `+` or `-` are rejected, and names starting with `_` are silently ignored.
 - **All Go files in a folder share one package**, so two pages in one folder can't both declare a value with the same name.
+
+Other files are fine: `[code].vue` next to Go code, and a `[region]/` folder holding only views, both build and pass `go vet`.
+
+A first version of this decision encoded dynamic segments in Go file names (`code_.go`, `slug___.go`) and derived each value's name from its file name (`CodeParamPage`, `GetCodeParam`). It was replaced before merging: too many rules, and neither Nuxt nor Go developers would find it intuitive.
 
 ## Decision
 
-### One file per route, as in Nuxt
-- Each page is **one Go file** in `app/pages/`, with its view file next to it under the same base name (for example `detail.go` and `detail.vue`, or `detail.html` for the Go templates adapter).
-- Each API route is **one Go file** in `server/api/`, with the HTTP method as a file name suffix: `countries.get.go`, `countries.post.go`. A file without a method suffix handles every method.
-- `index` is the folder's root, as in Nuxt.
+### The rule
+**Brackets go where Go allows them: in view file names and in strings. Never in the names of Go files or of folders that hold Go code.**
 
-### Dynamic segments use a Go-safe spelling
-| Nuxt | Ours | Route |
-|---|---|---|
-| `[code].vue` | `code_.go` (one trailing underscore) | `/countries/[code]` |
-| `[...slug].vue` | `slug___.go` (three trailing underscores) | `/about/[...slug]` |
-| `[region]/` folder | `region_/` folder | `/regions/[region]/...` |
+### The view files decide the route
+- **`app/pages/` is laid out exactly like Nuxt's**, with the same file names, brackets and folders: `index.vue`, `countries/[code].vue`, `about/[...slug].vue`, `regions/[region]/index.vue`.
+- The Go templates adapter uses the same names with its own extension (`countries/[code].html`). Because `go:embed` rejects brackets, the code generator packs the templates into the generated code.
+- **A page without data needs no Go code at all**, like a static page in Nuxt.
 
-- The same spelling is used for view files (`code_.vue`) and folders.
-- In docs, URLs and route patterns are still written with Nuxt's brackets (`/countries/[code]`). Only file and folder names use the Go-safe spelling.
-- The code generator rejects names it can't map, and two files that map to the same route, with a clear error.
+### Go files hold the data and point to their view
+- A page's **page declaration** is a typed value in an **ordinary Go file with any name**, for example `countries/countries.go`. The value can have **any name** too (`var Country = ...`); Go already makes sure names are unique in a package.
+- The declaration lives in the **view's own folder, or in the nearest folder above it whose name has no brackets.** For `regions/[region]/index.vue`, that's `regions/`.
+- The declaration **points to its view**, relative to its folder: `View: "[code]"` or `View: "[region]/index"`.
+- **The code generator checks both directions.** A declaration that points to a missing view, two declarations for one view, or a declaration in the wrong folder is a clear build error.
+- One Go file can hold the declarations for several pages in the same folder.
 
-### Names are derived from the file name
-- A page file declares **one page value** whose name comes from its file name plus `Page`: `detail.go` declares `DetailPage`, and `index.go` declares `IndexPage`. A dynamic segment adds `Param` (`code_.go` declares `CodeParamPage`), and a catch-all adds `Rest` (`slug___.go` declares `SlugRestPage`).
-- An API route file declares **one handler** whose name comes from its method and file name: `countries.get.go` declares `GetCountries`, and `code_.get.go` declares `GetCodeParam`. A file without a method suffix declares `HandleCountries`.
-- The code generator checks each name and fails clearly if it's missing or wrong.
-- Folder names become package names without the underscores (the `region_/` folder is package `region`).
-
-### A page is one typed declaration
-The page value is a typed declaration that holds everything about the page, checked by the compiler and read by the code generator:
-- **Component:** the view's name. It defaults to the file's path.
+### What a page declaration holds
+- **View:** the view it belongs to.
 - **Layout:** `default` unless set, or none.
 - **Middleware:** an ordered list of named route middleware.
-- **Loaders:** an ordered list, each with a name, a function and the flags **required** or **deferred**. **The order of this list is the "declared order"** used when ranking stops (decision 0021). Loader functions are ordinary functions in the same package.
+- **Loaders:** an ordered list, each with a name, a function and the flags **required** or **deferred**. **The order of this list is the "declared order"** used when ranking stops (decision 0021). Loader functions are ordinary Go functions.
 - **Actions:** named form actions (decision 0024).
-- **Route rule:** how the page renders and is cached, and optionally its adapter. It lives in the page, not in a central file.
+- **Route rule:** how the page renders and is cached, and optionally its adapter. A page that only needs a route rule (or head) gets a declaration with just that.
 - **Head:** either fixed values, or a function of the loaders' results that runs after the loaders. That's how a country page gets its title from its data.
 - **Parameter list:** the parameters to generate at build time when no link reaches them (decision 0015).
 
-Layouts are declared the same way in `app/layouts/` (`default.go` declares `DefaultLayout`), with their own loaders.
+Layouts work the same way: `app/layouts/default.vue`, with an optional declaration in a Go file in `app/layouts/` pointing to it (`View: "default"`).
 
-### API routes are typed handlers
-- The handler is a **typed Go function**: it receives the request context and a typed input struct (filled from the path parameters, query string and JSON body), and returns a typed output struct or an error. The output is sent as JSON; an error carries its status code.
+### API routes follow the same rule
+- API routes are **ordinary Go files with any name** in `server/api/`. **The folder gives the start of the path, and each handler states the method and the rest of the path** in Nuxt syntax: in `server/api/countries/`, `Get("", ...)` is `/api/countries` and `Get("[code]", ...)` is `/api/countries/[code]`.
+- A handler is a **typed Go function**: it receives the request context and a typed input struct (filled from the path parameters, query string and JSON body), and returns a typed output struct or an error. The output is sent as JSON; an error carries its status code.
 - **The code generator makes TypeScript types** for the input and output, and a **typed fetch helper** for the browser, like Nuxt's typed `$fetch`.
 - A plain `http.Handler` is allowed too, for files, streaming or anything unusual. It gets no generated types.
+- Two handlers for the same method and path are a build error.
 - API routes run **after server middleware**. Route middleware is for pages only.
 
 ## Why
-- **One file per route** is what Nuxt developers know, and what decision 0007 promised.
-- **The Go-safe spelling** keeps the folder structure the whole API (principle 1). `go build`, `go vet` and editors all work on the files as they are (principle 7: Go idioms win).
-- **Derived names** solve Go's one-package-per-folder rule without extra folders, and the code generator turns mistakes into clear errors.
-- **One typed declaration** puts everything about a page in one place, checked by the compiler (principles 2 and 4), and gives "declared order" a precise meaning.
-- **Typed API handlers** let the code generator produce TypeScript types and a typed fetch helper, as Nuxt does, while a plain `http.Handler` stays available.
+- **Everything a Nuxt developer sees looks like Nuxt:** the pages tree is identical (decision 0007, principle 1).
+- **Everything a Go developer sees is ordinary Go:** free file names, free value names, no naming rules, and `go build`, `go vet` and editors work as usual (principle 7).
+- **Only two rules:** routes come from view files, and Go files hold the data and point to their view.
+- **Pages without data need no Go**, which keeps simple sites simple (principle 9).
+- **One typed declaration** puts everything about a page in one place, checked by the compiler and the code generator (principles 2 and 4), and gives "declared order" a precise meaning.
 
 ## Consequences
-- **The Nuxt 4 layout is followed except for dynamic segments.** `code_.go` is new to Nuxt developers, so the "Coming from Nuxt" guide must cover it early. Decision 0007 is amended.
-- The naming rules (`CodeParamPage`, `GetCodeParam`) are more to learn. The code generator's errors must name the expected identifier.
-- Route rules live in pages, so there's no single overview of all routes' caching. The code generator should be able to print one.
+- **A page's Go code is linked to its view by name** (`View: "[code]"`), not by sitting in a file with the same name. The code generator's checks make a wrong link a build error, never a silent mistake.
+- Pages inside a bracket folder keep their Go code one level up, which a reader has to know. The "Coming from Nuxt" guide covers it.
+- Route rules live in page declarations, so there's no single overview of all routes' caching. The code generator should be able to print one.
 - In phase 1, pages are registered by hand (decision 0020), but they're still written as page declarations, so nothing changes when the code generator arrives.
+- Decision 0007's Nuxt 4 layout holds fully for views; only Go files follow Go's naming rules.
 
 ## Alternatives considered
-- **The route pattern written in the declaration,** with plain file names: works with every Go tool, but the folder no longer shows the route.
-- **Keeping `[code].go` and having the code generator rename the files before compiling:** identical to Nuxt, but `go build`, `go vet` and editors fail on the original files.
+- **Go-safe spelling in Go file names** (`code_.go`, `slug___.go`, or `code.param.go`) **with names derived from the file name** (`CodeParamPage`): the first version of this decision. Too many rules, and unlike any framework.
 - **One folder per route** (like Next.js's app router and SvelteKit), with `page.go` and `get.go`: no naming rules, but further from Nuxt and many more folders.
-- **Folders for pages, files for API routes:** a mix of both.
+- **Keeping `[code].go` and having the code generator rename the files before compiling:** identical to Nuxt, but `go build`, `go vet` and editors fail on the original files.
+- **The full route pattern written in each declaration,** with no file-based routing: works, but the folder no longer shows the route.
 - **Name conventions** (functions named `LoadCountry` become loaders) **or a central routes file** (like Laravel): less to write, or more explicit, but either more to know or no file-based routing.
-- **Plain `http.Handler` only, or a central routes file, for API routes:** familiar, but no types to generate TypeScript from, or not file-based.
+- **Plain `http.Handler` only for API routes:** familiar, but no types to generate TypeScript from.

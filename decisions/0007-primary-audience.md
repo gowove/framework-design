@@ -10,7 +10,7 @@ The framework could be aimed at Nuxt developers who want a Go backend, at Go dev
 ## Decision
 - **Both audiences, with Nuxt developers first.** What makes the project different is Nuxt's developer experience, so that's who we design for first.
 - **Go idioms always win.** When the two audiences pull in different directions, the idiomatic Go choice is made, even if Nuxt developers find it less familiar.
-- **Folder layout follows Nuxt 4:** the app in `app/` (`app/pages/`, `app/layouts/`, `app/middleware/`, `app/components/`), with `server/`, `shared/`, `public/` and `modules/` at the root. *Amended by decision 0022:* dynamic segments use a Go-safe spelling (`code_.go` instead of `[code].vue`), because Go rejects `[` in file names.
+- **Folder layout follows Nuxt 4:** the app in `app/` (`app/pages/`, `app/layouts/`, `app/middleware/`, `app/components/`), with `server/`, `shared/`, `public/` and `modules/` at the root. *Amended by decision 0022:* view files follow Nuxt exactly, including `[code].vue`; Go files have free names and point to their view, because Go rejects `[` in Go file and folder names.
 - **Docs are written for Go first**, plus a "Coming from Nuxt" guide that maps Nuxt concepts to ours.
 - **The Go templates adapter becomes an official option** for teams that want no JavaScript build. Vue through Inertia stays the default (decision 0002).
 - **Success is tested with both audiences** in phase 2 (see the roadmap).

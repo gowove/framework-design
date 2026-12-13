@@ -10,7 +10,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 
 | Part | Required | Description |
 |---|---|---|
-| Route pattern | Yes | Comes from the file's location, for example `app/pages/countries/code_.go` gives `/countries/[code]` (see [decision 0022](../decisions/0022-writing-pages-and-api-routes.md)) |
+| Route pattern | Yes | Comes from the view file's location, exactly as in Nuxt: `app/pages/countries/[code].vue` gives `/countries/[code]` (see [decision 0022](../decisions/0022-writing-pages-and-api-routes.md)) |
 | Component | Yes | The name of the view to render, for example `countries/detail`. The adapter decides what that name refers to. |
 | Named loaders | No | Zero or more server-side functions that each produce one named piece of data |
 | Layout | No | Name of a layout; the default is `default`, and a page can opt out. A layout can have its own named loaders. |
@@ -22,7 +22,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 
 ## How a page is written
 
-Each page is one Go file with one typed **page declaration**, named after the file (`detail.go` declares `DetailPage`, `code_.go` declares `CodeParamPage`). It holds every part in the table above. The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
+The route comes from the **view file** (`app/pages/countries/[code].vue`). A page with data, actions, a route rule or head also has a typed **page declaration** in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets. The declaration points to its view (`View: "[code]"`) and holds every other part in the table above. A page with none of these needs no Go code. The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
 
 ## Named loaders
 

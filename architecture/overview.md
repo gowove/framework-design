@@ -44,19 +44,17 @@ The layout follows Nuxt 4: the app lives in `app/`, while `server/`, `shared/`, 
 
 | Folder | Meaning |
 |---|---|
-| `app/pages/` | One Go file per page, with its view file next to it under the same base name (for adapters that need one). `index` is the folder's root. A dynamic segment is spelled with one trailing underscore (`code_.go` for `[code]`), a catch-all with three (`slug___.go` for `[...slug]`), because Go rejects `[` in file and folder names. Each file declares one page value named after it (`CodeParamPage`). See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md). |
+| `app/pages/` | Page routes, laid out exactly like Nuxt's: the view files decide the route (`index.vue`, `countries/[code].vue`, `about/[...slug].vue`). Pages with data have a page declaration in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets, pointing to its view (`View: "[code]"`). Go rejects `[` in Go file and folder names, so brackets only appear in view files and strings. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md). |
 | `app/layouts/` | Layouts; `default` is used unless a page chooses another. |
 | `app/middleware/` | Named route middleware. |
 | `app/components/` | Shared view components used by the adapter (for example Vue components). |
-| `server/api/` | API routes: one file per route, with the method as a suffix (`countries.get.go`), declaring one typed handler named after it (`GetCountries`). |
+| `server/api/` | API routes: ordinary Go files with any name. The folder gives the start of the path, and each typed handler states the method and the rest (`Get("[code]", ...)` in `server/api/countries/`). |
 | `server/middleware/` | Server middleware for every request. |
 | `shared/` | Go types used by both pages and the API; these generate TypeScript. |
 | `public/` | Static files served as they are. |
 | `modules/` | Local modules. |
 | config file (project root) | The app's typed config struct, with environment overrides ([decision 0023](../decisions/0023-config.md)). |
 | generated folder | Generated Go code and TypeScript types. Not edited by hand. |
-
-Route patterns in the docs are written with Nuxt's brackets (`/countries/[code]`); only file and folder names use the Go-safe spelling.
 
 All Go code in these folders must still be idiomatic Go. Where a Nuxt convention would force non-idiomatic Go, the Go way wins.
 
