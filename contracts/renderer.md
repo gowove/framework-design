@@ -8,7 +8,7 @@ Defines what a renderer adapter must do. This lets the framework support several
 
 ## An adapter must
 
-1. **Render a page:** take a page (see [page.md](page.md)), each named loader's `{ data, error }` and the shared values, and write a complete response.
+1. **Render a page:** take a page (see [page.md](page.md)), each named loader's `{ data, error }`, the shared values and, after a failed form action, the action's result, and write a complete response.
 2. **Render an error:** take a status code and a message, and write an error response in its own style.
 3. **Describe itself:** a name, which route rules it supports, which layouts it can render, and which **optional features** it supports:
    - **deferred loaders:** fetching them in the browser after the first response ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
@@ -50,6 +50,7 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - a page renders, and every named loader's `{ data, error }` and every shared value arrive unchanged
 - a loader error that isn't required reaches the view as an error value, and the page still renders
 - error pages render with the right status code
+- a page rendered again after a failed action receives the action's result, with status 422
 - redirects are never rendered as pages, and, if the adapter writes redirects itself, they have the right status and target
 - the adapter never runs loaders or middleware itself
 - assets and extra routes are mounted as declared
