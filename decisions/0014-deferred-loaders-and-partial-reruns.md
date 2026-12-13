@@ -1,6 +1,6 @@
 # 0014: Deferred loaders and partial reruns now; HTML streaming later
 
-**Status:** accepted
+**Status:** accepted, amended by [0021](0021-caching-stops-and-redirects.md)
 **Date:** 2026-12-13
 **Answers:** issue #8
 

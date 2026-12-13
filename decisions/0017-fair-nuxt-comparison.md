@@ -20,7 +20,7 @@ Already settled: the same spec and shared end-to-end suite (decision 0008), the 
 ### Caching: measured both ways
 - **Caching off:** raw rendering speed.
 - **Caching on**, with the same route rules in both versions (Nuxt's `routeRules` and ours): real-world speed.
-- **Both results are always reported together**, from phase 3. The one exception is the first, preliminary comparison in phase 2, before route rules exist: it has caching off only and is clearly labelled preliminary ([decision 0020](0020-phase-plan.md)).
+- **Both results are always reported together**, from phase 3. *Amended by decision 0020:* the one exception is the first, preliminary comparison in phase 2, before route rules exist: it has caching off only and is clearly labelled preliminary ([decision 0020](0020-phase-plan.md)).
 
 ### Openness
 - **Published:** the method, versions, runner hardware, k6 scripts, recorded API data and raw results, so anyone can rerun the comparison.

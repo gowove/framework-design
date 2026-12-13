@@ -22,7 +22,7 @@ The details are in [testing.md](../testing.md).
 
 ## Consequences
 - Each feature takes longer to start, but less time to fix later.
-- We need stable load-test results. Without a budget, this is done with side-by-side comparisons on free runners ([decision 0016](0016-performance-machines.md)).
+- *Amended by decision 0016:* we need stable load-test results. Without a budget, this is done with side-by-side comparisons on free runners ([decision 0016](0016-performance-machines.md)).
 - "Three levels" are the three that every feature must have. [testing.md](../testing.md) splits them further (unit, conformance, golden files, integration, end-to-end and performance).
 - We have to build and maintain a Nuxt version of the reference app, for comparison (see decision 0008).
 - The test helpers become part of the framework's public API.

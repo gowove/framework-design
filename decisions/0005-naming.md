@@ -113,4 +113,4 @@ These could be mixed across families if one family doesn't work as a whole.
 1. Run the five-person test on Byggo and Gogard.
 2. Check availability for Byggo, Gogard, Kerno, Ting and Vy: GitHub, Go's package index and trademarks.
 3. Try each in real use: import paths, CLI commands, package names in code, a logo sketch.
-4. Decide, and mark this record as accepted.
+4. Decide through an RFC ([decision 0029](0029-rfcs-for-every-decision.md)); the same pull request marks this record as accepted.

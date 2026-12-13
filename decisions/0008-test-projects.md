@@ -1,6 +1,6 @@
 # 0008: Three test projects: a reference app, RealWorld and Yggdrasil
 
-**Status:** accepted
+**Status:** accepted, amended by [0026](0026-shared-test-repository.md)
 **Date:** 2026-12-13
 **Answers:** issue #2, partly. Finding testers is postponed to phase 1, so #2 stays open.
 
@@ -44,7 +44,7 @@ Three projects, each with a different job. Each lives in **its own repository**.
 | Loaders that fetch external data | Yes | Yes | Yes |
 | Route rules: cached, static, client-only | Yes | No | Not known yet |
 | Many pages | Yes (about 250) | No | No |
-| Fair comparison with Nuxt 4 | Yes (twin app) | Yes (existing Nuxt versions) | No (only the old UI as "before") |
+| Fair comparison with Nuxt 4 | Yes (twin app; the published comparison, decision 0017) | Informal only (existing Nuxt versions; not part of the published comparison) | No (only the old UI as "before") |
 | Login, route middleware, redirects | No | Yes | Yes |
 | Forms, API routes, create/read/update/delete | No | Yes | Yes |
 | Real-time updates (LiveView-style adapter) | No | No | Likely |

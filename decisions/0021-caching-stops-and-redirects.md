@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0010 and 0014; the fresh-eyes review (findings 2.9, 2.10, 3.1, 3.7, 3.9, 4.2 and 4.3)
+**Related:** decisions 0010 and 0014; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 2.9, 2.10, 3.1, 3.7, 3.9, 4.2 and 4.3)
 
 ## Context
 The review found four gaps in the request flow:
@@ -37,7 +37,7 @@ From highest to lowest:
 3. **Within one level, an explicit stop beats a required-loader failure.**
 4. **Within the same kind, the first loader in declared order wins.**
 
-The engine **waits for outer loaders before deciding**, and cancels a loader only once its result can no longer change the outcome. A cancelled loader can't panic; panics are bugs, so that's accepted.
+The engine **waits for outer loaders before deciding**, and cancels a loader only once its result can no longer change the outcome. So the result is the same on every request, except that a panic in a loader cancelled before it finished is not seen; panics are bugs, so that's accepted.
 
 ### Who writes the response
 - **The adapter** writes pages and error pages.

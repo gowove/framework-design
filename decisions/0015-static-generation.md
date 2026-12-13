@@ -34,7 +34,7 @@ Our adapters differ: the Go templates adapter produces plain HTML easily; the Vu
 - Declaring support matches how adapters already describe themselves (route rules, layouts), and leaves room for adapters like the LiveView-style one.
 - Following links is what Nuxt developers expect; explicit lists cover what links miss.
 - Running everything at build time, with empty shared values, is the only safe behaviour without a request.
-- Failing the build on errors avoids publishing broken static pages, matching the "never cache a failed page" rule.
+- Never publishing a failing page matches the "never cache a failed page" rule. (Amended by decision 0027: failing pages are skipped and reported, instead of failing the build.)
 
 ## Consequences
 - The renderer contract's self-description gains **static generation**.

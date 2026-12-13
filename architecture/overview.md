@@ -44,7 +44,7 @@ The layout follows Nuxt 4: the app lives in `app/`, while `server/`, `shared/`, 
 
 | Folder | Meaning |
 |---|---|
-| `app/pages/` | Page routes, laid out exactly like Nuxt's: the view files decide the route (`index.vue`, `countries/[code].vue`, `about/[...slug].vue`). Pages with data have a page declaration in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets, pointing to its view (`View: "[code]"`). Go rejects `[` in Go file and folder names, so brackets only appear in view files and strings. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md). |
+| `app/pages/` | Page routes, laid out exactly like Nuxt's: the view files decide the route (`index.vue`, `countries/[code].vue`, `about/[...slug].vue`). Pages with data have a page declaration in an ordinary Go file with any name, in the nearest folder, starting with the view's own, whose path contains no brackets, pointing to its view (`View: "[code]"`). Go rejects `[` in Go file and folder names, so brackets only appear in view files and strings. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md). |
 | `app/layouts/` | Layouts; `default` is used unless a page chooses another. |
 | `app/middleware/` | Named route middleware. |
 | `app/components/` | Shared view components used by the adapter (for example Vue components). |
@@ -62,7 +62,7 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 
 1. Server middleware runs.
 2. The engine matches the route (static segments beat dynamic ones, and dynamic ones beat catch-all).
-3. Route rules are checked. A cached response may be returned straight away. Cached routes can't have route middleware or shared values, so nothing personal is skipped or leaked ([decision 0021](../decisions/0021-caching-stops-and-redirects.md)).
+3. Route rules are checked. A cached response may be returned straight away. A cached route can't have route middleware and can't be used in an app that registers shared values, so nothing personal is skipped or leaked ([decision 0021](../decisions/0021-caching-stops-and-redirects.md)).
 4. Route middleware runs. It can let the request continue, redirect it or return an error. It can also put values on `context.Context` for shared values.
 5. All named loaders for the page and its layout run in parallel, except deferred ones when the adapter supports them. Each returns data, an error, an error page or a redirect.
 6. Stops are resolved by one fixed ranking: a panic (500) first, then the outermost level, then an explicit stop before a required-loader failure, then declared order.

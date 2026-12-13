@@ -1,6 +1,6 @@
 # 0013: k6 for load tests
 
-**Status:** accepted
+**Status:** accepted, amended by [0026](0026-shared-test-repository.md)
 **Date:** 2026-12-13
 **Answers:** issue #13
 

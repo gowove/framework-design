@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decision 0015; the fresh-eyes review (findings 3.8 and 4.5)
+**Related:** decision 0015; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 3.8 and 4.5)
 
 ## Context
 Decision 0015 said a required-loader failure, an explicit stop or a panic "fails the build for that page". It didn't say whether that means the whole build or only that page, what happens with an ordinary (not required) loader error, or with a crawled link that leads to a 404 or a redirect.

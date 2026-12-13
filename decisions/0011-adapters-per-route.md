@@ -1,6 +1,6 @@
 # 0011: A default adapter per project, with per-route overrides
 
-**Status:** accepted
+**Status:** accepted, amended by [0020](0020-phase-plan.md)
 **Date:** 2026-12-13
 **Answers:** issue #7
 

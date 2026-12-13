@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Defines how a package extends the framework. The framework's own features (for example caching or auth helpers) should use this same contract.
+Defines how a package extends the framework. The framework's own features (for example auth helpers) should use this same contract. Engine features such as routing, caching and storage are part of the engine, not modules.
 
 ## A module has
 

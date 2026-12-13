@@ -8,7 +8,7 @@
 The code and the design documents need licenses before anything becomes public. Related projects: Nuxt, Nitro, Vue, Laravel and Inertia use MIT; Go uses BSD-3-Clause; Kubernetes uses Apache-2.0.
 
 ## Decision
-- **Code: MIT.** Applies to the framework repository and the reference app and RealWorld repositories.
+- **Code: MIT.** Applies to the framework repository, the reference app repositories (including their shared test repository, decision 0026) and the RealWorld repository.
 - **This design repository: CC BY 4.0**, once it's public. Until then it stays private and unlicensed.
 - The copyright holder in the MIT license is **Sebastian Johansson**, until the organization (decision 0009) is set up and a different holder is chosen.
 

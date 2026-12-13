@@ -1,11 +1,11 @@
 # 0009: Where the code lives, and who reviews RFCs
 
-**Status:** accepted
+**Status:** accepted, amended by [0026](0026-shared-test-repository.md)
 **Date:** 2026-12-13
 **Answers:** issue #20
 
 ## Context
-In Go, the repository address is also the import path. Wherever the code lives first is what every user's `import` lines will say, and moving it later breaks their code. The project will have several repositories (the framework, the reference app in Nuxt 4 and in ours, RealWorld, and later a standalone engine), and someone has to approve RFCs.
+In Go, the repository address is also the import path. Wherever the code lives first is what every user's `import` lines will say, and moving it later breaks their code. The project will have several repositories (the framework, the reference app in Nuxt 4 and in ours, RealWorld; the engine stays in the framework repository, as its own Go module from phase 4), and someone has to approve RFCs.
 
 ## Decision
 

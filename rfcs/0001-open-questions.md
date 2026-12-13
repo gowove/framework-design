@@ -8,7 +8,7 @@ A running list of the project's open questions. Most are answered in phase 0; po
 
 ## Audience and positioning
 - Who is the primary audience: Nuxt developers moving to Go, or Go developers who want conventions? ([#1](https://github.com/SebbeJohansson/framework-design/issues/1)) **Answered:** both, Nuxt developers first; Go idioms win conflicts. See [decision 0007](../decisions/0007-primary-audience.md).
-- Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Partly answered:** three test projects, a reference app, RealWorld and Yggdrasil (see [decision 0008](../decisions/0008-test-projects.md)). **Testers postponed to phase 1:** at least one Nuxt developer and one Go developer without Nuxt experience must be identified before phase 2 starts.
+- Who are the testers for phase 2's success tests? (Originally: is the first real-world use an internal project, and which one?) ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Partly answered:** three test projects, a reference app, RealWorld and Yggdrasil (see [decision 0008](../decisions/0008-test-projects.md)). **Testers postponed to phase 1:** at least one Nuxt developer and one Go developer without Nuxt experience must be identified before phase 2 starts.
 
 ## Contracts
 - Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3)) **Answered:** pages and layouts can each have several named loaders, all run in parallel; errors are values by default. See [decision 0010](../decisions/0010-page-data-model.md).
@@ -34,12 +34,13 @@ A running list of the project's open questions. Most are answered in phase 0; po
 - Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17)) **Answered:** a `testdata/` folder next to the code generator, refreshed with an `-update` flag. See [decision 0018](../decisions/0018-golden-files.md).
 
 ## Project
-- Name (see [decision 0005](../decisions/0005-naming.md)) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))
+- Name (see [decision 0005](../decisions/0005-naming.md)) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18)) **Open:** must be decided, through an RFC, before phase 0 is done.
 - License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19)) **Answered:** MIT for code, CC BY 4.0 for this repository once public. See [decision 0012](../decisions/0012-licenses.md).
 - Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20)) **Answered:** a GitHub organization named after the framework, with plain GitHub import paths; this repository stays separate; Sebastian Johansson reviews RFCs for now. See [decision 0009](../decisions/0009-code-home-and-reviews.md).
 
 ## Open questions in other documents
 These are smaller questions written down where they belong. They have no issue yet.
-- How does an adapter share layouts with the framework's layout convention? ([contracts/renderer.md](../contracts/renderer.md))
+- How are layouts for a non-default adapter named and placed? ([contracts/renderer.md](../contracts/renderer.md))
 - Can a page loader opt in to waiting for a layout loader's result? Not supported for now. ([contracts/page.md](../contracts/page.md))
 - Could partial rerun responses ever be cached? Not for now. ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
+- Could shared values marked as not personal (site settings, feature flags) be allowed on cached routes? To be looked at in phase 3. ([decision 0021](../decisions/0021-caching-stops-and-redirects.md))
