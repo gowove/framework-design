@@ -44,6 +44,8 @@
   - error pages (404 and 500)
   - API routes
   - hot reload in `dev`
+  - deferred loaders arriving after the first response, and partial reruns updating only the named loaders
+  - static builds: every page found by following links and parameter lists, and browser navigation working without a server
 - **Browsers:** Chromium on every change; Firefox and WebKit nightly.
 
 ### 6. Performance tests

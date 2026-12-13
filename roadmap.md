@@ -37,6 +37,7 @@ Starts once the name and the organization exist, because the repositories' names
 - CLI: `dev` (with hot reload), `build` (one binary)
 - The Vue + Inertia adapter, including server-side rendering through Node. It must pass the conformance suite.
 - Layouts and head handling
+- Deferred loaders and partial reruns, supported by the Vue adapter
 - Test helpers for apps built with the framework
 - Docs written for Go first, plus a **"Coming from Nuxt"** guide that maps Nuxt concepts to ours
 - The full reference app in our framework
@@ -55,7 +56,7 @@ Starts once the name and the organization exist, because the repositories' names
 ## Phase 3: Production features
 - Route rules: cached (stale-while-revalidate), static, client-only, and per-route adapter overrides, each with end-to-end tests
 - The Go templates adapter made production-ready as the official no-JavaScript option
-- `generate` for static sites
+- `generate` for static sites: following links plus explicit parameter lists, for adapters that declare support
 - The module system, its conformance suite and the first official modules
 - The generated benchmark project, and load tests on dedicated machines against the reference app and RealWorld
 - Release the engine as a standalone package
@@ -65,6 +66,7 @@ Starts once the name and the organization exist, because the repositories' names
 ## Phase 4: Experiments
 - LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users, and used on at least one overridden route in the reference app
 - **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with `vy-live`
+- HTML streaming as an optional adapter feature, for deferred loaders only
 - Layers
 - Split the contract and the engine into separate Go modules
 
