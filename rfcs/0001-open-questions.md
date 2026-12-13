@@ -24,6 +24,13 @@ A running list of questions that need answers before or during phase 1. Each can
 - How are the Go dev server and Vite run together?
 - Which test helpers ship with the framework?
 
+## Testing
+- Which load-testing tool should we use (for example k6 or vegeta)?
+- Where do the dedicated performance machines run, and who maintains them?
+- Are the first-draft performance budgets the right ones?
+- How do we keep the Nuxt comparison fair (same features, same hardware, same caching)?
+- Do generated golden files belong in the main repository or in a separate test-data folder?
+
 ## Project
 - Name (see decision 0005)
 - License

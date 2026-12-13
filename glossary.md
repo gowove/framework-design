@@ -20,4 +20,8 @@ Use these words with these meanings, in docs, code and conversations.
 | **Hook** | A named, typed point in the lifecycle where a module can add behavior. |
 | **Layer** | A whole app, packaged as a Go module, that another app can extend (pages, layouts and files included). |
 | **Generated code** | Go code and TypeScript types written by the code generator into a generated folder. Readable, never edited by hand. |
+| **Conformance suite** | The test suite that ships with a contract. Every adapter or module must pass it. |
+| **Reference app** | An example app used by every test level, so that results describe the same thing |
+| **Golden file** | An approved snapshot of generated output. Tests compare new output against it. |
+| **Performance budget** | A measured limit (time, memory, size) that CI enforces |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |

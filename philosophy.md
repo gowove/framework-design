@@ -34,6 +34,9 @@ Start with just a `pages/` folder. Add an API, middleware, modules and caching o
 ### 10. Predictable for people and agents
 Strict conventions and readable generated code make the framework easy for AI agents to work with as well as people. This is a goal, not a side effect.
 
+### 11. Tested first
+Every feature starts with its tests: unit, end-to-end and performance. Claims such as "fast" or "type-safe" count only once a test shows them. The contract comes with a test suite that every adapter must pass. Apps built with the framework should be just as easy to test. See [testing.md](testing.md).
+
 ## What we deliberately give up
 
 | Nuxt has | We don't, because |

@@ -32,6 +32,7 @@ Go owns the server: routing, data loading, middleware, the API, caching and back
 | [decisions/](decisions/) | One short record per decision, explaining why |
 | [rfcs/](rfcs/) | Open questions and proposals |
 | [research/](research/) | Background: Nuxt's foundations, Laravel Go, Go in the browser |
+| [testing.md](testing.md) | Test-first strategy: unit, end-to-end and performance |
 | [roadmap.md](roadmap.md) | Phases and when each one counts as done |
 
 ## How to contribute

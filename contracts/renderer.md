@@ -33,8 +33,19 @@ Defines what a renderer adapter must do. This lets the framework support several
 | LiveView-style | Experiment, phase 3 | State lives on the server, updates travel over a WebSocket, and a tiny JS client applies HTML diffs |
 | Go templates | Maybe | Fully server-rendered, no JS required |
 
+## Conformance suite
+
+Every adapter must pass the contract's conformance suite before it counts as an adapter. The suite checks at least:
+- a page with props renders, and the props arrive unchanged
+- error pages render with the right status code
+- redirects are never rendered as pages
+- the adapter never runs loaders or middleware itself
+- assets and extra routes are mounted as declared
+- the adapter starts and stops cleanly, including any Node process
+
+The suite is published with the contract, so outside authors can run it too. See [testing.md](../testing.md).
+
 ## Open questions
 
 - Can one project use different adapters for different routes, or only one per project? (Start with one per project.)
 - How does an adapter share layouts with the framework's layout convention?
-- What is the minimum test suite every adapter must pass?

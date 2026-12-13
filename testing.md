@@ -1,0 +1,113 @@
+# Testing strategy
+
+**Rule: test first.** Every feature starts with its tests: unit, end-to-end and performance. Code is written to make those tests pass. A feature isn't done until all three levels are green. See [decisions/0006-test-first.md](decisions/0006-test-first.md).
+
+## Why
+- The contract is the most important interface in the project. Tests are the only reliable proof that the engine and every adapter honour it.
+- "Performant" is one of the values we took from Nuxt. Without performance tests, that's only a claim.
+- Generated code is part of the developer experience, so it has to be tested as carefully as hand-written code.
+- Tests are executable documentation, which helps both people and AI agents (principle 10).
+
+## The levels
+
+### 1. Unit tests
+- Go's built-in `testing` package, with table-driven tests.
+- **Always run with the race detector**, because the engine is concurrent.
+- **Fuzz tests** (Go's built-in fuzzing) wherever input comes from outside: route matching, parameter parsing, page meta, and the code generator's input files.
+- **Coverage target:** 90% for the contract and the engine, 80% for everything else. Coverage is a signal, not a goal in itself.
+
+### 2. Conformance tests
+- **The contract comes with a test suite** that every implementation must pass:
+  - every renderer adapter (`vy-vue`, `vy-live` and any adapter from the community)
+  - every module, against the module contract
+- An adapter that doesn't pass the conformance suite isn't an adapter.
+- The suite is published together with the contract, so outside authors can run it too.
+
+### 3. Code generator tests
+- **Golden files:** for a set of example projects, the generated Go code and TypeScript types are compared against approved snapshots. Any change to the output has to be reviewed and approved.
+- **Compile check:** generated code must compile and pass `go vet`, and the generated TypeScript must pass type checking.
+
+### 4. Integration tests
+- The engine and an adapter together, using in-memory HTTP requests (Go's `httptest`).
+- Covers the request flow from start to finish: middleware, route rules, loader, adapter, response.
+
+### 5. End-to-end tests
+- **A real browser**, using Playwright, against the reference apps.
+- Run against both `dev` and the binary produced by `build`.
+- Run for every adapter.
+- **Covers at least:**
+  - first page load (server-rendered HTML is correct and complete)
+  - the page becoming interactive in the browser (hydration)
+  - navigating between pages
+  - forms and actions
+  - redirects from middleware (for example a protected page)
+  - error pages (404 and 500)
+  - API routes
+  - hot reload in `dev`
+- **Browsers:** Chromium on every change; Firefox and WebKit nightly.
+
+### 6. Performance tests
+
+**Micro-benchmarks** (Go's built-in benchmarks):
+- Route matching, rendering and props serialisation
+- Measure time **and memory allocations**
+- Compare against the previous version with `benchstat`
+
+**Load tests** (on the reference apps):
+- Throughput, and response times at p50, p95 and p99
+- Memory use under load
+- Concurrent users, especially for `vy-live`, where each user has server-side state
+
+**Developer experience measurements:**
+- Startup time of the built binary
+- Binary size
+- How fast the code generator reruns after a change in `dev`
+- Time to the first page after `dev` starts
+
+**Comparison with Nuxt:**
+- The same reference app built in Nuxt, measured the same way. This is how we show whether we're actually faster, not just say so.
+
+## Performance budgets (first draft)
+
+These are starting points, to be confirmed with real measurements in phase 1. A change that breaks a budget fails CI.
+
+| What | Budget |
+|---|---|
+| Matching a static route | Under 1 µs, with no memory allocations |
+| Startup time of the built binary | Under 100 ms |
+| Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
+| Rerunning the code generator for 100 pages | Under 200 ms |
+| Slowdown between versions | No more than 5% on any benchmark without an approved explanation |
+
+## Reference apps
+A small set of example apps used by **every** test level, so that unit, end-to-end and performance results describe the same thing.
+
+| App | What it exercises |
+|---|---|
+| **The five-route app** | Home, list, detail page with a parameter, API route, protected page |
+| **The large app** | Hundreds of generated pages, to test the code generator and route matching at scale |
+| **The live app** | Many concurrent users with server-side state, for `vy-live` |
+
+## When the tests run
+
+| When | What runs |
+|---|---|
+| Every pull request | Unit tests with the race detector, conformance, golden files, integration, end-to-end on Chromium, micro-benchmarks compared with the main branch |
+| Every night | End-to-end on all browsers, load tests, the Nuxt comparison |
+| Every release | Everything, with results published in the release notes |
+
+Load tests run on **dedicated, consistent machines**. Results from shared CI machines vary too much to compare.
+
+## Testing for people who use the framework
+Apps built with the framework should be easy to test too. The framework ships helpers to:
+- call a loader directly with a fake request
+- render a page in a test and inspect the result
+- call an API route without starting a server
+- run an end-to-end test against the app with one command
+
+## The definition of done
+A feature is done when:
+1. Its tests were written first and now pass
+2. Unit, integration and end-to-end tests cover it
+3. It has benchmarks if it's on a hot path, and no performance budget is broken
+4. Conformance tests are updated if it touches a contract

@@ -39,6 +39,10 @@ Defines how a package extends the framework. The framework's own features (for e
 - A module must not depend on how another module is implemented, only on its published services.
 - Setup errors stop startup with a clear message.
 
+## Conformance suite
+
+Every module must pass the module contract's conformance suite. It checks at least that setup runs once, that setup errors stop startup with a clear message, that hooks run at the right points, and that shutdown is clean.
+
 ## Layers
 
 A layer is a module that brings along a whole app: pages, layouts, components and files embedded in the Go module. One project can extend another by adding it as a layer. Pages in the project override pages from a layer with the same path.
