@@ -53,7 +53,7 @@ Starts once the name and the organization exist, because the repositories' names
 - The first comparison with Nuxt has been measured and published
 
 ## Phase 3: Production features
-- Route rules: cached (stale-while-revalidate), static, client-only, each with end-to-end tests
+- Route rules: cached (stale-while-revalidate), static, client-only, and per-route adapter overrides, each with end-to-end tests
 - The Go templates adapter made production-ready as the official no-JavaScript option
 - `generate` for static sites
 - The module system, its conformance suite and the first official modules
@@ -63,7 +63,7 @@ Starts once the name and the organization exist, because the repositories' names
 **Done when:** load tests on the reference app and RealWorld run every night without breaking any budget.
 
 ## Phase 4: Experiments
-- LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users
+- LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users, and used on at least one overridden route in the reference app
 - **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with `vy-live`
 - Layers
 - Split the contract and the engine into separate Go modules

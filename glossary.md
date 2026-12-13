@@ -18,7 +18,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **API route** | A handler that returns data (usually JSON), not a view. Lives in `server/api/`. |
 | **Route middleware** | Named logic that runs before a page, such as `auth`. It can let the request continue, redirect it or return an error. |
 | **Server middleware** | Standard `net/http` middleware that runs on every request. |
-| **Route rule** | A per-route setting for rendering and caching: server-rendered, static, cached or client-only. |
+| **Route rule** | A per-route setting for rendering and caching (server-rendered, static, cached or client-only), and optionally which adapter renders the route instead of the project's default. |
 | **Module** | A Go package that extends the framework through a setup function and hooks. |
 | **Hook** | A named, typed point in the lifecycle where a module can add behavior. |
 | **Layer** | A whole app, packaged as a Go module, that another app can extend (pages, layouts and files included). |

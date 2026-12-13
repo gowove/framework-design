@@ -46,3 +46,7 @@ When the two pull in different directions, **Go idioms win**.
 - **To use a term:** check the glossary first. If a term isn't there, add it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
+
+## License
+
+The framework's code will be MIT-licensed. This repository's documents will be licensed under CC BY 4.0 once it's public; until then it stays private. See [decisions/0012-licenses.md](decisions/0012-licenses.md).
