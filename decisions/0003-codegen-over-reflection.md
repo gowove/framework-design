@@ -4,7 +4,7 @@
 **Date:** 2026-12-13
 
 ## Context
-File conventions (pages in `pages/`, API routes in `server/api/`) need to become registered routes. Go can't load Go files dynamically at runtime, so the options are generating code or registering things by hand with reflection.
+File conventions (pages in `app/pages/`, API routes in `server/api/`) need to become registered routes. Go can't load Go files dynamically at runtime, so the options are generating code or registering things by hand with reflection.
 
 ## Decision
 A code generator reads the project's folders and writes readable Go code and TypeScript types into a generated folder. `dev` reruns it automatically.

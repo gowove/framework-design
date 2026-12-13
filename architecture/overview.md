@@ -38,18 +38,22 @@ The structure mirrors how Nuxt is built: Nitro (server engine) + Vue (view) + Nu
 
 ## Project conventions (first draft)
 
+The layout follows Nuxt 4: the app lives in `app/`, while `server/`, `shared/`, `public/` and `modules/` stay at the root. A Nuxt developer should recognise the project at a glance (see [decisions/0007-primary-audience.md](../decisions/0007-primary-audience.md)).
+
 | Folder | Meaning |
 |---|---|
-| `pages/` | Page routes. `index` is the folder's root, `[param]` is a dynamic segment, `[...rest]` catches everything after it. |
-| `layouts/` | Layouts; `default` is used unless a page chooses another. |
-| `middleware/` | Named route middleware. |
+| `app/pages/` | Page routes: each page's Go loader and, for adapters that need one, its view file. `index` is the folder's root, `[param]` is a dynamic segment, `[...rest]` catches everything after it. |
+| `app/layouts/` | Layouts; `default` is used unless a page chooses another. |
+| `app/middleware/` | Named route middleware. |
+| `app/components/` | Shared view components used by the adapter (for example Vue components). |
 | `server/api/` | API routes. |
 | `server/middleware/` | Server middleware for every request. |
 | `shared/` | Go types used by both pages and the API; these generate TypeScript. |
-| `frontend/` | The adapter's own files (for example Vue components). |
 | `public/` | Static files served as they are. |
 | `modules/` | Local modules. |
 | generated folder | Generated Go code and TypeScript types. Not edited by hand. |
+
+All Go code in these folders must still be idiomatic Go. Where a Nuxt convention would force non-idiomatic Go, the Go way wins.
 
 ## Request flow for a page
 
