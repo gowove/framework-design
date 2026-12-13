@@ -1,6 +1,6 @@
 # Contract: module
 
-**Status:** draft
+**Status:** draft. Becomes accepted in phase 3, once the module system passes its conformance suite ([decision 0030](../decisions/0030-contract-lifecycle.md)).
 
 ## Purpose
 

@@ -32,6 +32,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - The reference app's first pages (home, all countries, one country, 404) run on the engine with the Go templates adapter, registered by hand, and pass the shared end-to-end tests tagged for phase 1
 - API routes and middleware are covered by the engine's integration tests
 - The Go templates adapter passes the conformance suite
+- The page and renderer contracts are marked **accepted** ([decision 0030](decisions/0030-contract-lifecycle.md))
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
 - Route matching meets its performance budget
 - Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile
@@ -81,7 +82,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - The full comparison with Nuxt, caching off and on, has been measured and published ([decision 0017](decisions/0017-fair-nuxt-comparison.md))
 - `generate` builds the reference app as a static site with an empty report, using the fail-on-error flag ([decision 0027](decisions/0027-static-build-errors.md)), and the Go templates adapter and the Vue adapter pass the static-generation part of the conformance suite
 - The Go templates adapter covers every page of the reference app
-- The module system passes its conformance suite, with both its build part and its runtime part ([decision 0028](decisions/0028-module-build-and-runtime.md)), and at least one official module uses it
+- The module system passes its conformance suite, with both its build part and its runtime part ([decision 0028](decisions/0028-module-build-and-runtime.md)), and at least one official module uses it; the module contract is marked **accepted**
 - Load tests on the reference app and RealWorld run every night without breaking any budget
 - The engine's standalone example runs and is covered by tests
 - The postponed questions [#5](https://github.com/SebbeJohansson/framework-design/issues/5) (typed hooks) and [#6](https://github.com/SebbeJohansson/framework-design/issues/6) (module order) are answered

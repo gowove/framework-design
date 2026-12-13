@@ -1,6 +1,6 @@
 # Contract: renderer
 
-**Status:** draft
+**Status:** draft. Becomes accepted in phase 1, once the Go templates adapter passes its conformance suite ([decision 0030](../decisions/0030-contract-lifecycle.md)).
 
 ## Purpose
 

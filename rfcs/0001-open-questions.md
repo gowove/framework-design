@@ -2,7 +2,7 @@
 
 **Status:** open
 
-A running list of the project's open questions. Most are answered in phase 0; postponed ones name the phase that answers them. Each question is tracked as a GitHub issue with the `question` label; discuss it there. A question that needs a bigger change can become its own RFC.
+A running list of the project's open questions. Most are answered in phase 0; postponed ones name the phase that answers them. Each question is tracked as a GitHub issue with the `question` label; discuss it there. Answering a question takes an RFC of its own ([decision 0029](../decisions/0029-rfcs-for-every-decision.md)).
 
 **Postponed questions** are answered later, on purpose. They keep their issue open, get the `postponed` label and the milestone of the phase that answers them, and that phase's "done when" in [roadmap.md](../roadmap.md) lists them.
 
