@@ -14,7 +14,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Deferred loader** | A loader left out of the first response and fetched by the browser straight afterwards. It can only return data or an error. |
 | **Partial rerun** | A request to rerun only some named loaders of the current page, for example after a filter changes |
 | **Static generation** | Rendering pages to files at build time. Pages are found by following links, plus explicit parameter lists. |
-| **Explicit stop** | An error page or redirect returned by a loader. The outermost one wins. |
+| **Explicit stop** | An error page or redirect returned by a loader. When several things stop a page, one fixed ranking decides (see decision 0021). |
 | **Shared value** | Named, typed data added to every page, such as the logged-in user. Registered once for the whole app; each generates its own TypeScript type. |
 | **Props** | The data an adapter hands to the view: each named loader's `{ data, error }` plus the shared values. They generate TypeScript types. |
 | **Layout** | A wrapper shared by several pages. |

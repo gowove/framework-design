@@ -28,7 +28,7 @@ Real streaming sends the status code and headers before every loader has finishe
 - **The usual rules apply** (decision 0010): required loaders, outermost explicit stop wins, panics give a 500. A redirect from a rerun is followed by the browser.
 - **Shared values are sent again** with every partial rerun, so the user and flash messages stay current.
 - Only loaders that belong to the page or its layout can be named. **An unknown name is rejected** (400).
-- **Partial rerun responses aren't cached**, unless a later decision adds a rule for it.
+- **Partial rerun responses aren't cached**, unless a later decision adds a rule for it. On a cached route, deferred loaders are left out of the cached response and always fetched fresh ([decision 0021](0021-caching-stops-and-redirects.md)).
 - **If the adapter doesn't support partial reruns**, the update falls back to loading the whole page again.
 
 ### HTML streaming (later)

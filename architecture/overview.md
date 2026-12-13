@@ -61,13 +61,13 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 
 1. Server middleware runs.
 2. The engine matches the route (static segments beat dynamic ones, and dynamic ones beat catch-all).
-3. Route rules are checked. A cached response may be returned straight away.
+3. Route rules are checked. A cached response may be returned straight away. Cached routes can't have route middleware or shared values, so nothing personal is skipped or leaked ([decision 0021](../decisions/0021-caching-stops-and-redirects.md)).
 4. Route middleware runs. It can let the request continue, redirect it or return an error. It can also put values on `context.Context` for shared values.
 5. All named loaders for the page and its layout run in parallel, except deferred ones when the adapter supports them. Each returns data, an error, an error page or a redirect.
-6. Explicit stops are resolved (the outermost wins), and a failed required loader becomes an error page. A panic always becomes a 500.
+6. Stops are resolved by one fixed ranking: a panic (500) first, then the outermost level, then an explicit stop before a required-loader failure, then declared order.
 7. Shared values are added.
 8. The engine hands the page, each loader's `{ data, error }` and the shared values to the active adapter through the contract.
-9. The adapter writes the response. If any loader returned an error, the response is not cached.
+9. The adapter writes the page or error page; the engine writes redirects, unless the adapter declares that it writes them. If any loader returned an error, or the page stopped, the response is not cached.
 10. If there are deferred loaders, the browser fetches them straight afterwards, through a partial rerun.
 
 A **partial rerun** follows the same flow, including server middleware and route middleware, but never uses the cache (step 3) and runs only the named loaders. A **static build** runs the flow once per page at build time, with empty shared values, and fails on a required-loader failure, an explicit stop or a panic.

@@ -14,9 +14,10 @@ Defines what a renderer adapter must do. This lets the framework support several
    - **deferred loaders:** fetching them in the browser after the first response ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
    - **partial reruns:** asking the engine to rerun named loaders ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
    - **static generation:** rendering pages to files at build time ([decision 0015](../decisions/0015-static-generation.md))
+   - **writing redirects:** writing the redirect response itself instead of the engine, for example Inertia's in-app redirects ([decision 0021](../decisions/0021-caching-stops-and-redirects.md))
    - **HTML streaming:** later, phase 4
 
-   When an adapter lacks a feature, the engine falls back: deferred loaders run as normal loaders, partial reruns load the whole page again, and a build fails clearly if a static route uses an adapter that can't generate it.
+   When an adapter lacks a feature, the engine falls back: deferred loaders run as normal loaders, partial reruns load the whole page again, the engine writes redirects, and a build fails clearly if a static route uses an adapter that can't generate it.
 4. **Mount its assets:** tell the engine which extra routes it needs, such as a JavaScript bundle or a WebSocket endpoint.
 
 ## An adapter may
@@ -49,7 +50,7 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - a page renders, and every named loader's `{ data, error }` and every shared value arrive unchanged
 - a loader error that isn't required reaches the view as an error value, and the page still renders
 - error pages render with the right status code
-- redirects are never rendered as pages
+- redirects are never rendered as pages, and, if the adapter writes redirects itself, they have the right status and target
 - the adapter never runs loaders or middleware itself
 - assets and extra routes are mounted as declared
 - the adapter starts and stops cleanly, including any Node process
@@ -57,7 +58,7 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - the declared features match what the adapter actually does
 - an adapter declares a feature only once the engine and CLI support it, so the suite never tests something that can't run yet
 
-The engine's own tests (not the adapter's) check that loaders run in parallel, that the outermost explicit stop wins, that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, and that duplicate shared-value names fail at startup.
+The engine's own tests (not the adapter's) check that loaders run in parallel, that stops follow the fixed ranking (decision 0021), that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, that cached routes with route middleware or shared values are rejected, and that duplicate shared-value names fail at startup.
 
 The suite is published with the contract, so outside authors can run it too. See [testing.md](../testing.md).
 
