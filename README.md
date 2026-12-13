@@ -1,0 +1,41 @@
+# Framework design (working title)
+
+Design documents for a Go web framework that is **spiritually similar to Nuxt**: strong conventions, full-stack, type-safe, and simple to deploy. It is not a port of Nuxt.
+
+This repository holds writing only: philosophy, architecture, contracts, decisions and research. Code lives elsewhere, once the contracts are settled.
+
+> **Name:** not decided yet. See [decisions/0005-naming.md](decisions/0005-naming.md). Until then, these documents refer to the parts by their role: *the framework*, *the engine*, *the contract*, *adapters*.
+
+## In one paragraph
+
+Go owns the server: routing, data loading, middleware, the API, caching and background work. The browser is handled by a **renderer adapter**. The default adapter is Vue through Inertia, and a server-driven, LiveView-style adapter is the experiment. Conventions (where a file sits decides what it does) are turned into generated, readable Go code and TypeScript types. The result ships as a single binary.
+
+## Who it is for
+
+- Teams that like Nuxt's way of working but want a Go backend.
+- Go developers who want conventions and a full-stack story without giving up idiomatic Go.
+
+## What it is not
+
+- Not a Nuxt port, and not compatible with Nuxt projects.
+- Not Go running in the browser (see [research/go-in-the-browser.md](research/go-in-the-browser.md)).
+- Not a framework full of magic: anything that is generated can be opened and read.
+
+## Map of this repository
+
+| Path | Contents |
+|---|---|
+| [philosophy.md](philosophy.md) | The principles. Read this first. |
+| [glossary.md](glossary.md) | Fixed meanings for the words we use |
+| [architecture/overview.md](architecture/overview.md) | The layers and how they depend on each other |
+| [contracts/](contracts/) | Plain-language specs: page, renderer, module |
+| [decisions/](decisions/) | One short record per decision, explaining why |
+| [rfcs/](rfcs/) | Open questions and proposals |
+| [research/](research/) | Background: Nuxt's foundations, Laravel Go, Go in the browser |
+| [roadmap.md](roadmap.md) | Phases and when each one counts as done |
+
+## How to contribute
+
+- **To change a principle or contract:** open an RFC in `rfcs/`.
+- **To record a decision:** copy `decisions/0000-template.md`.
+- **To use a term:** check the glossary first. If a term isn't there, add it.
