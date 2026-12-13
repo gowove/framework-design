@@ -29,7 +29,7 @@ Use the standard `net/http` handlers and middleware, pass `context.Context` expl
 The core does as little as possible. Features are modules, and the framework's own features use the same module system everyone else does.
 
 ### 9. Progressive
-Start with just a `pages/` folder. Add an API, middleware, modules and caching only when you need them. A small app should feel small.
+Start with just an `app/pages/` folder. Add an API, middleware, modules and caching only when you need them. A small app should feel small.
 
 ### 10. Predictable for people and agents
 Strict conventions and readable generated code make the framework easy for AI agents to work with as well as people. This is a goal, not a side effect.

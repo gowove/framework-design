@@ -31,7 +31,7 @@ Defines what a renderer adapter must do. This lets the framework support several
 |---|---|---|
 | Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs a Node process. |
 | LiveView-style | Experiment, phase 3 | State lives on the server, updates travel over a WebSocket, and a tiny JS client applies HTML diffs |
-| Go templates | Maybe | Fully server-rendered, no JS required |
+| Go templates | Official, phase 1 (test use), production-ready in phase 3 | Fully server-rendered, no JavaScript required. The official option for teams that want no frontend build. Also the adapter used to prove the contract in phase 1. |
 
 ## Conformance suite
 

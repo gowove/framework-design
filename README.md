@@ -12,8 +12,12 @@ Go owns the server: routing, data loading, middleware, the API, caching and back
 
 ## Who it is for
 
-- Teams that like Nuxt's way of working but want a Go backend.
-- Go developers who want conventions and a full-stack story without giving up idiomatic Go.
+Both audiences, with Nuxt developers first (see [decisions/0007-primary-audience.md](decisions/0007-primary-audience.md)):
+
+- **First:** teams and developers who know Nuxt and want a Go backend.
+- **Also:** Go developers who want conventions and a full-stack framework without giving up idiomatic Go.
+
+When the two pull in different directions, **Go idioms win**.
 
 ## What it is not
 
