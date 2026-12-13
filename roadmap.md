@@ -31,6 +31,7 @@ Starts once the name and the organization exist, because the repositories' names
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
 - Route matching meets its performance budget
 - The first draft of the performance budgets has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/SebbeJohansson/framework-design/issues/15)
+- Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/SebbeJohansson/framework-design/issues/2)
 
 ## Phase 2: Framework and Vue adapter
 - Code generator, with golden-file tests: folders become routes, and props become TypeScript types
