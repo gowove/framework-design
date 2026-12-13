@@ -62,7 +62,9 @@ Starts once the name and the organization exist, because the repositories' names
 - The generated benchmark project, and load tests on dedicated machines against the reference app and RealWorld
 - Release the engine as a standalone package
 
-**Done when:** load tests on the reference app and RealWorld run every night without breaking any budget.
+**Done when:**
+- Load tests on the reference app and RealWorld run every night without breaking any budget
+- The postponed questions [#5](https://github.com/SebbeJohansson/framework-design/issues/5) (typed hooks) and [#6](https://github.com/SebbeJohansson/framework-design/issues/6) (module order) are answered
 
 ## Phase 4: Experiments
 - LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users, and used on at least one overridden route in the reference app
