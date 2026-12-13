@@ -1,6 +1,6 @@
 # RFC 0006: Repositories, phase checks, `generate` without a server, generated names, and the copyright holder
 
-**Status:** proposed
+**Status:** accepted. Recorded in decisions [0040](../decisions/0040-repositories.md), [0041](../decisions/0041-done-when-checks.md), [0042](../decisions/0042-generate-without-a-server.md), [0043](../decisions/0043-generated-code-and-config-names.md) and [0044](../decisions/0044-copyright-holder.md).
 **Related:** the [third fresh-eyes review](../reviews/0003-fresh-eyes-review.md) (findings 2.2, 2.5, 3.1, 3.5, 3.6 and 4.6)
 
 ## Summary
@@ -8,7 +8,7 @@ Answers the design findings from the third fresh-eyes review:
 1. Which repositories the organization has, and what each holds (2.2).
 2. The phase items that have no "done when" check (2.5).
 3. What `generate` does with API routes, page actions and route middleware, and which request steps run when a page is rendered at build time (3.1, 4.6).
-4. The names of the generated folder and the config file, and the TypeScript shape of a loader's error (3.5).
+4. The names of the generated folder and the config file, whether generated code is committed, and the TypeScript shape of a loader's error (3.5).
 5. Who holds the copyright now that the organization exists (3.6).
 
 ## Motivation
@@ -85,9 +85,19 @@ How Nuxt does it: `nuxt generate` renders each page through a real request to th
 | B. `wovegen/` at the root | Visible, but other Go modules could import it. |
 | C. A separate folder for TypeScript, such as `.wove/types/` | Matches Nuxt for the TypeScript half, but splits generated code in two places. |
 
-**Recommended: A.** Whether the folder is committed or ignored by git is left to phase 2 (see open questions).
+**Recommended: A.**
 
-**4b. The config file.** How Nuxt does it: `nuxt.config.ts` at the root.
+**4b. Is generated code committed?** How Nuxt does it: `.nuxt/` is ignored by git, and `nuxi prepare` (usually run after install) creates it after a fresh clone.
+
+| Option | What it means |
+|---|---|
+| A. Neither folder is committed; a `prepare` command | Matches Nuxt. `dev` and `build` regenerate anyway; `wove prepare` makes `go test`, `go vet` and editor support work after a fresh clone. |
+| B. Commit the Go code, ignore the TypeScript | The usual Go habit, so plain Go tools work straight after a clone, but generated diffs show up in reviews and can conflict. |
+| C. Decide in phase 2 | Leaves it open until `dev` and `build` exist. |
+
+**Recommended: C.**
+
+**4c. The config file.** How Nuxt does it: `nuxt.config.ts` at the root.
 
 | Option | What it means |
 |---|---|
@@ -97,7 +107,7 @@ How Nuxt does it: `nuxt generate` renders each page through a real request to th
 
 **Recommended: A.** Plain Go wins conflicts (decision 0007), and a fixed name keeps conventions readable (principle 1).
 
-**4c. The TypeScript shape of a loader's error.** How Nuxt does it: `useFetch` gives `error` as a `FetchError` with a status code, a status message and a message.
+**4d. The TypeScript shape of a loader's error.** How Nuxt does it: `useFetch` gives `error` as a `FetchError` with a status code, a status message and a message.
 
 | Option | What it means |
 |---|---|
@@ -122,17 +132,26 @@ How Nuxt does it: "Nuxt Team".
 
 ## Principles affected
 - 1 (The folder structure is the API): fixed names for the generated folder and the config file.
-- 7 (Idiomatic Go): the generated folder is a normal Go package under `internal/`, and the config file has a plain Go name.
+- 7 (Idiomatic Go): generated Go code is a normal Go package under `internal/`, and the config file has a plain Go name.
 - 10 (Predictable): one request flow at build time and at runtime; build errors and report entries instead of silently broken static sites.
 
 ## Testing impact
 - **Point 2:** new "done when" checks in phases 1–3; the lint check and storage get CI and integration tests.
 - **Point 3:** code generator tests for actions in `generate`; end-to-end tests that middleware runs at build time, that a middleware stop skips the page and reports it, and that API routes are listed in the report.
-- **Point 4:** golden files use `internal/wovegen/`; the page contract's conformance suite checks the error shape, and that internal error text isn't sent in production.
+- **Point 4:** golden files use `internal/wovegen/` and `.wove/types/`; the page contract's conformance suite checks the error shape, and that internal error text isn't sent in production.
 - Points 1 and 5 change no test.
 
 ## Alternatives
 See the tables above.
 
 ## Open questions
-- Is the generated folder committed, as is usual for Go generated code, or ignored by git, as Nuxt does with `.nuxt/`? To be settled in phase 2, with `dev` and `build`.
+None.
+
+## Outcome
+Accepted, with two changes from the recommendations.
+- **Point 1:** as recommended. The reference apps keep three repositories (decision 0026), named `reference-tests`, `reference-nuxt` and `reference-wove`; `docs` comes in phase 2; there's no `examples` and no `testapps`.
+- **Point 2:** as recommended, with the checks worded as proposed.
+- **Point 3:** as recommended: actions are a build error, API routes are left out and reported, and the full flow runs at build time.
+- **Point 4a: option C instead of A.** Generated Go code goes in `internal/wovegen/`, and TypeScript types in `.wove/types/`, like Nuxt's `.nuxt/`.
+- **Point 4b: option A instead of C.** Neither folder is committed. `wove prepare` regenerates them after a fresh clone, and is built with the rest of the CLI in phase 2.
+- **Points 4c, 4d and 5:** as recommended: `config.go`; `{ status, message }`, with only the public message in production and the full text in `dev`; "The Wove Authors".

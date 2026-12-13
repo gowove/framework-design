@@ -12,7 +12,7 @@ Nuxt is less one framework than a stack of smaller layers held together by conve
 | h3 | Minimal HTTP layer | The standard `net/http` package |
 | unjs | Small libraries that also work outside Nuxt | Standalone Go packages |
 | hookable | Lifecycle hooks; Nuxt's core is built from modules | Hooks, registered at startup (typed functions is the leaning, [#5](https://github.com/gowove/framework-design/issues/5)) |
-| `.nuxt/` folder | Generated routes, types and config | The generated folder |
+| `.nuxt/` folder | Generated routes, types and config | `internal/wovegen/` for Go code and `.wove/types/` for TypeScript types (decision 0043) |
 | `nuxt.config` | One layered config file | Typed config in Go, with env overrides |
 | Modules | Extend the framework | Module contract |
 | Layers | One project extends another | Go modules that embed pages and files |

@@ -1,6 +1,6 @@
 # 0005: Naming
 
-**Status:** accepted
+**Status:** accepted, amended by [0040](0040-repositories.md)
 **Date:** 2026-12-13
 **Answers:** issue [#18](https://github.com/gowove/framework-design/issues/18), through [RFC 0005](../rfcs/0005-name.md)
 **Related:** decisions 0004 and 0009
@@ -17,6 +17,7 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 - **The framework is called Wove.** It is a plain English word, the past tense of *weave*: server and client woven together.
 - **Only the framework gets a name.** The engine, the contract and the adapters are named by role, as Go packages: `.../engine`, `.../contract`, `.../adapter/vue`. The engine can get a name of its own if it is ever used without Wove, the way Nitro left Nuxt ("Loom" is noted as an idea).
 - **The GitHub organization is `gowove`,** because the bare name `wove` isn't available. The framework's repository and Go module is **`github.com/gowove/wove`**, so users write `wove.New()`. Other repositories are named by role: `gowove/docs`, `gowove/examples`, `gowove/testapps`, and this design repository, `gowove/framework-design`.
+  > *Amended by decision 0040:* the full list is `wove`, `framework-design`, `reference-tests`, `reference-nuxt`, `reference-wove`, `realworld` and, from phase 2, `docs`. There's no `testapps` and no `examples`.
 - **The engine stays at `github.com/gowove/wove/engine`,** also when it becomes its own Go module in phase 4 (a nested module in the same repository), so no import path changes.
 - **The npm organization is `@gowove`,** for the Vue adapter's JavaScript packages from phase 2 (for example `@gowove/vue`).
 - **No domain for now.** Import paths stay on GitHub (decision 0009), and the docs can be served from GitHub Pages.

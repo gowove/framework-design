@@ -1,6 +1,6 @@
 # 0012: Licenses: MIT for code, CC BY 4.0 for the design documents
 
-**Status:** accepted
+**Status:** accepted, amended by [0044](0044-copyright-holder.md)
 **Date:** 2026-12-13
 **Answers:** issue [#19](https://github.com/gowove/framework-design/issues/19)
 
@@ -11,6 +11,7 @@ The code and the design documents need licenses before anything becomes public. 
 - **Code: MIT.** Applies to the framework repository, the reference app repositories (including their shared test repository, decision 0026) and the RealWorld repository.
 - **This design repository: CC BY 4.0**, once it's public. Until then it stays private and unlicensed.
 - The copyright holder in the MIT license is **Sebastian Johansson**, until the organization (decision 0009) is set up and a different holder is chosen.
+  > *Amended by decision 0044:* the holder is "The Wove Authors", in the code repositories and in this repository.
 
 ## Why
 - MIT is the standard in the Nuxt, Vue and Laravel world, which is the main audience (decision 0007). It's short, simple and widely understood by companies.

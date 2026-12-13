@@ -57,8 +57,9 @@ The layout follows Nuxt 4: the app lives in `app/`, while `server/`, `shared/`, 
 | `shared/` | Go types used by both pages and the API; these generate TypeScript. |
 | `public/` | Static files served as they are. |
 | `modules/` | Local modules. |
-| config file (project root) | The app's typed config struct, with environment overrides ([decision 0023](../decisions/0023-config.md)). |
-| generated folder | Generated Go code and TypeScript types. Not edited by hand. |
+| `config.go` (project root) | The app's typed config struct, with environment overrides ([decision 0023](../decisions/0023-config.md)). |
+| `internal/wovegen/` | Generated Go code. Not edited by hand, and not committed ([decision 0043](../decisions/0043-generated-code-and-config-names.md)). |
+| `.wove/types/` | Generated TypeScript types. Not edited by hand, and not committed. |
 
 All Go code in these folders must still be idiomatic Go. Where a Nuxt convention would force non-idiomatic Go, the Go way wins.
 
@@ -75,7 +76,7 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 9. The adapter writes the page or error page; the engine writes redirects, unless the adapter declares that it writes them. If any loader returned an error, or the page stopped, the response is not cached.
 10. If there are deferred loaders, the browser fetches them straight afterwards, through a partial rerun.
 
-A **partial rerun** follows the same flow, including server middleware and route middleware, but never uses the cache (step 3) and runs only the named loaders. A **static build** runs the flow once per page at build time, with empty shared values. Failing pages are skipped and listed in a report; the build only fails with a fail-on-error flag ([decision 0027](../decisions/0027-static-build-errors.md)).
+A **partial rerun** follows the same flow, including server middleware and route middleware, but never uses the cache (step 3) and runs only the named loaders. A **static build** runs the whole flow once per page at build time, including server middleware and route middleware, on a `GET` request with no cookies and no user, and with empty shared values. A redirect or error from middleware skips the page. In `generate`, a page with an action is a build error, and API routes are left out and reported ([decision 0042](../decisions/0042-generate-without-a-server.md)). Failing pages are skipped and listed in a report; the build only fails with a fail-on-error flag ([decision 0027](../decisions/0027-static-build-errors.md)).
 
 ## Code generation
 
