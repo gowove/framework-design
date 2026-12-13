@@ -38,6 +38,9 @@ There are three main parts to name, possibly four: the **framework**, the **engi
 | Flyggo | Swedish *flygg*, "fledged, ready to leave the nest" | Framework |
 | Riggo | Swedish *rigga*, "to rig or set up" | Framework or CLI |
 | Hyggo | *hygge* (cosy) / Swedish *hygglig* (decent, nice) | Framework |
+| Timra | Swedish, "to build with timber" (log houses) | Framework |
+| Grund | Swedish, "foundation"; related to English "ground" | Framework |
+| Pakt | Swedish, "pact" | Contract |
 
 ## Names that describe each part's job
 
@@ -49,6 +52,19 @@ Like "Nitro" does for Nuxt's engine: each name should say what the part is for.
 | Engine | Drive the server and make it fast | **Gnisto** (*gnista*, spark: the ignition) | **Eldo** (*eld*, fire: the fuel) | **Drivo** (*drivkraft*, driving force) |
 | Contract | The agreement every part keeps | **Ting** (the assembly where agreements were made) | **Fogo** (*fog*, the joint between two boards) | **Lofto** (*löfte*, a promise) |
 | Adapters | Carry the page across to the browser | **Bryggo** (*brygga*, a jetty or bridge) | **Ferjo** (*färja*, a ferry) | **Budo** (*bud*, a messenger) |
+
+## Real words, used as they are
+
+Real Swedish and Old Norse words, unchanged, so they don't sound invented. No å, ä or ö.
+
+| Part | Options |
+|---|---|
+| Framework | **Timra** (to build with timber), **Gard** (a farmstead: many buildings, one yard), **Grund** (foundation), **Syll** (the sill beam a timber house rests on), **Stav** (the posts a stave church stands on), **Knut** (the corner joint where logs lock together) |
+| Engine | **Gnista** (spark), **Brasa** (a log fire), **Smedja** (forge), **Fors** (rapids, which once powered mills), **Bloss** (a flare or torch), **Eld** (fire) |
+| Contract | **Ting** (assembly), **Pakt** (pact), **Handslag** (a handshake that seals a deal), **Avtal** (agreement), **Ord** (your word, as in giving your word), **Sigill** (a seal) |
+| Adapters | **Brygga** (jetty), **Vad** (ford), **Bud** (messenger), **Sund** (a strait connecting two shores), **Kanal** (channel), **Hamn** (harbour) |
+
+Clashes to keep in mind: Gard may be read as "guard"; Vad means "what" in Swedish; Knut is also a common first name; Ord also suggests "ordinal" in code; Sund also means "healthy" in Swedish. Lag (Old Norse for "law") was left out because "lag" means slowness in tech.
 
 ## Earlier rounds (set aside)
 
