@@ -40,7 +40,7 @@ The wish is to move load tests and the Nuxt comparison to dedicated machines whe
 Until then, side-by-side ratios on free runners are the main signal, and absolute numbers are indicative only. Results from a local machine can complement them (decision 0019).
 
 ## Consequences
-- **Absolute budgets are shaky on shared machines** (for example "startup under 100 ms"). Phase 1 decides, with real measurements, which budgets stay absolute and which become ratios against the main branch ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)). The 5% slowdown limit may need to be looser, or checked only on side-by-side ratios.
+- **Absolute budgets are shaky on shared machines** (for example "startup under 100 ms"). Phase 1 decides, with real measurements, which budgets stay absolute and which become ratios against the main branch ([#15](https://github.com/gowove/framework-design/issues/15)). The 5% slowdown limit may need to be looser, or checked only on side-by-side ratios.
 - Every performance job runs both sides, so jobs take roughly twice as long.
 - Private repositories have a monthly allowance of free minutes; public repositories don't have that limit. Nightly load tests may need to run less often while the framework repository is private.
 - Earlier documents that mention dedicated machines (decisions 0006 and 0013, and the testing strategy) are updated to point here.

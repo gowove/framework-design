@@ -36,8 +36,8 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
 - Route matching meets its performance budget
 - Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile
-- The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/SebbeJohansson/framework-design/issues/15)
-- Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/SebbeJohansson/framework-design/issues/2)
+- The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/gowove/framework-design/issues/15)
+- Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/gowove/framework-design/issues/2)
 
 ## Phase 2: Framework and Vue adapter
 - Code generator, with golden-file tests: folders become routes, and props become TypeScript types
@@ -68,7 +68,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - Startup time and code-generation time are within budget
 - A **first, preliminary comparison with Nuxt, with caching off**, has been measured and published. It's labelled preliminary, because the caching-on half needs route rules (phase 3).
 - The parts of the page and renderer contracts built in phase 2 are marked **accepted**
-- The postponed questions [#10](https://github.com/SebbeJohansson/framework-design/issues/10) (code-generation speed), [#11](https://github.com/SebbeJohansson/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/SebbeJohansson/framework-design/issues/12) (test helpers) are answered
+- The postponed questions [#10](https://github.com/gowove/framework-design/issues/10) (code-generation speed), [#11](https://github.com/gowove/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/gowove/framework-design/issues/12) (test helpers) are answered
 
 ## Phase 3: Production features
 - Route rules: cached (stale-while-revalidate), static (prerendered during `build`), client-only, and per-route adapter overrides, each with end-to-end tests; unsupported rules are build errors ([decision 0037](decisions/0037-route-rules-in-practice.md))
@@ -89,7 +89,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - Load tests on the reference app and RealWorld run every night without breaking any budget
 - The engine's standalone example runs and is covered by tests
 - v1 is released
-- The postponed questions [#5](https://github.com/SebbeJohansson/framework-design/issues/5) (typed hooks) and [#6](https://github.com/SebbeJohansson/framework-design/issues/6) (module order) are answered
+- The postponed questions [#5](https://github.com/gowove/framework-design/issues/5) (typed hooks) and [#6](https://github.com/gowove/framework-design/issues/6) (module order) are answered
 
 ## v1
 Released when phase 3 is done. Every contract part built so far becomes **stable**, under Go's compatibility promise. Phase 4 ships as 1.x releases, with its features marked experimental until proven ([decision 0035](decisions/0035-v1.md)).
