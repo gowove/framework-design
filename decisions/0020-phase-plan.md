@@ -1,6 +1,6 @@
 # 0020: Phase plan fixes: route rules in phase 3, tooling in phase 1, tagged tests
 
-**Status:** accepted
+**Status:** accepted, amended by [0034](0034-feature-schedule.md)
 **Date:** 2026-12-13
 **Related:** the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 2.3–2.7, 2.12, 2.15, 3.12, 3.13 and 4.6)
 
@@ -28,6 +28,7 @@ Nuxt 3 added route rules shortly before its first stable release, after server r
 - Each test in the shared end-to-end suite is **tagged with the phase and feature it needs**. Each phase runs only the tags that should pass by then; the Nuxt 4 version runs the whole suite.
 - Running end-to-end tests against both `dev` and `build` starts in **phase 2**.
 - In phase 1, head is limited to the **page title**, through the Go templates adapter. Full head and SEO come with layouts and head handling in phase 2.
+  > *Amended by decision 0034:* layouts and their loaders come in phase 1; full head and SEO stay in phase 2.
 
 ### The engine is documented for standalone use in phase 3
 - In **phase 3** the engine gets its own docs and an example of using it without the framework, **from the same Go module**.

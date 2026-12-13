@@ -1,6 +1,6 @@
 # RFCs
 
-An RFC is a written proposal for a decision: changing a principle, a contract or the architecture, or answering an open question. **Every decision starts as an RFC** ([decision 0029](../decisions/0029-rfcs-for-every-decision.md)); decisions 0001–0030, made during phase 0, are the exception.
+An RFC is a written proposal for a decision: changing a principle, a contract or the architecture, or answering an open question. **Every decision starts as an RFC** ([decision 0029](../decisions/0029-rfcs-for-every-decision.md)); decisions 0001–0030, made during phase 0, are the exception (except decision 0005, accepted through [RFC 0005](0005-name.md)).
 
 ## Process
 All in one pull request:

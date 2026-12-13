@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Answers:** issue #14
+**Answers:** issue [#14](https://github.com/gowove/framework-design/issues/14)
 
 ## Context
 Load-test results are only comparable when they come from stable hardware. Ordinary CI machines share their CPUs with other users, so absolute results can vary by 10–20% between runs. The project has no budget for paid or dedicated machines.

@@ -48,7 +48,7 @@ Nuxt publishes no such budgets.
 | Temporary safe names | Simple, but the trial of decision 0022 in phase 1 becomes less real. |
 
 ## Principles affected
-- 9 (Progressive): unfinished features ship marked experimental after v1.
+- 10 (Predictable): unfinished features ship marked experimental after v1, so users know what may still change.
 - 11 (Tested first): load tests get budgets to fail on.
 
 ## Testing impact

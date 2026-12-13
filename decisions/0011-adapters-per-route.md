@@ -1,8 +1,8 @@
 # 0011: A default adapter per project, with per-route overrides
 
-**Status:** accepted, amended by [0020](0020-phase-plan.md)
+**Status:** accepted, amended by [0020](0020-phase-plan.md) and [0038](0038-layouts-per-adapter-and-unmatched-routes.md)
 **Date:** 2026-12-13
-**Answers:** issue #7
+**Answers:** issue [#7](https://github.com/gowove/framework-design/issues/7)
 
 ## Context
 A project might want a different renderer adapter on some routes, for example one live page using the LiveView-style adapter in an otherwise Vue app. Nuxt only has Vue, so it never faces this choice, but it does let each route choose how it renders through `routeRules` (server-rendered, static, cached or client-only).

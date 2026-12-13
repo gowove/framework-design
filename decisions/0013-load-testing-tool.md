@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0026](0026-shared-test-repository.md)
 **Date:** 2026-12-13
-**Answers:** issue #13
+**Answers:** issue [#13](https://github.com/gowove/framework-design/issues/13)
 
 ## Context
 The testing strategy needs a load-testing tool for throughput, response times, memory under load and concurrent users. Nuxt doesn't prescribe one; Node benchmarks often use `autocannon`.

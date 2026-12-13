@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0020](0020-phase-plan.md)
 **Date:** 2026-12-13
-**Answers:** issue #16
+**Answers:** issue [#16](https://github.com/gowove/framework-design/issues/16)
 
 ## Context
 We want to show, not just claim, whether the framework is faster than Nuxt. A comparison that favours one side would be worthless, and would hurt trust with the main audience (decision 0007).

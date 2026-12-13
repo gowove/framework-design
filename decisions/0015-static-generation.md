@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0027](0027-static-build-errors.md) and [0037](0037-route-rules-in-practice.md)
 **Date:** 2026-12-13
-**Answers:** issue #9
+**Answers:** issue [#9](https://github.com/gowove/framework-design/issues/9)
 
 ## Context
 Static generation renders pages to files at build time, so they can be served without a server.

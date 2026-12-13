@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Answers:** issue #18, through [RFC 0005](../rfcs/0005-name.md)
+**Answers:** issue [#18](https://github.com/gowove/framework-design/issues/18), through [RFC 0005](../rfcs/0005-name.md)
 **Related:** decisions 0004 and 0009
 
 ## Context
@@ -16,7 +16,7 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 ## Decision
 - **The framework is called Wove.** It is a plain English word, the past tense of *weave*: server and client woven together.
 - **Only the framework gets a name.** The engine, the contract and the adapters are named by role, as Go packages: `.../engine`, `.../contract`, `.../adapter/vue`. The engine can get a name of its own if it is ever used without Wove, the way Nitro left Nuxt ("Loom" is noted as an idea).
-- **The GitHub organization is `gowove`,** because the bare name `wove` isn't available. The framework's repository and Go module is **`github.com/gowove/wove`**, so users write `wove.New()`. Other repositories are named by role: `gowove/docs`, `gowove/examples`, `gowove/testapps`, and this design repository once moved.
+- **The GitHub organization is `gowove`,** because the bare name `wove` isn't available. The framework's repository and Go module is **`github.com/gowove/wove`**, so users write `wove.New()`. Other repositories are named by role: `gowove/docs`, `gowove/examples`, `gowove/testapps`, and this design repository, `gowove/framework-design`.
 - **The engine stays at `github.com/gowove/wove/engine`,** also when it becomes its own Go module in phase 4 (a nested module in the same repository), so no import path changes.
 - **The npm organization is `@gowove`,** for the Vue adapter's JavaScript packages from phase 2 (for example `@gowove/vue`).
 - **No domain for now.** Import paths stay on GitHub (decision 0009), and the docs can be served from GitHub Pages.
@@ -78,7 +78,7 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 
 ## Comparison
 
-Ratings are 1–3, where 3 is best. "Known risk" covers only conflicts we already know about; nothing has been checked for availability yet.
+Ratings are 1–3, where 3 is best. "Known risk" covers only conflicts we already know about; availability was checked later, in [RFC 0005](../rfcs/0005-name.md).
 
 | | Fits the roles | Easy to say | Memorable | Known risk | Notes |
 |---|---|---|---|---|---|
@@ -131,5 +131,5 @@ These could be mixed across families if one family doesn't work as a whole.
 | Argo, Cargo, Hugo, Nesto, Domo | Well-known projects or companies |
 
 ## Next steps
-1. Move this repository into the `gowove` organization.
+1. ~~Move this repository into the `gowove` organization.~~ Done.
 2. Do the trademark follow-ups (EUIPO, PRV, US serial 99774574).

@@ -17,7 +17,7 @@ Modules weren't in the layer diagram or the dependency rules, so it wasn't said 
 ## Why
 - Modules add middleware, routes and use storage, which live in the engine, so they need it.
 - Keeping them away from the framework layer and adapters keeps the dependency direction clean: the framework loads modules, not the other way round.
-- One lint check for every rule (principle 2).
+- One lint check for every rule (principle 10: the rules are checked the same way everywhere).
 
 ## Consequences
 - The layer diagram and the dependency rules in the architecture overview include modules.

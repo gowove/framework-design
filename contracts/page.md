@@ -7,7 +7,8 @@
 | Views, page declarations, named loaders, results, required loaders, panics | Phase 1 | Draft |
 | Stops ranking, including the layout level | Phase 1 | Draft |
 | Layouts, with their loaders | Phase 1 | Draft |
-| Head | Phase 2 | Draft |
+| Head: the page title | Phase 1 | Draft |
+| Head: everything else (meta tags, SEO) | Phase 2 | Draft |
 | Deferred loaders, partial reruns | Phase 2 | Draft |
 | Actions | Phase 2 | Draft |
 | Generated types | Phase 2 | Draft |
@@ -24,7 +25,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 | Part | Required | Description |
 |---|---|---|
 | Route pattern | Yes | Comes from the view file's location, exactly as in Nuxt: `app/pages/countries/[code].vue` gives `/countries/[code]` (see [decision 0022](../decisions/0022-writing-pages-and-api-routes.md)) |
-| View | Yes | The view file that decides the route, for example `app/pages/countries/[code].vue`, or `Path` for adapters whose views are written in Go code. The adapter decides how to render it. |
+| View | Yes | The view file that decides the route, for example `app/pages/countries/[code].vue`, or `Path` for adapters whose views are written in Go code, for example the LiveView-style adapter ([decision 0022](../decisions/0022-writing-pages-and-api-routes.md)). The adapter decides how to render it. |
 | Named loaders | No | Zero or more server-side functions that each produce one named piece of data |
 | Layout | No | Name of a layout; the default is `default`, and a page can opt out. A layout can have its own named loaders. |
 | Route middleware | No | An ordered list of named middleware |
@@ -150,6 +151,19 @@ When the adapter is asked to **render an error page**:
 
 When the adapter is asked to **write a redirect** (only if it declares that feature):
 - It receives the target and the status code, and must not render a page.
+
+## Conformance suite
+
+The page contract has its own conformance suite, run against the engine and published with the contract, so another engine could run it too ([decision 0032](../decisions/0032-contract-parts.md)). Each part's tests are added in the phase that builds it. It checks at least:
+- loaders run in parallel, and stops follow the fixed ranking, including the layout level (decision 0021)
+- a failed required loader gives an error page, and a panic gives a 500
+- layouts and their loaders run with the page
+- responses with loader errors aren't cached, and cached routes with route middleware or shared values are rejected
+- duplicate shared-value names fail at startup
+- actions run and return their result to the page
+- deferred loaders arrive after the first response, and partial reruns run only the named loaders and reject unknown names
+
+See [testing.md](../testing.md).
 
 ## Planned
 
