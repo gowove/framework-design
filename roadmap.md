@@ -16,7 +16,7 @@ Starts when phase 0 is done. The name and the organization had to exist first, b
 
 1. **Test setup first:**
    - CI that runs unit tests with the race detector, fuzz tests, end-to-end tests and benchmarks
-   - The shared test repository for the twin reference apps ([decision 0026](decisions/0026-shared-test-repository.md)), with the shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists. Each test is **tagged with the phase and feature it needs**, and each phase runs only the tags that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
+   - The shared test repository for the twin reference apps, `gowove/reference-tests` (decisions [0026](decisions/0026-shared-test-repository.md) and [0040](decisions/0040-repositories.md)), with the shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists. Each test is **tagged with the phase and feature it needs**, and each phase runs only the tags that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
    - The Nuxt 4 version of the reference app, so the whole shared suite is proven against a known-good implementation
    - Benchmarks and budgets prepared for route matching and rendering
    - **Load-test tooling:** k6 on free runners with side-by-side runs ([decision 0016](decisions/0016-performance-machines.md)), and a simple way to run benchmarks locally and save the results with a machine profile ([decision 0019](decisions/0019-local-results.md))
@@ -34,6 +34,8 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - The Go templates adapter passes the conformance suite
 - The parts of the page and renderer contracts built in phase 1 are marked **accepted**, after passing their conformance suites ([decision 0032](decisions/0032-contract-parts.md))
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
+- The dependency lint check runs in CI and fails on a forbidden import
+- In-memory storage is covered by the engine's integration tests
 - Route matching meets its performance budget
 - Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile
 - The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/gowove/framework-design/issues/15)
@@ -42,7 +44,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 ## Phase 2: Framework and Vue adapter
 - Code generator, with golden-file tests: folders become routes, and props become TypeScript types
 - The generated benchmark project (1,000+ pages), for code-generator speed and route matching at scale
-- CLI: `dev` (with hot reload), `build` (one binary)
+- CLI: `dev` (with hot reload), `build` (one binary), and `prepare`, which regenerates code after a fresh clone ([decision 0043](decisions/0043-generated-code-and-config-names.md))
 - The Vue + Inertia adapter, including server-side rendering through Node. It must pass the conformance suite.
 - Head handling (layouts arrive in phase 1)
 - The `add` command ([decision 0034](decisions/0034-feature-schedule.md))
@@ -64,6 +66,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - A Nuxt developer can build the reference app (the pages tagged for phase 2, with the Vue adapter) in under an hour, without reading the source
 - A Go developer without Nuxt experience can build the same pages in under an hour, and the code passes `go vet` and `staticcheck` without warnings
 - The "Coming from Nuxt" guide covers every concept in the reference app
+- `add` creates a page, an API route and a module that build and run without changes
 - `build` produces a single binary within the size budget; it starts Node itself for Vue server rendering, and runs without Node when server rendering is off ([decision 0025](decisions/0025-node-for-server-rendering.md))
 - Startup time and code-generation time are within budget
 - A **first, preliminary comparison with Nuxt, with caching off**, has been measured and published. It's labelled preliminary, because the caching-on half needs route rules (phase 3).
@@ -88,6 +91,8 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - The module system passes its conformance suite, with both its build part and its runtime part ([decision 0028](decisions/0028-module-build-and-runtime.md)), and at least one official module uses it; the module contract's phase 3 parts, and the page and renderer parts built in phase 3, are marked **accepted**
 - Load tests on the reference app and RealWorld run every night without breaking any budget
 - The engine's standalone example runs and is covered by tests
+- Background tasks, designed in their own RFC, run in the reference app or RealWorld and are covered by tests, marked experimental
+- At least one storage backend besides memory passes the same storage tests as the in-memory one
 - v1 is released
 - The postponed questions [#5](https://github.com/gowove/framework-design/issues/5) (typed hooks) and [#6](https://github.com/gowove/framework-design/issues/6) (module order) are answered
 

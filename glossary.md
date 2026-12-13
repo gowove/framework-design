@@ -27,7 +27,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Module** | A Go package that extends the framework through a setup function and hooks. Not the same as a **Go module**, Go's unit of versioning; always write "Go module" for that. |
 | **Hook** | A named, typed point in the lifecycle where a module can add behavior. |
 | **Layer** | A module whose build part adds a whole app (pages, layouts and files), packaged as a Go module, so another app can extend it. Phase 4. |
-| **Generated code** | Go code and TypeScript types written by the code generator into a generated folder. Readable, never edited by hand. |
+| **Generated code** | Go code in `internal/wovegen/` and TypeScript types in `.wove/types/`, written by the code generator. Readable, never edited by hand, and not committed; `wove prepare` regenerates them after a fresh clone ([decision 0043](decisions/0043-generated-code-and-config-names.md)). |
 | **Conformance suite** | The test suite that ships with a contract. The engine must pass the page contract's suite, every adapter the renderer contract's, and every module the module contract's. |
 | **Reference app** | The simple content app (REST Countries data) built in both Nuxt 4 and our framework, with one shared end-to-end suite. See [decision 0008](decisions/0008-test-projects.md). |
 | **Twin app** | The same app built in two frameworks and tested with the same suite. The reference app is our twin app. |
@@ -59,7 +59,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Head** | A page's title and meta tags: fixed, or a function of its loaders' results |
 | **Storage** | The engine's key-value storage, used by the cache. In memory by default. |
 | **Background task** | Work the engine runs outside a request, such as a scheduled job. Phase 3, experimental; designed in its own RFC ([decision 0034](decisions/0034-feature-schedule.md)). |
-| **Static build report** | The list of skipped pages and bad links at the end of `generate`. With the fail-on-error flag, a non-empty report fails the build ([decision 0027](decisions/0027-static-build-errors.md)). |
+| **Static build report** | The list of skipped pages, bad links and left-out API routes at the end of `generate`. With the fail-on-error flag, a non-empty report fails the build ([decision 0027](decisions/0027-static-build-errors.md), [decision 0042](decisions/0042-generate-without-a-server.md)). |
 | **RealWorld** | The *Conduit* app from the RealWorld project, a well-known benchmark app with login and forms. A test project ([decision 0008](decisions/0008-test-projects.md)). |
 | **Yggdrasil** | Sebastian Johansson's existing Go agent project with a custom Nuxt frontend, converted to our framework in phase 4. A test project ([decision 0008](decisions/0008-test-projects.md)). |
 | **Phase** | One step of the roadmap (0 to 4). A phase starts when the previous one's "done when" is met. |

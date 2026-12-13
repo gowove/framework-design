@@ -126,7 +126,7 @@ Data that every page needs, such as the logged-in user or a flash message.
 ## Types
 
 - Every loader's data and every shared value must be a Go type that can be serialized to JSON.
-- **Each named loader generates a TypeScript type of `{ data, error }`**, so the frontend has to handle the error case. For a deferred loader, the type also makes clear that the data can be missing at first.
+- **Each named loader generates a TypeScript type of `{ data, error }`**, so the frontend has to handle the error case. `error` is `{ status: number; message: string } | null`. In production, `message` is only the error's public message; internal error text stays on the server. In `dev`, the full text is shown ([decision 0043](../decisions/0043-generated-code-and-config-names.md)). For a deferred loader, the type also makes clear that the data can be missing at first.
 - **Each shared value generates its own TypeScript type**, available on every page next to the page's own data. This is piece by piece, like Nuxt's `useState` and Pinia stores.
 - Anything in loader data or shared values is sent to the browser. Secrets must never be in them.
 
