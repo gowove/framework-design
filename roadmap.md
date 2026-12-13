@@ -52,6 +52,7 @@ Starts once the name and the organization exist, because the repositories' names
 - `build` produces a single binary within the size budget
 - Startup time and code-generation time are within budget
 - The first comparison with Nuxt has been measured and published
+- The postponed questions [#10](https://github.com/SebbeJohansson/framework-design/issues/10) (code-generation speed), [#11](https://github.com/SebbeJohansson/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/SebbeJohansson/framework-design/issues/12) (test helpers) are answered
 
 ## Phase 3: Production features
 - Route rules: cached (stale-while-revalidate), static, client-only, and per-route adapter overrides, each with end-to-end tests

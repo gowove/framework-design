@@ -22,9 +22,9 @@ A running list of questions that need answers before or during phase 1. Each que
 - Can static generation work with every adapter? ([#9](https://github.com/SebbeJohansson/framework-design/issues/9)) **Answered:** adapters declare support; pages are found by following links plus explicit lists. See [decision 0015](../decisions/0015-static-generation.md).
 
 ## Developer experience
-- How fast must code generation be for `dev` to feel instant? ([#10](https://github.com/SebbeJohansson/framework-design/issues/10))
-- How are the Go dev server and Vite run together? ([#11](https://github.com/SebbeJohansson/framework-design/issues/11))
-- Which test helpers ship with the framework? ([#12](https://github.com/SebbeJohansson/framework-design/issues/12))
+- How fast must code generation be for `dev` to feel instant? ([#10](https://github.com/SebbeJohansson/framework-design/issues/10)) **Postponed to phase 2**, when the code generator and `dev` are built. *Leaning:* keep the 200 ms budget for 100 pages, and regenerate only when files are added, removed or renamed, as Nuxt does.
+- How are the Go dev server and Vite run together? ([#11](https://github.com/SebbeJohansson/framework-design/issues/11)) **Postponed to phase 2**, when `dev` and the Vue adapter are built. *Leaning:* one command and one port, like Nuxt: `dev` starts Vite in the background and forwards asset requests to it.
+- Which test helpers ship with the framework? ([#12](https://github.com/SebbeJohansson/framework-design/issues/12)) **Postponed to phase 2**, when the test helpers are built. *Leaning:* the four helpers in [testing.md](../testing.md), plus one for partial reruns and deferred loaders.
 
 ## Testing
 - Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13)) **Answered:** k6, with Go benchmarks for micro-level tests. See [decision 0013](../decisions/0013-load-testing-tool.md).
