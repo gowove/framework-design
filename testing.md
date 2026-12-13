@@ -106,7 +106,7 @@ Two supporting pieces live inside the framework repository:
 | Every night | End-to-end on all browsers, load tests, the Nuxt comparison (less often while the framework repository is private, to stay within the free minutes) |
 | Every release | Everything, with results published in the release notes |
 
-Performance tests run on **GitHub's free hosted runners**. Because their CPUs are shared, comparisons run **side by side in the same job**, alternating several rounds, and results are reported as **ratios** (for example "2.3× faster"). Absolute numbers are indicative only. See [decision 0016](decisions/0016-performance-machines.md).
+Performance tests run on **GitHub's free hosted runners**. Because their CPUs are shared, comparisons run **side by side in the same job**, alternating several rounds, and results are reported as **ratios** (for example "2.3× faster"). Absolute numbers are indicative only. This is a stopgap: free runners are noisy, and the goal is to move to **dedicated machines** when funds or sponsors allow. See [decision 0016](decisions/0016-performance-machines.md) for the downsides.
 
 ## Testing for people who use the framework
 Apps built with the framework should be easy to test too. The framework ships helpers to:

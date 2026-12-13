@@ -13,12 +13,31 @@ Load-test results are only comparable when they come from stable hardware. Ordin
 - **Results are reported as ratios** between the two sides, for example "2.3× faster" or "4% slower", with the median and spread over all rounds.
 - **Absolute numbers** (requests per second, milliseconds) are published as **indicative only**, together with the runner's hardware.
 - **Maintained by Sebastian Johansson**, as part of the CI setup (decision 0009).
-- **Revisit** if funds or sponsors appear, or if a free dedicated option (such as Oracle Cloud's Always Free tier) becomes practical.
+- **This is a stopgap.** The goal is to move to **dedicated, consistent machines** once funds, sponsors or a suitable free option (such as Oracle Cloud's Always Free tier) appear. Free runners are what we can afford now, not what we'd choose.
 
 ## Why
 - Free, with no hardware to maintain.
 - What matters most is comparison: against Nuxt, and old version against new. Running both sides on the same machine in the same job cancels most of the shared hardware's noise.
 - Alternating rounds cancels slow drift during a run, such as other users' load changing.
+
+## Downsides of free runners
+- **Noisy results:** the CPUs are shared with other users, so the same test can vary by 10–20% between runs. Side-by-side runs reduce this, but don't remove it.
+- **Absolute numbers can't be trusted:** requests per second, startup time and latency depend on whatever else runs on the machine. Budgets like "startup under 100 ms" can fail or pass by luck.
+- **Small regressions can hide:** a 2–3% slowdown can disappear in the noise, so the 5% limit is hard to enforce reliably.
+- **Hardware can change without notice:** GitHub may move runners to other CPU types, which breaks comparisons over time (for example a performance history across releases).
+- **No control over the machine:** CPU frequency scaling, turbo and background services can't be turned off or pinned.
+- **Limited resources:** a few CPU cores and limited memory, so heavy load tests can't push either framework to its real limit, and the load generator (k6) competes with the server being tested on the same machine.
+- **Time limits:** free minutes are capped for private repositories, and long jobs have a maximum run time, which limits how many rounds we can run.
+- **Weaker public claims:** results from shared machines are easier for others to question, which matters for the Nuxt comparison (decision 0017).
+
+## Future: dedicated machines
+The wish is to move load tests and the Nuxt comparison to dedicated machines when possible. That would give:
+- stable absolute numbers, so budgets can be absolute again;
+- a reliable performance history across releases;
+- the load generator on a separate machine from the server being tested;
+- stronger public results.
+
+Until then, side-by-side ratios on free runners are the main signal, and absolute numbers are indicative only.
 
 ## Consequences
 - **Absolute budgets are shaky on shared machines** (for example "startup under 100 ms"). Phase 1 decides, with real measurements, which budgets stay absolute and which become ratios against the main branch ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)). The 5% slowdown limit may need to be looser, or checked only on side-by-side ratios.
