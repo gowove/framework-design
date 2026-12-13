@@ -6,7 +6,7 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 - Philosophy, architecture, the three contracts and the first decisions written down
 - Testing strategy, performance budgets and the test projects described
 - Name decided: **Wove** (decision 0005) ✅
-- GitHub organization created under that name (`gowove`) ✅, and this repository moved into it
+- GitHub organization created under that name (`gowove`), and this repository moved into it ✅
 - Open questions in RFC 0001 answered, or deliberately postponed (postponed questions carry the `postponed` label and their phase's milestone)
 
 **Done when:** all items above are complete, and someone who wasn't part of the discussions can read this repository and explain the project back.
