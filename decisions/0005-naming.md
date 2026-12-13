@@ -1,6 +1,6 @@
 # 0005: Naming
 
-**Status:** proposed, comparing finalists
+**Status:** proposed
 **Date:** 2026-12-13
 
 ## Context
@@ -18,7 +18,30 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 - Free on GitHub and on Go's package index, with no trademark problems
 - Not confusable with an existing framework or tool
 
-## Finalists
+## Proposal
+
+| Part | Name | Origin |
+|---|---|---|
+| Framework | **Byggo** | Swedish *bygga*, "to build". Reads as "big Go" in English. |
+| Engine | **Kerno** | Esperanto for "core" |
+| Contract | **Ting** | The Old Norse assembly where people met and agreed |
+| Adapters | **Vy** | Swedish for "view", as Vue is in French. Used as a prefix: `vy-vue`, `vy-live`. |
+
+**Alternative framework name: Gogard.** Go + *gard* (a yard or realm, as in Asgard and Midgard): "the realm of Go". "Go" sits at the start, so it needs no styling to be seen. It may sound slightly "fantasy".
+
+### Styling Byggo
+- **Logo:** *bygg* and *go* share the same "g", so both words stay whole. Tagline: **"Bygg. Go."** ("Build. Go.").
+- **Don't** split it as byg**go**: "byg" isn't Swedish (in Danish it means "barley", or "build!").
+- **Code:** always lowercase (`byggo`, `kerno`, `ting`, `vy-vue`). **Prose:** capitalised.
+- Avoid Go's official logo and exact brand blue, and Vue's V-shaped logo.
+
+### Known concerns about Byggo
+- In Swedish, an "-o" ending often makes a slangy nickname for a person (*fyllo*, *pucko*), so *Byggo* can sound like a joking name for a builder.
+- Pronunciation varies: "BIG-go" (English), "BÜG-go" (Swedish), sometimes "BYE-go".
+- An "-go" ending alone doesn't say "Go" (compare Django and Mongo), so a description such as "a full-stack framework for Go" helps.
+- Suggested test: show the name to two Swedes, one Dane and two non-Nordic developers, and ask what they think it is and how they say it.
+
+## Earlier finalist families
 
 | | Framework | Engine | Contract | Adapters | CLI |
 |---|---|---|---|---|---|
@@ -51,13 +74,17 @@ These could be mixed across families if one family doesn't work as a whole.
 | Framework | **Folio** (pages), **Clay** (a material you shape), **Byggo** (to build), **Timra** (to build with timber) |
 | Engine | **Kiln**, **Fors**, **Mainspring** (the spring that powers a watch) |
 | Contract | **Warp** (fixed threads), **Slip** (joins pieces), **Clef** (how everything is read), **Ting**, **Pakt** |
-| Adapters | **Timbre**, **Projection** (how the world is drawn flat), **Glaze**, **Sund** |
+| Adapters | **Vy**, **Timbre**, **Projection** (how the world is drawn flat), **Glaze**, **Sund** |
 
 ## Other candidates
 
 **Coined Nordic:** Fulgo (full + Go; Latin "I flash"), Corgo (core + Go), Nuvo ("new"), Tryggo (*trygg*, safe), Bryggo (*brygga*, jetty), Flyggo (*flygg*, fledged), Riggo (*rigga*, to set up), Hyggo (cosy), Stomo, Gnisto, Eldo, Drivo, Fogo, Lofto, Ferjo, Budo.
 
 **Real Nordic:** Grund (foundation), Gard (farmstead), Syll (sill beam), Stav (stave), Knut (log-corner joint), Gnista (spark), Brasa (log fire), Smedja (forge), Bloss (flare), Eld (fire), Handslag (handshake), Avtal (agreement), Ord (your word), Sigill (seal), Brygga (jetty), Vad (ford), Bud (messenger), Kanal (channel), Hamn (harbour).
+
+**Go first:** Goby (Go + *by*, a village; also a small fish), Gohavn (Go + *havn*, harbour), Gostav (a pun on Gustav), Gohem (Go + *hem*, home), Golund (Go + *lund*, grove), Gotun (Go + *tun*, farmyard), Gobo (a stage-light stencil), Gotland, Godis.
+
+**More per part:** framework: Kadro, Hejmo, Bazo, Arbo, Bieno, Bygg, Varv, Koti, Tupa, Bo; engine: Forto, Fulmo, Fajro, Rapido, Pulso, Sampo, Tuli, Brus, Hast, Ignis; contract: Pakto, Akordo, Promeso, Sigelo, Vorto, Lova, Althing, Vow, Knot, Sigil; adapters: Ponto, Vido, Fenestro, Pordo, Spegulo, Silta, Ruta, Bild, Glugg.
 
 **Other themes:**
 - Clockwork: Arbor, Mainspring, Jewel, Dial
@@ -76,9 +103,11 @@ These could be mixed across families if one family doesn't work as a whole.
 | Lagom, Odin, Nornir, Valhalla, Wren, Piston, Forge, Atlas, Harbor, Tempo, Tapestry, Sails | Taken by established projects |
 | Lygo | Sounds too much like LEGO |
 | Lag | Means slowness in tech |
+| Gorm | The most popular database library for Go |
+| Argo, Cargo, Hugo, Nesto, Domo | Well-known projects or companies |
 
 ## Next steps
-1. Narrow down to two finalists.
-2. Check availability for those two: GitHub, Go's package index and trademarks.
+1. Run the five-person test on Byggo and Gogard.
+2. Check availability for Byggo, Gogard, Kerno, Ting and Vy: GitHub, Go's package index and trademarks.
 3. Try each in real use: import paths, CLI commands, package names in code, a logo sketch.
 4. Decide, and mark this record as accepted.
