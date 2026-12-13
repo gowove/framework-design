@@ -9,8 +9,11 @@ Use these words with these meanings, in docs, code and conversations.
 | **Contract** | The small, stable package that defines what a page is and what a renderer must do. Everything depends on it; it depends on nothing. |
 | **Adapter** (renderer adapter) | A package that implements the renderer contract for one frontend technology, for example Vue through Inertia, or LiveView-style. |
 | **Page** | A route that produces a view. It's made of a route, an optional loader and a component name. |
-| **Loader** | A server-side function that receives a request and returns typed data (props) for a page, or a redirect or an error. |
-| **Props** | The typed data a loader returns and an adapter hands to the view. They generate TypeScript types. |
+| **Loader** (named loader) | A server-side function on a page or layout that returns one named piece of typed data, an error, an error page or a redirect. All loaders for a request run in parallel. |
+| **Required loader** | A loader whose failure turns into an error page instead of an error value |
+| **Explicit stop** | An error page or redirect returned by a loader. The outermost one wins. |
+| **Shared value** | Named, typed data added to every page, such as the logged-in user. Registered once for the whole app; each generates its own TypeScript type. |
+| **Props** | The data an adapter hands to the view: each named loader's `{ data, error }` plus the shared values. They generate TypeScript types. |
 | **Layout** | A wrapper shared by several pages. |
 | **API route** | A handler that returns data (usually JSON), not a view. Lives in `server/api/`. |
 | **Route middleware** | Named logic that runs before a page, such as `auth`. It can let the request continue, redirect it or return an error. |
