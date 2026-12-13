@@ -91,6 +91,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with the LiveView-style adapter
 - HTML streaming as an optional adapter feature, for deferred loaders only
 - Layers
+- Optional single-file pages: Go code in a `<server lang="go">` block inside the view file, with a language server for editor support ([decision 0022](decisions/0022-writing-pages-and-api-routes.md))
 - Split the contract and the engine into separate Go modules
 
 **Done when:**
@@ -98,6 +99,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - Yggdrasil runs on our framework in real use, and its old Nuxt frontend is retired
 - HTML streaming passes the conformance suite for at least one adapter that declares it
 - One project extends another as a layer, covered by end-to-end tests
+- A page with a `<server>` block works like one with a separate Go file, with autocomplete and errors in the editor
 - The contract and the engine are separate Go modules with tagged releases
 
 ## Not planned

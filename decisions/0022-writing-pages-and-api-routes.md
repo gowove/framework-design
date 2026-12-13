@@ -43,6 +43,13 @@ A first version of this decision encoded dynamic segments in Go file names (`cod
 - **The code generator checks both directions.** A declaration that points to a missing view, two declarations for one view, or a declaration in the wrong folder is a clear build error.
 - One Go file can hold the declarations for several pages in the same folder.
 
+### Planned: Go code inside the view file (optional, phase 4)
+- Later, a page will be able to hold its Go code **inside its view file**, as a single-file component: a custom `<server lang="go">` block in `[code].vue` (Vue's SFCs officially support custom blocks), or at the top of `[code].html`.
+- The code generator pulls the block out into a generated Go file, so the brackets problem disappears and no `View: "[code]"` link is needed.
+- It's **optional**: separate Go files stay the base and keep working.
+- It waits for **phase 4**, because it needs a language server for editor support (autocomplete and errors in the Go block), as templ has. Without one, `go build`, `go vet` and editors don't see the code until it's generated.
+- Precedents: Astro (server code at the top of each `.astro` file), and Remix and Next.js (loaders in the same file as the view). Nuxt has no server code in SFCs; SvelteKit uses a separate `+page.server.ts`, like our base.
+
 ### What a page declaration holds
 - **View:** the view file it belongs to, or **Path** for views written in Go code.
 - **Layout:** `default` unless set, or none.
@@ -83,6 +90,7 @@ Layouts work the same way: `app/layouts/default.vue`, with an optional declarati
 - **Go-safe spelling in Go file names** (`code_.go`, `slug___.go`, or `code.param.go`) **with names derived from the file name** (`CodeParamPage`): the first version of this decision. Too many rules, and unlike any framework.
 - **One folder per route** (like Next.js's app router and SvelteKit), with `page.go` and `get.go`: no naming rules, but further from Nuxt and many more folders.
 - **Keeping `[code].go` and having the code generator rename the files before compiling:** identical to Nuxt, but `go build`, `go vet` and editors fail on the original files.
+- **Go code inside the view file as the main way** (like Astro): everything in one file, but Go tools don't see page code directly, which breaks "Go idioms always win". Planned instead as an optional style in phase 4.
 - **The full route pattern written in each declaration,** with no file-based routing: works, but the folder no longer shows the route.
 - **Name conventions** (functions named `LoadCountry` become loaders) **or a central routes file** (like Laravel): less to write, or more explicit, but either more to know or no file-based routing.
 - **Plain `http.Handler` only for API routes:** familiar, but no types to generate TypeScript from.

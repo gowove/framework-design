@@ -22,7 +22,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 
 ## How a page is written
 
-The route comes from the **view file** (`app/pages/countries/[code].vue`). A page with data, actions, a route rule or head also has a typed **page declaration** in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets. The declaration points to its view (`View: "[code]"`) and holds every other part in the table above. A page with none of these needs no Go code. The view file's extension must match the route's adapter. When an adapter writes its views as Go code, the declaration states the path instead (`Path: "[code]"`). The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
+The route comes from the **view file** (`app/pages/countries/[code].vue`). A page with data, actions, a route rule or head also has a typed **page declaration** in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets. The declaration points to its view (`View: "[code]"`) and holds every other part in the table above. A page with none of these needs no Go code. The view file's extension must match the route's adapter. When an adapter writes its views as Go code, the declaration states the path instead (`Path: "[code]"`). Later, the Go code can optionally live inside the view file, in a `<server lang="go">` block (phase 4). The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
 
 ## Named loaders
 
