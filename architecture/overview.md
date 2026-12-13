@@ -85,7 +85,7 @@ The generator reads the folders and writes:
 
 - **To start:** one repository and one Go module, with each layer in its own package.
 - **Later:** the engine and the contract become separate Go modules once their APIs are stable.
-- **Releases:** the engine is released standalone early, as an easy way in.
+- **Releases:** the engine is documented for standalone use in phase 3, from the same Go module, as an easy way in. It becomes its own Go module in phase 4.
 - **Where:** all repositories live in a GitHub organization named after the framework, with plain GitHub import paths (`github.com/<org>/<framework>/...`). The organization's and repository's names are therefore part of every import path and must not change once code is published.
 
 See [decisions/0004-single-module-first.md](../decisions/0004-single-module-first.md) and [decisions/0009-code-home-and-reviews.md](../decisions/0009-code-home-and-reviews.md).

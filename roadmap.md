@@ -16,56 +16,69 @@ Starts once the name and the organization exist, because the repositories' names
 
 1. **Test setup first:**
    - CI that runs unit tests with the race detector, fuzz tests, end-to-end tests and benchmarks
-   - The reference app's shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists
-   - The Nuxt 4 version of the reference app, so the shared suite is proven against a known-good implementation
+   - The reference app's shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists. Each test is **tagged with the phase and feature it needs**, and each phase runs only the tags that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
+   - The Nuxt 4 version of the reference app, so the whole shared suite is proven against a known-good implementation
    - Benchmarks and budgets prepared for route matching and rendering
+   - **Load-test tooling:** k6 on free runners with side-by-side runs ([decision 0016](decisions/0016-performance-machines.md)), and a simple way to run benchmarks locally and save the results with a machine profile ([decision 0019](decisions/0019-local-results.md))
 2. The contract package, matching `contracts/`, together with its **conformance suite**
 3. The engine: route matching, loaders, route middleware, server middleware, API routes, error handling
-4. The Go templates adapter, in a first version that passes the conformance suite. It proves the contract and becomes the official no-JavaScript option later.
+4. The Go templates adapter, in a first version that passes the conformance suite. It proves the contract and becomes the official no-JavaScript option later. Head is limited to the page title in this phase.
 5. Lint check for the dependency rules
 
+There's no code generator or CLI yet, so the reference app's pages are **registered by hand** in a small `main.go` and run with `go run`.
+
 **Done when:**
-- The reference app's first pages (home, all countries, one country, 404) run on the engine with the Go templates adapter and pass the shared end-to-end suite
+- The reference app's first pages (home, all countries, one country, 404) run on the engine with the Go templates adapter, registered by hand, and pass the shared end-to-end tests tagged for phase 1
 - API routes and middleware are covered by the engine's integration tests
 - The Go templates adapter passes the conformance suite
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
 - Route matching meets its performance budget
+- Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile
 - The first draft of the performance budgets has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/SebbeJohansson/framework-design/issues/15)
 - Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/SebbeJohansson/framework-design/issues/2)
 
 ## Phase 2: Framework and Vue adapter
 - Code generator, with golden-file tests: folders become routes, and props become TypeScript types
+- The generated benchmark project (1,000+ pages), for code-generator speed and route matching at scale
 - CLI: `dev` (with hot reload), `build` (one binary)
 - The Vue + Inertia adapter, including server-side rendering through Node. It must pass the conformance suite.
 - Layouts and head handling
 - Deferred loaders and partial reruns, supported by the Vue adapter
 - Test helpers for apps built with the framework
 - Docs written for Go first, plus a **"Coming from Nuxt"** guide that maps Nuxt concepts to ours
-- The full reference app in our framework
+- The reference app in our framework, with every page except route-rule behaviour (that waits for phase 3)
 - RealWorld (*Conduit*) in our framework, in its own repository
 
 **Done when:**
-- The reference app passes the shared end-to-end suite in both `dev` and the built binary, on Chromium, Firefox and WebKit, just like the Nuxt 4 version
+- The reference app passes the shared end-to-end tests tagged for phase 2, in both `dev` and the built binary, on Chromium, Firefox and WebKit. Only the tests for route-rule behaviour (caching, static and client-only) are left for phase 3.
 - RealWorld passes the RealWorld project's own tests
+- Layouts and head work in the reference app, and deferred loaders and partial reruns pass the Vue adapter's conformance suite
+- The test helpers are used by the reference app's and RealWorld's own tests
 - A Nuxt developer can build the reference app in under an hour, without reading the source
 - A Go developer without Nuxt experience can build the reference app in under an hour, and the code passes `go vet` and `staticcheck` without warnings
 - The "Coming from Nuxt" guide covers every concept in the reference app
 - `build` produces a single binary within the size budget
 - Startup time and code-generation time are within budget
-- The first comparison with Nuxt has been measured and published
+- A **first, preliminary comparison with Nuxt, with caching off**, has been measured and published. It's labelled preliminary, because the caching-on half needs route rules (phase 3).
 - The postponed questions [#10](https://github.com/SebbeJohansson/framework-design/issues/10) (code-generation speed), [#11](https://github.com/SebbeJohansson/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/SebbeJohansson/framework-design/issues/12) (test helpers) are answered
 
 ## Phase 3: Production features
 - Route rules: cached (stale-while-revalidate), static, client-only, and per-route adapter overrides, each with end-to-end tests
+- The full reference app, including its route-rule pages, and its first overridden route: a page rendered by the Go templates adapter inside the Vue app
 - The Go templates adapter made production-ready as the official no-JavaScript option
 - `generate` for static sites: following links plus explicit parameter lists, for adapters that declare support
 - The module system, its conformance suite and the first official modules
-- The generated benchmark project, and load tests on free runners, side by side, against the reference app and RealWorld
-- A simple way to run benchmarks locally and save the results with a machine profile (decision 0019)
-- Release the engine as a standalone package
+- Nightly load tests on RealWorld, next to the reference app
+- The engine documented for **standalone use**: its own docs and an example of using it without the framework, from the same Go module
 
 **Done when:**
+- The reference app passes the whole shared end-to-end suite, just like the Nuxt 4 version, including one overridden route
+- The full comparison with Nuxt, caching off and on, has been measured and published ([decision 0017](decisions/0017-fair-nuxt-comparison.md))
+- `generate` builds the reference app as a static site, and the Go templates adapter and the Vue adapter pass the static-generation part of the conformance suite
+- The Go templates adapter covers every page of the reference app
+- The module system passes its conformance suite, and at least one official module uses it
 - Load tests on the reference app and RealWorld run every night without breaking any budget
+- The engine's standalone example runs and is covered by tests
 - The postponed questions [#5](https://github.com/SebbeJohansson/framework-design/issues/5) (typed hooks) and [#6](https://github.com/SebbeJohansson/framework-design/issues/6) (module order) are answered
 
 ## Phase 4: Experiments
@@ -74,6 +87,13 @@ Starts once the name and the organization exist, because the repositories' names
 - HTML streaming as an optional adapter feature, for deferred loaders only
 - Layers
 - Split the contract and the engine into separate Go modules
+
+**Done when:**
+- The LiveView-style adapter passes the conformance suite, meets its load-test budget with many concurrent users, and renders at least one overridden route in the reference app
+- Yggdrasil runs on our framework in real use, and its old Nuxt frontend is retired
+- HTML streaming passes the conformance suite for at least one adapter that declares it
+- One project extends another as a layer, covered by end-to-end tests
+- The contract and the engine are separate Go modules with tagged releases
 
 ## Not planned
 - Go compiled to WebAssembly (see [research/go-in-the-browser.md](research/go-in-the-browser.md))

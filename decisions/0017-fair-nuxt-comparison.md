@@ -1,6 +1,6 @@
 # 0017: How the Nuxt comparison is kept fair
 
-**Status:** accepted
+**Status:** accepted, amended by [0020](0020-phase-plan.md)
 **Date:** 2026-12-13
 **Answers:** issue #16
 
@@ -15,12 +15,12 @@ Already settled: the same spec and shared end-to-end suite (decision 0008), the 
 - **Production builds on both sides:** Nuxt built with `nuxt build` and run with Node (`node .output/server/index.mjs`), against our single binary from `build`.
 - **Pinned versions:** the latest stable Nuxt 4, and Node's current long-term-support version. Versions are listed with every result, and updated when new stable versions come out.
 - **The same machine, in the same job**, alternating several rounds after warm-up runs. Results are the median and spread over all rounds (decision 0016).
-- **The same features:** the shared end-to-end suite must pass against both versions before any measurement counts.
+- **The same features:** the shared end-to-end suite must pass against both versions before any measurement counts. Before phase 3, that means the tests tagged for the current phase.
 
 ### Caching: measured both ways
 - **Caching off:** raw rendering speed.
 - **Caching on**, with the same route rules in both versions (Nuxt's `routeRules` and ours): real-world speed.
-- **Both results are always reported together.**
+- **Both results are always reported together**, from phase 3. The one exception is the first, preliminary comparison in phase 2, before route rules exist: it has caching off only and is clearly labelled preliminary ([decision 0020](0020-phase-plan.md)).
 
 ### Openness
 - **Published:** the method, versions, runner hardware, k6 scripts, recorded API data and raw results, so anyone can rerun the comparison.

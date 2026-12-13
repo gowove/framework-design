@@ -33,7 +33,8 @@
 
 ### 5. End-to-end tests
 - **A real browser**, using Playwright, against the test projects (see below).
-- Run against both `dev` and the binary produced by `build`.
+- Run against both `dev` and the binary produced by `build`, from phase 2. In phase 1 they run against the hand-wired reference app.
+- **Tagged by phase and feature**, so each phase runs only the tests that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
 - Run for every adapter.
 - **Covers at least:**
   - first page load (server-rendered HTML is correct and complete)
