@@ -11,7 +11,7 @@ Defines how a package extends the framework. The framework's own features (for e
 | Part | Description |
 |---|---|
 | Name | Unique, used in logs and in config |
-| Setup | Runs once at startup. Receives the app and the module's typed config. |
+| Setup | Runs once at startup. Receives the app and the module's typed config section ([decision 0023](../decisions/0023-config.md)). |
 | Hooks | Optional. The lifecycle points it wants to act on. |
 
 ## What a module can do during setup

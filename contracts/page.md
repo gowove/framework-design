@@ -10,14 +10,19 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 
 | Part | Required | Description |
 |---|---|---|
-| Route pattern | Yes | Comes from the file's location, for example `/countries/[code]` |
+| Route pattern | Yes | Comes from the view file's location, exactly as in Nuxt: `app/pages/countries/[code].vue` gives `/countries/[code]` (see [decision 0022](../decisions/0022-writing-pages-and-api-routes.md)) |
 | Component | Yes | The name of the view to render, for example `countries/detail`. The adapter decides what that name refers to. |
 | Named loaders | No | Zero or more server-side functions that each produce one named piece of data |
 | Layout | No | Name of a layout; the default is `default`, and a page can opt out. A layout can have its own named loaders. |
 | Route middleware | No | An ordered list of named middleware |
 | Route rule | No | How the page renders and is cached, and optionally which adapter renders it instead of the project's default (see [decision 0011](../decisions/0011-adapters-per-route.md)) |
-| Head | No | Title and meta tags |
+| Actions | No | Named form actions for POST requests (see [decision 0024](../decisions/0024-page-actions.md)) |
+| Head | No | Title and meta tags: fixed values, or a function of the loaders' results that runs after the loaders |
 | Parameter list | No | For a dynamic page, the parameters to generate at build time when no link reaches them (see [decision 0015](../decisions/0015-static-generation.md)) |
+
+## How a page is written
+
+The route comes from the **view file** (`app/pages/countries/[code].vue`). A page with data, actions, a route rule or head also has a typed **page declaration** in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets. The declaration points to its view (`View: "[code]"`) and holds every other part in the table above. A page with none of these needs no Go code. The view file's extension must match the route's adapter. When an adapter writes its views as Go code, the declaration states the path instead (`Path: "[code]"`). Later, the Go code can optionally live inside the view file, in a `<server lang="go">` block (phase 4). The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
 
 ## Named loaders
 
@@ -84,6 +89,14 @@ Exactly one of:
 - **A response where any loader returned an error is never cached**, whatever the route rule says. Neither is an error page or a redirect. This stops a broken page from being served to everyone.
 - **Deferred loaders aren't part of the cached response.** The browser always fetches them fresh through a partial rerun, which is never cached.
 - See [decision 0021](../decisions/0021-caching-stops-and-redirects.md).
+
+## Actions
+
+- A page can declare **named actions**. A form posts to the page's own URL, naming the action.
+- Server middleware and route middleware run first, then the action. Loaders don't run before it.
+- The action receives typed form input and returns a **redirect** (303, post-redirect-get), **validation errors** (the page is rendered again with status 422, its loaders run, and the action's result reaches the view as a typed value), or an **error page**.
+- Cross-origin protection is on by default. Action responses are never cached.
+- See [decision 0024](../decisions/0024-page-actions.md).
 
 ## Shared values
 

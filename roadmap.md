@@ -24,6 +24,7 @@ Starts once the name and the organization exist, because the repositories' names
 3. The engine: route matching, loaders, route middleware, server middleware, API routes, error handling
 4. The Go templates adapter, in a first version that passes the conformance suite. It proves the contract and becomes the official no-JavaScript option later. Head is limited to the page title in this phase.
 5. Lint check for the dependency rules
+6. Pages written as page declarations (decision 0022), even though they're registered by hand in this phase. **Trying the file structure on the reference app comes first**, and decision 0022 is revisited if it doesn't feel right.
 
 There's no code generator or CLI yet, so the reference app's pages are **registered by hand** in a small `main.go` and run with `go run`.
 
@@ -43,6 +44,9 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - CLI: `dev` (with hot reload), `build` (one binary)
 - The Vue + Inertia adapter, including server-side rendering through Node. It must pass the conformance suite.
 - Layouts and head handling
+- Page declarations read by the code generator, and typed API handlers with generated TypeScript types and a typed fetch helper ([decision 0022](decisions/0022-writing-pages-and-api-routes.md))
+- Typed config with environment overrides ([decision 0023](decisions/0023-config.md))
+- Page actions for forms, with cross-origin protection ([decision 0024](decisions/0024-page-actions.md))
 - Deferred loaders and partial reruns, supported by the Vue adapter
 - Test helpers for apps built with the framework
 - Docs written for Go first, plus a **"Coming from Nuxt"** guide that maps Nuxt concepts to ours
@@ -51,7 +55,8 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 
 **Done when:**
 - The reference app passes the shared end-to-end tests tagged for phase 2, in both `dev` and the built binary, on Chromium, Firefox and WebKit. Only the tests for route-rule behaviour (caching, static and client-only) are left for phase 3.
-- RealWorld passes the RealWorld project's own tests
+- RealWorld passes the RealWorld project's own tests, with its forms written as page actions and its API as typed handlers
+- A missing or invalid config value stops startup with a clear message
 - Layouts and head work in the reference app, and deferred loaders and partial reruns pass the Vue adapter's conformance suite
 - The test helpers are used by the reference app's and RealWorld's own tests
 - A Nuxt developer can build the reference app in under an hour, without reading the source
@@ -86,6 +91,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with the LiveView-style adapter
 - HTML streaming as an optional adapter feature, for deferred loaders only
 - Layers
+- Optional single-file pages: Go code in a `<server lang="go">` block inside the view file, with a language server for editor support ([decision 0022](decisions/0022-writing-pages-and-api-routes.md))
 - Split the contract and the engine into separate Go modules
 
 **Done when:**
@@ -93,6 +99,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - Yggdrasil runs on our framework in real use, and its old Nuxt frontend is retired
 - HTML streaming passes the conformance suite for at least one adapter that declares it
 - One project extends another as a layer, covered by end-to-end tests
+- A page with a `<server>` block works like one with a separate Go file, with autocomplete and errors in the editor
 - The contract and the engine are separate Go modules with tagged releases
 
 ## Not planned

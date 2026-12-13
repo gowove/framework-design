@@ -42,4 +42,8 @@ Use these words with these meanings, in docs, code and conversations.
 | **Stale-while-revalidate** | A caching rule: serve the cached response straight away, and refresh it in the background |
 | **Smoke test** | A quick check that something works at all, such as the nightly run against the live REST Countries API |
 | **Machine profile** | A file describing one benchmark setup (hardware, OS, tool versions, power mode). Results are only compared within the same profile. See decision 0019. |
+| **Page declaration** | A typed Go value that points to a page's view and holds its loaders, layout, middleware, actions, route rule, head and parameter list. Lives in an ordinary Go file with any name. See decision 0022. |
+| **Dynamic segment** | A part of a route that matches any value, written `[code]` as in Nuxt. A catch-all is `[...slug]`. Brackets appear in view file names and strings, never in Go file or folder names. |
+| **Action** | A named handler on a page for form posts. Returns a redirect, validation errors or an error page. See decision 0024. |
+| **Config** | The app's typed Go struct of settings, with environment overrides. Each module has its own section. See decision 0023. |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |

@@ -44,15 +44,16 @@ The layout follows Nuxt 4: the app lives in `app/`, while `server/`, `shared/`, 
 
 | Folder | Meaning |
 |---|---|
-| `app/pages/` | Page routes: each page's Go loader and, for adapters that need one, its view file. `index` is the folder's root, `[param]` is a dynamic segment, `[...rest]` catches everything after it. |
+| `app/pages/` | Page routes, laid out exactly like Nuxt's: the view files decide the route (`index.vue`, `countries/[code].vue`, `about/[...slug].vue`). Pages with data have a page declaration in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets, pointing to its view (`View: "[code]"`). Go rejects `[` in Go file and folder names, so brackets only appear in view files and strings. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md). |
 | `app/layouts/` | Layouts; `default` is used unless a page chooses another. |
 | `app/middleware/` | Named route middleware. |
 | `app/components/` | Shared view components used by the adapter (for example Vue components). |
-| `server/api/` | API routes. |
+| `server/api/` | API routes: ordinary Go files with any name. The folder gives the start of the path, and each typed handler states the method and the rest (`Get("[code]", ...)` in `server/api/countries/`). |
 | `server/middleware/` | Server middleware for every request. |
 | `shared/` | Go types used by both pages and the API; these generate TypeScript. |
 | `public/` | Static files served as they are. |
 | `modules/` | Local modules. |
+| config file (project root) | The app's typed config struct, with environment overrides ([decision 0023](../decisions/0023-config.md)). |
 | generated folder | Generated Go code and TypeScript types. Not edited by hand. |
 
 All Go code in these folders must still be idiomatic Go. Where a Nuxt convention would force non-idiomatic Go, the Go way wins.
