@@ -79,7 +79,7 @@ These are starting points, to be confirmed with real measurements in phase 1 ([#
 | Matching a static route | Under 1 µs, with no memory allocations |
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
-| Rerunning the code generator for 100 pages | Under 200 ms |
+| Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/SebbeJohansson/framework-design/issues/10)) |
 | Slowdown between versions | No more than 5% on any benchmark without an approved explanation |
 
 ## Test projects
@@ -111,6 +111,8 @@ Apps built with the framework should be easy to test too. The framework ships he
 - render a page in a test and inspect the result
 - call an API route without starting a server
 - run an end-to-end test against the app with one command
+
+Which helpers ship is decided in phase 2 ([#12](https://github.com/SebbeJohansson/framework-design/issues/12)). The current leaning is these four, plus one for partial reruns and deferred loaders.
 
 ## The definition of done
 A feature is done when:
