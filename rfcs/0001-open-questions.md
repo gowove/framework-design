@@ -4,6 +4,8 @@
 
 A running list of questions that need answers before or during phase 1. Each question is tracked as a GitHub issue with the `question` label; discuss it there. A question that needs a bigger change can become its own RFC.
 
+**Postponed questions** are answered later, on purpose. They keep their issue open, get the `postponed` label and the milestone of the phase that answers them, and that phase's "done when" in [roadmap.md](../roadmap.md) lists them.
+
 ## Audience and positioning
 - Who is the primary audience: Nuxt developers moving to Go, or Go developers who want conventions? ([#1](https://github.com/SebbeJohansson/framework-design/issues/1)) **Answered:** both, Nuxt developers first; Go idioms win conflicts. See [decision 0007](../decisions/0007-primary-audience.md).
 - Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Answered:** three test projects, a reference app, RealWorld and Yggdrasil. See [decision 0008](../decisions/0008-test-projects.md). Still open under #2: finding testers for the phase 2 success tests (at least one Nuxt developer and one Go developer without Nuxt experience).
@@ -27,7 +29,7 @@ A running list of questions that need answers before or during phase 1. Each que
 ## Testing
 - Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13)) **Answered:** k6, with Go benchmarks for micro-level tests. See [decision 0013](../decisions/0013-load-testing-tool.md).
 - Where do the dedicated performance machines run, and who maintains them? ([#14](https://github.com/SebbeJohansson/framework-design/issues/14))
-- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15))
+- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)) **Postponed to phase 1:** the budgets can only be confirmed with real measurements. Until then, the first draft in [testing.md](../testing.md) is the starting point.
 - How do we keep the Nuxt comparison fair (same features, same hardware, same caching)? ([#16](https://github.com/SebbeJohansson/framework-design/issues/16))
 - Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17))
 

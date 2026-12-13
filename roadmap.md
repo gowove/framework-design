@@ -7,7 +7,7 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 - Testing strategy, performance budgets and the test projects described
 - Name decided
 - GitHub organization created under that name, and this repository moved into it
-- Open questions in RFC 0001 answered, or deliberately postponed
+- Open questions in RFC 0001 answered, or deliberately postponed (postponed questions carry the `postponed` label and their phase's milestone)
 
 **Done when:** someone who wasn't part of the discussions can read this repository and explain the project back.
 
@@ -30,7 +30,7 @@ Starts once the name and the organization exist, because the repositories' names
 - The Go templates adapter passes the conformance suite
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
 - Route matching meets its performance budget
-- The first draft of the performance budgets has been confirmed or adjusted with real measurements
+- The first draft of the performance budgets has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/SebbeJohansson/framework-design/issues/15)
 
 ## Phase 2: Framework and Vue adapter
 - Code generator, with golden-file tests: folders become routes, and props become TypeScript types
