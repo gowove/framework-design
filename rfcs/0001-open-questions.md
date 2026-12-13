@@ -6,7 +6,7 @@ A running list of questions that need answers before or during phase 1. Each que
 
 ## Audience and positioning
 - Who is the primary audience: Nuxt developers moving to Go, or Go developers who want conventions? ([#1](https://github.com/SebbeJohansson/framework-design/issues/1)) **Answered:** both, Nuxt developers first; Go idioms win conflicts. See [decision 0007](../decisions/0007-primary-audience.md).
-- Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) This also covers finding testers for the phase 2 success tests: at least one Nuxt developer and one Go developer without Nuxt experience.
+- Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Answered:** three test projects, a reference app, RealWorld and Yggdrasil. See [decision 0008](../decisions/0008-test-projects.md). Still open under #2: finding testers for the phase 2 success tests (at least one Nuxt developer and one Go developer without Nuxt experience).
 
 ## Contracts
 - Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3))

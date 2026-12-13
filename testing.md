@@ -65,7 +65,7 @@
 - Time to the first page after `dev` starts
 
 **Comparison with Nuxt:**
-- The same reference app built in Nuxt, measured the same way. This is how we show whether we're actually faster, not just say so.
+- The reference app built in Nuxt 4, measured the same way, with the same recorded API responses. This is how we show whether we're actually faster, not just say so.
 
 ## Performance budgets (first draft)
 
@@ -79,14 +79,18 @@ These are starting points, to be confirmed with real measurements in phase 1. A 
 | Rerunning the code generator for 100 pages | Under 200 ms |
 | Slowdown between versions | No more than 5% on any benchmark without an approved explanation |
 
-## Reference apps
-A small set of example apps used by **every** test level, so that unit, end-to-end and performance results describe the same thing.
+## Test projects
+Three projects, each in its own repository, used across the test levels so that results describe the same thing. See [decisions/0008-test-projects.md](decisions/0008-test-projects.md).
 
-| App | What it exercises |
-|---|---|
-| **The five-route app** | Home, list, detail page with a parameter, API route, protected page |
-| **The large app** | Hundreds of generated pages, to test the code generator and route matching at scale |
-| **The live app** | Many concurrent users with server-side state, for `vy-live` |
+| Project | What it exercises | When |
+|---|---|---|
+| **The reference app** | Simple content pages from the REST Countries API: static, dynamic and catch-all pages, layouts, head, route rules, about 250 pages. Built in Nuxt 4 **and** in our framework, with one shared end-to-end suite. | From phase 1 |
+| **RealWorld** (*Conduit*) | Login, route middleware, forms, API routes, create/read/update/delete, and comparison with other frameworks | Phase 2 |
+| **Yggdrasil** | Real use: an existing Go project whose Nuxt frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for `vy-live`. | Phase 4 |
+
+Two supporting pieces live inside the framework repository:
+- **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale.
+- **Recorded API responses** (fixtures) for the reference app, so end-to-end and performance results don't depend on the live API. A nightly smoke test runs against the live API to catch changes.
 
 ## When the tests run
 
