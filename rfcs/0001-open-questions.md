@@ -2,36 +2,36 @@
 
 **Status:** open
 
-A running list of questions that need answers before or during phase 1. Each can become its own RFC.
+A running list of questions that need answers before or during phase 1. Each question is tracked as a GitHub issue with the `question` label; discuss it there. A question that needs a bigger change can become its own RFC.
 
 ## Audience and positioning
-- Who is the primary audience: Nuxt developers moving to Go, or Go developers who want conventions?
-- Is the first real-world use an internal project? If so, which one?
+- Who is the primary audience: Nuxt developers moving to Go, or Go developers who want conventions? ([#1](https://github.com/SebbeJohansson/framework-design/issues/1))
+- Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2))
 
 ## Contracts
-- Should a page be able to have several loaders that run in parallel?
-- Where do shared props (the logged-in user, flash messages) come from?
-- Are hooks typed functions or named events?
-- How is module order decided?
+- Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3))
+- Where do shared props (the logged-in user, flash messages) come from? ([#4](https://github.com/SebbeJohansson/framework-design/issues/4))
+- Are hooks typed functions or named events? ([#5](https://github.com/SebbeJohansson/framework-design/issues/5))
+- How is module order decided? ([#6](https://github.com/SebbeJohansson/framework-design/issues/6))
 
 ## Rendering
-- Is one adapter per project enough, or do we need different adapters for different routes?
-- How do streaming responses and partial page updates work?
-- Can static generation work with every adapter?
+- Is one adapter per project enough, or do we need different adapters for different routes? ([#7](https://github.com/SebbeJohansson/framework-design/issues/7))
+- How do streaming responses and partial page updates work? ([#8](https://github.com/SebbeJohansson/framework-design/issues/8))
+- Can static generation work with every adapter? ([#9](https://github.com/SebbeJohansson/framework-design/issues/9))
 
 ## Developer experience
-- How fast must code generation be for `dev` to feel instant?
-- How are the Go dev server and Vite run together?
-- Which test helpers ship with the framework?
+- How fast must code generation be for `dev` to feel instant? ([#10](https://github.com/SebbeJohansson/framework-design/issues/10))
+- How are the Go dev server and Vite run together? ([#11](https://github.com/SebbeJohansson/framework-design/issues/11))
+- Which test helpers ship with the framework? ([#12](https://github.com/SebbeJohansson/framework-design/issues/12))
 
 ## Testing
-- Which load-testing tool should we use (for example k6 or vegeta)?
-- Where do the dedicated performance machines run, and who maintains them?
-- Are the first-draft performance budgets the right ones?
-- How do we keep the Nuxt comparison fair (same features, same hardware, same caching)?
-- Do generated golden files belong in the main repository or in a separate test-data folder?
+- Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13))
+- Where do the dedicated performance machines run, and who maintains them? ([#14](https://github.com/SebbeJohansson/framework-design/issues/14))
+- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15))
+- How do we keep the Nuxt comparison fair (same features, same hardware, same caching)? ([#16](https://github.com/SebbeJohansson/framework-design/issues/16))
+- Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17))
 
 ## Project
-- Name (see decision 0005)
-- License
-- Where the code repository lives, and who reviews RFCs
+- Name (see decision 0005) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))
+- License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19))
+- Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20))
