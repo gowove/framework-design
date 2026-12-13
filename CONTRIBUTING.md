@@ -1,6 +1,6 @@
 # Contributing
 
-This repository holds writing only: philosophy, architecture, contracts, decisions, RFCs, the roadmap, the testing strategy, the glossary and research.
+This repository holds writing only: philosophy, architecture, contracts, decisions, RFCs, reviews, the roadmap, the testing strategy, the glossary and research.
 
 ## Before you write
 - Read [philosophy.md](philosophy.md). When two designs both work, choose the one that fits the principles better.

@@ -24,7 +24,7 @@ Starts once the name and the organization exist, because the repositories' names
 3. The engine: route matching, loaders, route middleware, server middleware, API routes, error handling
 4. The Go templates adapter, in a first version that passes the conformance suite. It proves the contract and becomes the official no-JavaScript option later. Head is limited to the page title in this phase.
 5. Lint check for the dependency rules
-6. Pages written as page declarations (decision 0022), even though they're registered by hand in this phase. **Trying the file structure on the reference app comes first**, and decision 0022 is revisited if it doesn't feel right.
+6. Pages written as page declarations ([decision 0022](decisions/0022-writing-pages-and-api-routes.md)), even though they're registered by hand in this phase. **Trying the file structure on the reference app comes first**, and [decision 0022](decisions/0022-writing-pages-and-api-routes.md) is revisited if it doesn't feel right.
 
 There's no code generator or CLI yet, so the reference app's pages are **registered by hand** in a small `main.go` and run with `go run`.
 
@@ -60,8 +60,8 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - A missing or invalid config value stops startup with a clear message
 - Layouts and head work in the reference app, and deferred loaders and partial reruns pass the Vue adapter's conformance suite
 - The test helpers are used by the reference app's and RealWorld's own tests
-- A Nuxt developer can build the reference app in under an hour, without reading the source
-- A Go developer without Nuxt experience can build the reference app in under an hour, and the code passes `go vet` and `staticcheck` without warnings
+- A Nuxt developer can build the reference app (the pages tagged for phase 2, with the Vue adapter) in under an hour, without reading the source
+- A Go developer without Nuxt experience can build the same pages in under an hour, and the code passes `go vet` and `staticcheck` without warnings
 - The "Coming from Nuxt" guide covers every concept in the reference app
 - `build` produces a single binary within the size budget; it starts Node itself for Vue server rendering, and runs without Node when server rendering is off ([decision 0025](decisions/0025-node-for-server-rendering.md))
 - Startup time and code-generation time are within budget
@@ -80,8 +80,8 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 **Done when:**
 - The reference app passes the whole shared end-to-end suite, just like the Nuxt 4 version, including one overridden route
 - The full comparison with Nuxt, caching off and on, has been measured and published ([decision 0017](decisions/0017-fair-nuxt-comparison.md))
-- `generate` builds the reference app as a static site with an empty report, using the fail-on-error flag ([decision 0027](decisions/0027-static-build-errors.md)), and the Go templates adapter and the Vue adapter pass the static-generation part of the conformance suite
-- The Go templates adapter covers every page of the reference app
+- `generate` builds the reference app as a static site with an empty report (its deliberate 404 and 500 test pages aren't linked, so they aren't crawled), using the fail-on-error flag ([decision 0027](decisions/0027-static-build-errors.md)), and the Go templates adapter and the Vue adapter pass the static-generation part of the conformance suite
+- The Go templates adapter can render every page of the reference app except the client-only Search page (it has no browser rendering), tested through route overrides
 - The module system passes its conformance suite, with both its build part and its runtime part ([decision 0028](decisions/0028-module-build-and-runtime.md)), and at least one official module uses it; the module contract is marked **accepted**
 - Load tests on the reference app and RealWorld run every night without breaking any budget
 - The engine's standalone example runs and is covered by tests

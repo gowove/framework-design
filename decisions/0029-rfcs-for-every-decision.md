@@ -2,10 +2,10 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decision 0009; the fresh-eyes review (finding 5.5)
+**Related:** decision 0009; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 5.5)
 
 ## Context
-CONTRIBUTING and the RFC README said decisions come from settled RFC files. In practice, during phase 0, every decision from 0007 to 0028 came from an open-question issue, a discussion, and a pull request that added a decision record and closed the issue. The only RFC file is RFC 0001, the list of open questions.
+CONTRIBUTING and the RFC README said decisions come from settled RFC files. In practice, during phase 0, decisions 0007 to 0019 came from an open-question issue, a discussion, and a pull request that added a decision record and closed the issue. Decisions 0020 to 0028 came the same way from the findings of the first fresh-eyes review ([reviews/0001](../reviews/0001-fresh-eyes-review.md)), without issues. The only RFC file is RFC 0001, the list of open questions.
 
 How others do it: Nuxt has no formal RFC process; it uses issues, Discussions and pull requests. Vue keeps a separate `vuejs/rfcs` repository for big changes.
 

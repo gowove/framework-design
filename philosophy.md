@@ -26,7 +26,7 @@ Server-rendered, static, cached (stale-while-revalidate) or client-only, set per
 Use the standard `net/http` handlers and middleware, pass `context.Context` explicitly, and wire everything once at startup. Anything a Go developer already knows should still work.
 
 ### 8. Small core, everything else is a module
-The core does as little as possible. Features are modules, and the framework's own features use the same module system everyone else does.
+The core does as little as possible. Features are modules, and the framework's own features use the same module system everyone else does. The engine's basics (routing, caching, storage) stay in the engine.
 
 ### 9. Progressive
 Start with just an `app/pages/` folder. Add an API, middleware, modules and caching only when you need them. A small app should feel small.

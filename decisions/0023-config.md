@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** the fresh-eyes review (finding 3.5)
+**Related:** the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 3.5)
 
 ## Context
 The module contract mentions "the module's typed config" and a "Config loaded" hook, but no document defined config.

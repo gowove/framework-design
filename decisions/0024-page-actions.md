@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decision 0022; the fresh-eyes review (finding 3.2)
+**Related:** decision 0022; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 3.2)
 
 ## Context
 There was no contract for forms and mutations, but RealWorld (phase 2) needs login and create/update/delete.
@@ -20,7 +20,7 @@ How others do it:
   - **a redirect:** the usual result on success, with 303 See Other (post-redirect-get)
   - **validation errors:** typed errors per field, plus the submitted values. The page is then rendered again with status 422: its loaders run, and the action's result reaches the view as a typed value.
   - **an error page**
-- **Cross-site protection is on by default**, using the standard library's cross-origin protection (`http.CrossOriginProtection`, Go 1.25). It needs no token, so forms don't need a shared value.
+- **Cross-origin protection is on by default**, using the standard library's cross-origin protection (`http.CrossOriginProtection`, Go 1.25). It needs no token, so forms don't need a shared value.
 - **Action responses are never cached.**
 - **The code generator makes TypeScript types** for each action's input and errors.
 - **It works with every adapter:** a plain HTML form with the Go templates adapter, with no JavaScript, and Inertia's forms with the Vue adapter.

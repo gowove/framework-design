@@ -18,6 +18,13 @@ All in one pull request:
 - **Alternatives**
 - **Open questions**
 
+## Statuses
+- **proposed:** open for discussion in its pull request
+- **accepted** or **rejected:** settled; an accepted RFC has a decision record
+- **open:** only for RFC 0001, the running index of open questions
+
+RFC numbers and decision numbers are separate sequences.
+
 ## Index
 | RFC | Title | Status |
 |---|---|---|

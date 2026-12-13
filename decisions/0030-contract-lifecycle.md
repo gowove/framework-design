@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0004 and 0029; the fresh-eyes review (finding 3.16)
+**Related:** decisions 0004 and 0029; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 3.16)
 
 ## Context
 All three contracts (page, renderer, module) are "Status: draft". The README said code starts "once the contracts are settled", but nothing said when a contract is settled, and no phase required it.

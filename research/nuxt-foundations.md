@@ -28,11 +28,11 @@ Nuxt is less one framework than a stack of smaller layers held together by conve
 | Extendable | Modules and explicit hooks | Same |
 | Type-safe | The compiler checks the server; generated TS covers the client | Stronger |
 | Performant | Native speed, goroutines, built-in caching | Stronger |
-| Production-grade | One binary | Simpler |
+| Production-grade | One binary (plus Node for Vue server rendering, decision 0025) | Simpler |
 | Full-stack | Server in Go, browser through an adapter | The biggest difference |
 
 ## Key findings
 1. **Conventions → generated code → types** is what holds Nuxt together, and it translates well to Go.
 2. Nuxt **already depends on generated code**, so code generation in Go is faithful to Nuxt, not a workaround.
 3. Nitro is a standalone project used by other frameworks too. That supports releasing our engine standalone.
-4. Nuxt is named after Next.js, which inspired it. An official blog post says the project was first called ORION.
+4. Nuxt is named after Next.js, which inspired it. An official Nuxt blog post says the project was first called ORION (the link wasn't recorded; to be checked).

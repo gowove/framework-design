@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0008, 0009, 0013 and 0020; the fresh-eyes review (finding 2.13)
+**Related:** decisions 0008, 0009, 0013 and 0020; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 2.13)
 
 ## Context
 The Nuxt 4 reference app and ours live in separate repositories (decisions 0008 and 0009), but nothing said where their shared end-to-end suite, k6 scripts and recorded API responses live. testing.md put the recordings in the framework repository, and decision 0013 said load-test scripts "live with each test project". Nuxt has nothing like this.

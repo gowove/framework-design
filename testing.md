@@ -13,7 +13,7 @@
 ### 1. Unit tests
 - Go's built-in `testing` package, with table-driven tests.
 - **Always run with the race detector**, because the engine is concurrent.
-- **Fuzz tests** (Go's built-in fuzzing) wherever input comes from outside: route matching, parameter parsing, page meta, and the code generator's input files.
+- **Fuzz tests** (Go's built-in fuzzing) wherever input comes from outside: route matching, parameter parsing, page declarations, and the code generator's input files.
 - **Coverage target:** 90% for the contract and the engine, 80% for everything else. Coverage is a signal, not a goal in itself.
 
 ### 2. Conformance tests
@@ -38,7 +38,7 @@
 - Run for every adapter.
 - **Covers at least:**
   - first page load (server-rendered HTML is correct and complete)
-  - the page becoming interactive in the browser (hydration)
+  - the page becoming interactive in the browser (hydration), for adapters that render in the browser
   - navigating between pages
   - forms and actions
   - redirects from middleware (for example a protected page)
@@ -87,13 +87,13 @@ These are starting points, to be confirmed with real measurements in phase 1 ([#
 | Slowdown between versions | No more than 5% on any benchmark without an approved explanation. May need loosening, or checking only on side-by-side ratios, because the runners are shared ([decision 0016](decisions/0016-performance-machines.md)). |
 
 ## Test projects
-Three projects, each in its own repository, used across the test levels so that results describe the same thing. See [decisions/0008-test-projects.md](decisions/0008-test-projects.md).
+Three projects, each in its own repositories (the reference app has three: the Nuxt 4 version, ours, and their shared tests), used across the test levels so that results describe the same thing. See [decisions/0008-test-projects.md](decisions/0008-test-projects.md).
 
 | Project | What it exercises | When |
 |---|---|---|
 | **The reference app** | Simple content pages from the REST Countries API: static, dynamic and catch-all pages, layouts, head, route rules, about 250 pages. Built in Nuxt 4 **and** in our framework, with one shared end-to-end suite. | From phase 1 |
-| **RealWorld** (*Conduit*) | Login, route middleware, forms, API routes, create/read/update/delete, and comparison with other frameworks | Phase 2 |
-| **Yggdrasil** | Real use: Sebastian Johansson's existing Go agent project, whose custom Nuxt frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for the LiveView-style adapter. | Phase 4 |
+| **RealWorld** (*Conduit*) | Login, route middleware, forms, API routes, create/read/update/delete, and an informal comparison with other frameworks (the published Nuxt comparison uses the reference app) | Phase 2 |
+| **Yggdrasil** | Real use: Sebastian Johansson's existing Go agent project (a Go backend with a custom Nuxt frontend), whose frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for the LiveView-style adapter. | Phase 4 |
 
 Supporting pieces:
 - **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale. It lives inside the framework repository.
@@ -104,7 +104,7 @@ Supporting pieces:
 | When | What runs |
 |---|---|
 | Every pull request | Unit tests with the race detector, conformance, golden files, integration, end-to-end on Chromium, micro-benchmarks compared with the main branch |
-| Every night | End-to-end on all browsers, load tests, the Nuxt comparison (less often while the framework repository is private, to stay within the free minutes) |
+| Every night | End-to-end on all browsers, load tests (from phase 1; RealWorld from phase 3), the Nuxt comparison (from phase 2) (less often while the framework repository is private, to stay within the free minutes) |
 | Every release | Everything, with results published in the release notes |
 
 Performance tests run on **GitHub's free hosted runners**. Because their CPUs are shared, comparisons run **side by side in the same job**, alternating several rounds, and results are reported as **ratios** (for example "2.3× faster"). Absolute numbers are indicative only. This is a stopgap: free runners are noisy, and the goal is to move to **dedicated machines** when funds or sponsors allow. See [decision 0016](decisions/0016-performance-machines.md) for the downsides.
@@ -124,5 +124,5 @@ Which helpers ship is decided in phase 2 ([#12](https://github.com/SebbeJohansso
 A feature is done when:
 1. Its tests were written first and now pass
 2. Unit, integration and end-to-end tests cover it
-3. It has benchmarks if it's on a hot path, and no performance budget is broken
+3. It's covered by the performance tests (load tests on a test project), it has micro-benchmarks if it's on a hot path, and no performance budget is broken
 4. Conformance tests are updated if it touches a contract

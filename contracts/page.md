@@ -11,7 +11,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 | Part | Required | Description |
 |---|---|---|
 | Route pattern | Yes | Comes from the view file's location, exactly as in Nuxt: `app/pages/countries/[code].vue` gives `/countries/[code]` (see [decision 0022](../decisions/0022-writing-pages-and-api-routes.md)) |
-| Component | Yes | The name of the view to render, for example `countries/detail`. The adapter decides what that name refers to. |
+| View | Yes | The view file that decides the route, for example `app/pages/countries/[code].vue`, or `Path` for adapters whose views are written in Go code. The adapter decides how to render it. |
 | Named loaders | No | Zero or more server-side functions that each produce one named piece of data |
 | Layout | No | Name of a layout; the default is `default`, and a page can opt out. A layout can have its own named loaders. |
 | Route middleware | No | An ordered list of named middleware |
@@ -22,7 +22,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 
 ## How a page is written
 
-The route comes from the **view file** (`app/pages/countries/[code].vue`). A page with data, actions, a route rule or head also has a typed **page declaration** in an ordinary Go file with any name, in the view's folder or the nearest folder above it without brackets. The declaration points to its view (`View: "[code]"`) and holds every other part in the table above. A page with none of these needs no Go code. The view file's extension must match the route's adapter. When an adapter writes its views as Go code, the declaration states the path instead (`Path: "[code]"`). Later, the Go code can optionally live inside the view file, in a `<server lang="go">` block (phase 4). The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
+The route comes from the **view file** (`app/pages/countries/[code].vue`). A page needs a typed **page declaration** as soon as it has anything besides its view: loaders, actions, route middleware, a layout other than `default`, a route rule, head or a parameter list. The declaration lives in an ordinary Go file with any name, in the nearest folder, starting with the view's own, whose path contains no brackets. The declaration points to its view (`View: "[code]"`) and holds every other part in the table above. A page with none of these needs no Go code. The view file's extension must match the route's adapter. When an adapter writes its views as Go code, the declaration states the path instead (`Path: "[code]"`). Later, the Go code can optionally live inside the view file, in a `<server lang="go">` block (phase 4). The loaders are an ordered list: **that order is the "declared order"** used when ranking stops. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md).
 
 ## Named loaders
 
@@ -62,8 +62,8 @@ Exactly one of:
   2. **The outermost level wins:** the layout before the page.
   3. **Within one level, an explicit stop beats a required-loader failure.** A redirect or error page is a deliberate answer; a failure is not.
   4. **Within the same kind, the first loader in declared order wins.**
-- The result is the same on every request, whichever loader happens to finish first.
-- **The engine waits for outer loaders before deciding**, and cancels a loader only once its result can no longer change the outcome. A cancelled loader can't panic; panics are bugs, so that's accepted. See [decision 0021](../decisions/0021-caching-stops-and-redirects.md).
+- The result is the same on every request, whichever loader happens to finish first, except that a panic in a loader cancelled before it finished is not seen.
+- **The engine waits for outer loaders before deciding**, and cancels a loader only once its result can no longer change the outcome. Panics are bugs, so missing one in a cancelled loader is accepted. See [decision 0021](../decisions/0021-caching-stops-and-redirects.md).
 
 ### Deferred loaders
 - A loader can be marked **deferred**: it's left out of the first response, and the browser fetches it straight afterwards (see [decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md)).
@@ -130,7 +130,7 @@ Data that every page needs, such as the logged-in user or a flash message.
 When the adapter is asked to **render a page**:
 - The route has already matched and middleware has already passed.
 - All loaders have finished, and nothing stopped the page.
-- The data is final: every named loader's `{ data, error }` and every shared value. Nothing changes it after the adapter receives it.
+- The data is final: every named loader's `{ data, error }`, every shared value and, after a failed form action, the action's result. Nothing changes it after the adapter receives it.
 
 When the adapter is asked to **render an error page**:
 - It receives only a status code and a message. No loader data is passed.

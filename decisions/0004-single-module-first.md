@@ -10,7 +10,7 @@ The engine, the contract and the adapters are useful on their own (see the archi
 - Start with **one repository and one Go module**, with each layer in its own package.
 - Enforce the dependency rules with a lint check.
 - Split the **contract** and the **engine** into separate Go modules once their APIs are stable.
-- Document the engine for standalone use in phase 3, from the same Go module ([decision 0020](0020-phase-plan.md)).
+- *Amended by decision 0020:* document the engine for standalone use in phase 3, from the same Go module ([decision 0020](0020-phase-plan.md)).
 
 ## Why
 - Keeps the boundaries clear without committing to public APIs too early.

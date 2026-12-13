@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** the fresh-eyes review of phase 0 (findings 2.3–2.7, 2.12, 2.15, 3.12, 3.13 and 4.6)
+**Related:** the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 2.3–2.7, 2.12, 2.15, 3.12, 3.13 and 4.6)
 
 ## Context
 A review by someone outside the discussions found that several phases' "done when" checks needed features from later phases. Route rules were in phase 3, but the phase 2 check required the full reference app, which uses them. The first Nuxt comparison was due in phase 2, but its tooling was in phase 3. Phase 1 had to pass end-to-end tests without a code generator, `dev` or `build`. And "released standalone early" didn't match any phase.

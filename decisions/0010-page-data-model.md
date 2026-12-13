@@ -21,6 +21,7 @@ How Nuxt does it, for comparison:
 ### Failures
 - **Errors are values by default:** each loader's result reaches the view as `{ data, error }`.
 - **Explicit stops** (an error page or a redirect) stop the page, and the **outermost wins**: the layout before the page, then declared order.
+  > *Amended by decision 0021:* one fixed ranking decides: a panic first, then the outermost level, then an explicit stop before a required-loader failure, then declared order. A cached route can't have route middleware or be used in an app with shared values.
 - **Three safeguards:**
   1. A loader can be marked **required**; if it fails, the page shows an error page.
   2. **A response where any loader failed is never cached.**

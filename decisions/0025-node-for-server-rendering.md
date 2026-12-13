@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decision 0002; principle 6; the fresh-eyes review (findings 2.2 and 3.6)
+**Related:** decision 0002; principle 6; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 2.2 and 3.6)
 
 ## Context
 The README promised "a single binary", but server-side rendering with the default Vue adapter needs a Node process running next to the Go binary (decision 0002). Nothing said how Node is shipped, started or versioned.
@@ -11,7 +11,7 @@ How Nuxt does it: `nuxt build` makes an `.output/` folder with the dependencies 
 
 ## Decision
 - **The binary embeds the Vue adapter's server bundle** (the JavaScript that renders Vue on the server).
-- **The binary starts `node` itself** as a child process, passes it the embedded bundle, and stops it on shutdown. If the child process crashes, the adapter restarts it.
+- **The Vue adapter starts `node` itself**, from inside the binary, as a child process. It passes Node the embedded bundle, restarts it if it crashes, and stops it on shutdown. The adapter owns the process, as the renderer contract allows.
 - **The host must have Node installed.** The supported Node versions are the long-term-support versions, checked at startup with a clear error.
 - **Server-side rendering can be turned off** for the Vue adapter. Then pages are rendered in the browser only, and the app is a **true single binary** with nothing to install.
 - **The Go templates adapter never needs Node.**

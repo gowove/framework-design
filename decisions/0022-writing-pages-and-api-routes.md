@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0003, 0007 and 0010; the fresh-eyes review (findings 3.3, 3.4, 4.4 and part of 3.10)
+**Related:** decisions 0003, 0007 and 0010; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 3.3, 3.4, 4.4 and part of 3.10)
 
 ## Context
 Nothing said how a page declares its loaders, layout, middleware, route rule, head and parameter list, or how an API route is written.
@@ -38,7 +38,7 @@ A first version of this decision encoded dynamic segments in Go file names (`cod
 
 ### Go files hold the data and point to their view
 - A page's **page declaration** is a typed value in an **ordinary Go file with any name**, for example `countries/countries.go`. The value can have **any name** too (`var Country = ...`); Go already makes sure names are unique in a package.
-- The declaration lives in the **view's own folder, or in the nearest folder above it whose name has no brackets.** For `regions/[region]/index.vue`, that's `regions/`.
+- The declaration lives in the **nearest folder, starting with the view's own, whose path contains no brackets.** For `regions/[region]/index.vue`, that's `regions/`; for `regions/[region]/stats/index.vue`, it's `regions/` too. A page needs a declaration as soon as it has anything besides its view (loaders, actions, route middleware, a non-default layout, a route rule, head or a parameter list).
 - The declaration **points to its view**, relative to its folder: `View: "[code]"` or `View: "[region]/index"`.
 - **The code generator checks both directions.** A declaration that points to a missing view, two declarations for one view, or a declaration in the wrong folder is a clear build error.
 - One Go file can hold the declarations for several pages in the same folder.

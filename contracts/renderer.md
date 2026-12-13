@@ -65,4 +65,4 @@ The suite is published with the contract, so outside authors can run it too. See
 
 ## Open questions
 
-- How does an adapter share layouts with the framework's layout convention?
+- How are layouts for a non-default adapter named and placed? For example, does an overridden Go templates route use `app/layouts/default.html` next to `default.vue`?

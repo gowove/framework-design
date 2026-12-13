@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0003 and 0022; the fresh-eyes review (finding 3.14)
+**Related:** decisions 0003 and 0022; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 3.14)
 
 ## Context
 The module contract said setup "runs once at startup", but also that modules can add pages and layouts, which need generated routes and TypeScript types at build time. It didn't say how both can be true.
@@ -17,7 +17,7 @@ A module has two parts. Either can be left out.
   - act on build hooks, such as "Routes generated" and "Build"
 - **The runtime part** runs once at startup. It can:
   - register services, middleware and shared values
-  - act on runtime hooks, such as "Config loaded", "Server starting" and "Server stopping"
+  - act on runtime hooks, such as "Config loaded", "Server starting", "Request" and "Server stopping"
 - Both parts receive the module's typed config section (decision 0023).
 - **Services** are typed values a module's runtime part registers, such as a database pool, that the app and other modules receive explicitly. Nothing is looked up by name at runtime.
 
