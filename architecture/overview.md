@@ -18,6 +18,8 @@ The structure mirrors how Nuxt is built: Nitro (server engine) + Vue (view) + Nu
                      ┌──────▼──────┐
                      │  Contract   │
                      └─────────────┘
+
+Modules: loaded by the framework; depend on the engine and the contract.
 ```
 
 The adapters: **Go templates** (`tmpl`, no JavaScript, built first in phase 1), **Vue + Inertia** (`vue`, the default, phase 2) and **LiveView-style** (`live`, the experiment, phase 4). See [contracts/renderer.md](../contracts/renderer.md).
@@ -26,8 +28,9 @@ The adapters: **Go templates** (`tmpl`, no JavaScript, built first in phase 1), 
 1. The **contract** depends on nothing except the standard library.
 2. The **engine** depends only on the contract. It knows nothing about Vue or any other frontend.
 3. **Adapters** depend only on the contract, never on each other or on the engine.
-4. The **framework** may depend on everything.
-5. These rules are enforced by a lint check, not just by convention.
+4. **Modules** depend only on the contract, the engine and the modules they declare as required, never on the framework or an adapter. The framework loads them ([decision 0033](../decisions/0033-module-dependencies.md)).
+5. The **framework** may depend on everything.
+6. These rules are enforced by a lint check, not just by convention.
 
 ## What each layer owns
 
@@ -75,7 +78,9 @@ A **partial rerun** follows the same flow, including server middleware and route
 
 ## Code generation
 
-The generator reads the folders and writes:
+The generator **reads the app's Go source statically**, with Go's own `go/packages` and `go/types`, without running it: page and layout declarations, API handler calls, and the Go types that become TypeScript. Declarations must therefore be plain values. **Module build parts and build settings are run**, in a small generated build program that's only rebuilt when the modules list or config changes. See [decision 0031](../decisions/0031-code-generator-reads-go.md).
+
+It writes:
 - a router that registers every page and API route
 - a registry of route middleware and layouts
 - TypeScript types for every named loader (`{ data, error }`), every shared value and every API response
