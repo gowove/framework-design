@@ -13,8 +13,8 @@ A running list of questions that need answers before or during phase 1. Each que
 ## Contracts
 - Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3)) **Answered:** pages and layouts can each have several named loaders, all run in parallel; errors are values by default. See [decision 0010](../decisions/0010-page-data-model.md).
 - Where do shared props (the logged-in user, flash messages) come from? ([#4](https://github.com/SebbeJohansson/framework-design/issues/4)) **Answered:** named, typed shared values registered once for the whole app, provided by middleware. See [decision 0010](../decisions/0010-page-data-model.md).
-- Are hooks typed functions or named events? ([#5](https://github.com/SebbeJohansson/framework-design/issues/5))
-- How is module order decided? ([#6](https://github.com/SebbeJohansson/framework-design/issues/6))
+- Are hooks typed functions or named events? ([#5](https://github.com/SebbeJohansson/framework-design/issues/5)) **Postponed to phase 3**, when the module system is built. *Leaning:* one typed registration function per hook, for example `app.OnRoutesGenerated(...)`, checked by the compiler. This is the Go equivalent of Nuxt's typed hook names.
+- How is module order decided? ([#6](https://github.com/SebbeJohansson/framework-design/issues/6)) **Postponed to phase 3**. *Leaning:* registration order decides, as in Nuxt. A module can declare the modules it requires, and startup fails clearly if one is missing or registered after it. Nothing is reordered automatically.
 
 ## Rendering
 - Is one adapter per project enough, or do we need different adapters for different routes? ([#7](https://github.com/SebbeJohansson/framework-design/issues/7)) **Answered:** a default adapter per project, with per-route overrides from phase 3. See [decision 0011](../decisions/0011-adapters-per-route.md).
