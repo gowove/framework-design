@@ -56,10 +56,12 @@ Use these words with these meanings, in docs, code and conversations.
 | **Parameter list** | The parameters a dynamic page lists for static generation, when no link reaches them ([decision 0015](decisions/0015-static-generation.md)) |
 | **Head** | A page's title and meta tags: fixed, or a function of its loaders' results |
 | **Storage** | The engine's key-value storage, used by the cache. In memory by default. |
-| **Background task** | Work the engine runs outside a request, such as a scheduled job. Not specified yet. |
+| **Background task** | Work the engine runs outside a request, such as a scheduled job. Phase 3, experimental; designed in its own RFC ([decision 0034](decisions/0034-feature-schedule.md)). |
 | **Static build report** | The list of skipped pages and bad links at the end of `generate`. With the fail-on-error flag, a non-empty report fails the build ([decision 0027](decisions/0027-static-build-errors.md)). |
 | **RealWorld** | The *Conduit* app from the RealWorld project, a well-known benchmark app with login and forms. A test project ([decision 0008](decisions/0008-test-projects.md)). |
 | **Yggdrasil** | Sebastian Johansson's existing Go agent project with a custom Nuxt frontend, converted to our framework in phase 4. A test project ([decision 0008](decisions/0008-test-projects.md)). |
 | **Phase** | One step of the roadmap (0 to 4). A phase starts when the previous one's "done when" is met. |
 | **Build program** | A small program the code generator writes and runs to execute module build parts and build settings. Rebuilt only when the modules list or config changes ([decision 0031](decisions/0031-code-generator-reads-go.md)). |
+| **v1** | The first stable release, after phase 3. Contract parts built by then become stable ([decision 0035](decisions/0035-v1.md)). |
+| **Experimental** | A feature released after v1 that may still change; its contract parts aren't stable yet. |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |

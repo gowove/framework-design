@@ -16,7 +16,7 @@ A contract has three statuses:
 |---|---|---|
 | **Draft** | Until its conformance suite passes with at least one real implementation | Through an RFC (decision 0029). Expected while the first implementation is built. |
 | **Accepted** | Once proven: the page and renderer contracts in phase 1 (the engine and the Go templates adapter), the module contract in phase 3 | Through an RFC that also says how the conformance suite changes and how existing implementations are affected |
-| **Stable** | With the framework's v1 release, under Go's compatibility promise | No breaking changes until a new major version |
+| **Stable** | With the framework's v1 release, after phase 3 ([decision 0035](0035-v1.md)), under Go's compatibility promise | No breaking changes until a new major version |
 
 - **Code starts in phase 1 with the contracts as drafts.** The README is corrected.
 - The status at the top of each contract file says which phase makes it accepted.

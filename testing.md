@@ -85,6 +85,10 @@ These are starting points, to be confirmed with real measurements in phase 1 ([#
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
 | Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/SebbeJohansson/framework-design/issues/10)) |
+| Throughput (load test, reference app) | At least the Nuxt 4 version's, side by side on the same runner. Number set in phase 1 ([decision 0036](decisions/0036-load-test-budgets.md)). |
+| p95 latency (load test, reference app) | No worse than the Nuxt 4 version's. Set in phase 1. |
+| Memory per instance (load test, reference app) | Lower than the Nuxt 4 version's. Set in phase 1. |
+| Concurrent users (LiveView-style adapter) | A number of users with server-side state, at a p95 latency limit. Set in phase 4. |
 | Slowdown between versions | No more than 5% on any benchmark without an approved explanation. May need loosening, or checking only on side-by-side ratios, because the runners are shared ([decision 0016](decisions/0016-performance-machines.md)). |
 
 ## Test projects

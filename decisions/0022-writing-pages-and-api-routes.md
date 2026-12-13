@@ -26,7 +26,7 @@ A first version of this decision encoded dynamic segments in Go file names (`cod
 
 ### The view files decide the route
 - **`app/pages/` is laid out exactly like Nuxt's**, with the same file names, brackets and folders: `index.vue`, `countries/[code].vue`, `about/[...slug].vue`, `regions/[region]/index.vue`.
-- The Go templates adapter uses the same names with its own extension (`countries/[code].html`). Because `go:embed` rejects brackets, the code generator packs the templates into the generated code.
+- The Go templates adapter uses the same names with its own extension (`countries/[code].html`). Because `go:embed` rejects brackets, the code generator packs the templates into the generated code. In phase 1, before the code generator exists, they're read from disk at runtime (decision 0034).
 - **A page without data needs no Go code at all**, like a static page in Nuxt.
 - **The view file's extension must match the adapter the route uses:** `.vue` for the Vue adapter, `.html` for the Go templates adapter. Each adapter declares its extension.
 - **Two view files for the same route** (for example `[code].vue` and `[code].html`) are a build error, unless the route's rule overrides the adapter (decision 0011); then the view matching that adapter is used.

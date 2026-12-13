@@ -5,12 +5,13 @@
 | Part | Built in | Status |
 |---|---|---|
 | Views, page declarations, named loaders, results, required loaders, panics | Phase 1 | Draft |
-| Stops ranking | Phase 1 (page level); layout level with layouts | Draft |
-| Layouts, head | Phase 2 | Draft |
+| Stops ranking, including the layout level | Phase 1 | Draft |
+| Layouts, with their loaders | Phase 1 | Draft |
+| Head | Phase 2 | Draft |
 | Deferred loaders, partial reruns | Phase 2 | Draft |
 | Actions | Phase 2 | Draft |
 | Generated types | Phase 2 | Draft |
-| Shared values | Not scheduled yet ([review 2](../reviews/0002-fresh-eyes-review.md), finding 3.2) | Draft |
+| Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | Draft |
 | Caching and route rules | Phase 3 | Draft |
 | Parameter lists (static generation) | Phase 3 | Draft |
 

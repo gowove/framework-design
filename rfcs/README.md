@@ -30,3 +30,4 @@ RFC numbers and decision numbers are separate sequences.
 |---|---|---|
 | [0001](0001-open-questions.md) | Open questions | open |
 | [0002](0002-architecture-gaps.md) | How the code generator reads Go, where modules are registered, how contracts are accepted, and what modules may import | accepted |
+| [0003](0003-plan-gaps.md) | Scheduling the unscheduled features, v1, load-test budgets, and templates in phase 1 | accepted |
