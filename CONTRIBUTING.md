@@ -18,7 +18,7 @@ All in one pull request (see [decision 0029](decisions/0029-rfcs-for-every-decis
 
 Typo fixes, broken links and cleanups that change no decision need no RFC.
 
-Decisions 0001–0028 were made during phase 0 through issues and pull requests, without RFC files.
+Decisions 0001–0030 were made during phase 0 through issues and pull requests, without RFC files.
 
 ## Testing comes first
 Any change to a contract must also describe how its conformance suite changes. Any change that could affect speed must say which performance budget it touches. See [testing.md](testing.md).
