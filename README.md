@@ -8,7 +8,7 @@ This repository holds writing only: philosophy, architecture, contracts, decisio
 
 ## In one paragraph
 
-Go owns the server: routing, data loading, middleware, the API, caching and background work. The browser is handled by a **renderer adapter**. The default adapter is Vue through Inertia, and a server-driven, LiveView-style adapter is the experiment. Conventions (where a file sits decides what it does) are turned into generated, readable Go code and TypeScript types. The result ships as a single binary.
+Go owns the server: routing, data loading, middleware, the API, caching and background work. The browser is handled by a **renderer adapter**. The default adapter is Vue through Inertia, and a server-driven, LiveView-style adapter is the experiment. Conventions (where a file sits decides what it does) are turned into generated, readable Go code and TypeScript types. The result ships as a single binary, plus Node if you use server rendering with the Vue adapter (see [decision 0025](decisions/0025-node-for-server-rendering.md)).
 
 ## Who it is for
 

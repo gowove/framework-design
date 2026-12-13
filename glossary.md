@@ -46,4 +46,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Dynamic segment** | A part of a route that matches any value, written `[code]` as in Nuxt. A catch-all is `[...slug]`. Brackets appear in view file names and strings, never in Go file or folder names. |
 | **Action** | A named handler on a page for form posts. Returns a redirect, validation errors or an error page. See decision 0024. |
 | **Config** | The app's typed Go struct of settings, with environment overrides. Each module has its own section. See decision 0023. |
+| **Client-only** | A route rule: the view isn't rendered on the server. Loaders still run on the server, and their data is sent with the adapter's empty shell; the browser renders the page. Like Nuxt's `ssr: false`. Only adapters that render in the browser support it. |
+| **Service** | A typed value, such as a database pool, that a module's runtime part registers and the app and other modules receive explicitly. See decision 0028. |
+| **`add`** | The CLI command that creates files from templates (a page, an API route, a module), like `nuxi add`. |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |

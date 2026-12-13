@@ -12,7 +12,7 @@ In Go, the repository address is also the import path. Wherever the code lives f
 ### Where the code lives
 - **A new GitHub organization**, named after the framework, holds all the project's repositories. It's created once the name is decided (issue #18).
 - **Plain GitHub import paths**, for example `github.com/<org>/<framework>/engine`. No custom domain.
-- **One repository per app**, as decided in 0008: the framework (engine, contract, adapters and framework in one Go module, as decided in 0004), the Nuxt 4 reference app, the reference app in our framework, and RealWorld.
+- **One repository per app**, as decided in 0008: the framework (engine, contract, adapters and framework in one Go module, as decided in 0004), the shared tests for the twin reference apps (decision 0026), the Nuxt 4 reference app, the reference app in our framework, and RealWorld.
 
 ### This design repository
 - **Stays separate from the code**, as Go keeps its proposals in their own repository.

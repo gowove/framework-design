@@ -20,7 +20,7 @@ The Go types a page loader returns generate TypeScript types. The frontend never
 Server-rendered, static, cached (stale-while-revalidate) or client-only, set per route. Caching is a first-class feature, not something bolted on later.
 
 ### 6. One binary, deploy anywhere
-`build` produces one executable with its assets embedded. There's no runtime to install and no `node_modules` in production, except where an adapter needs a Node process for server-side rendering.
+`build` produces one executable with its assets embedded. There's no runtime to install and no `node_modules` in production, except where an adapter needs a Node process for server-side rendering. Then the binary starts Node itself, and turning server rendering off gives a true single binary again.
 
 ### 7. Idiomatic Go
 Use the standard `net/http` handlers and middleware, pass `context.Context` explicitly, and wire everything once at startup. Anything a Go developer already knows should still work.
