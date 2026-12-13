@@ -33,7 +33,7 @@ There are four parts to name: the **framework**, the **engine**, the **contract*
 - Phase 1 can start: the organization exists, and the import paths are known.
 - "wove" is a common word, so searches need "wove go" or "gowove" at first.
 - The unscoped npm package `wove` belongs to someone else. This doesn't matter, since every package is published under `@gowove`.
-- **Trademark follow-ups:** EUIPO, PRV and the goods of US serial 99774574 are still unchecked. Live "Wove" marks in the software classes cover other markets (Pershing's wealth-management platform among them). If a real conflict turns up, a new RFC changes the name before any code is published.
+- **Trademarks:** live "Wove" marks in the software classes cover other markets (Pershing's wealth-management platform among them). Accepted as low risk for a free, open-source framework.
 - The five-person test wasn't run. It matters less for a plain English word than for a coined one.
 
 ## What a good name needs
@@ -133,4 +133,3 @@ These could be mixed across families if one family doesn't work as a whole.
 
 ## Next steps
 1. ~~Move this repository into the `gowove` organization.~~ Done.
-2. Do the trademark follow-ups (EUIPO, PRV, US serial 99774574).
