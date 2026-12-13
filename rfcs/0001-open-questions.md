@@ -9,8 +9,8 @@ A running list of questions that need answers before or during phase 1. Each que
 - Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Answered:** three test projects, a reference app, RealWorld and Yggdrasil. See [decision 0008](../decisions/0008-test-projects.md). Still open under #2: finding testers for the phase 2 success tests (at least one Nuxt developer and one Go developer without Nuxt experience).
 
 ## Contracts
-- Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3))
-- Where do shared props (the logged-in user, flash messages) come from? ([#4](https://github.com/SebbeJohansson/framework-design/issues/4))
+- Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3)) **Answered:** pages and layouts can each have several named loaders, all run in parallel; errors are values by default. See [decision 0010](../decisions/0010-page-data-model.md).
+- Where do shared props (the logged-in user, flash messages) come from? ([#4](https://github.com/SebbeJohansson/framework-design/issues/4)) **Answered:** named, typed shared values registered once for the whole app, provided by middleware. See [decision 0010](../decisions/0010-page-data-model.md).
 - Are hooks typed functions or named events? ([#5](https://github.com/SebbeJohansson/framework-design/issues/5))
 - How is module order decided? ([#6](https://github.com/SebbeJohansson/framework-design/issues/6))
 

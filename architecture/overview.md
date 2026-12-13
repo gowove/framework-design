@@ -60,17 +60,19 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 1. Server middleware runs.
 2. The engine matches the route (static segments beat dynamic ones, and dynamic ones beat catch-all).
 3. Route rules are checked. A cached response may be returned straight away.
-4. Route middleware runs. It can let the request continue, redirect it or return an error.
-5. The loader runs and returns props, a redirect or an error.
-6. The engine hands the page and its props to the active adapter through the contract.
-7. The adapter writes the response.
+4. Route middleware runs. It can let the request continue, redirect it or return an error. It can also put values on `context.Context` for shared values.
+5. All named loaders for the page and its layout run in parallel. Each returns data, an error, an error page or a redirect.
+6. Explicit stops are resolved (the outermost wins), and a failed required loader becomes an error page. A panic always becomes a 500.
+7. Shared values are added.
+8. The engine hands the page, each loader's `{ data, error }` and the shared values to the active adapter through the contract.
+9. The adapter writes the response. If any loader returned an error, the response is not cached.
 
 ## Code generation
 
 The generator reads the folders and writes:
 - a router that registers every page and API route
 - a registry of route middleware and layouts
-- TypeScript types for every page's props and every API response
+- TypeScript types for every named loader (`{ data, error }`), every shared value and every API response
 
 `dev` reruns the generator whenever a file changes. Generated code is meant to be read, so it should be formatted and commented.
 
