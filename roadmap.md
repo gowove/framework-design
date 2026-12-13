@@ -4,7 +4,7 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 
 ## Phase 0: Design (now)
 - Philosophy, architecture, the three contracts and the first decisions written down
-- Testing strategy, performance budgets and the reference apps described
+- Testing strategy, performance budgets and the test projects described
 - Name decided
 - Open questions in RFC 0001 answered, or deliberately postponed
 
@@ -13,7 +13,8 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 ## Phase 1: Tests, contract and engine
 1. **Test setup first:**
    - CI that runs unit tests with the race detector, fuzz tests, end-to-end tests and benchmarks
-   - The five-route reference app written as **end-to-end tests that fail**, before any framework code exists
+   - The reference app's shared end-to-end suite and recorded API responses written first, as **tests that fail** before any framework code exists
+   - The Nuxt 4 version of the reference app, so the shared suite is proven against a known-good implementation
    - Benchmarks and budgets prepared for route matching and rendering
 2. The contract package, matching `contracts/`, together with its **conformance suite**
 3. The engine: route matching, loaders, route middleware, server middleware, API routes, error handling
@@ -21,7 +22,8 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 5. Lint check for the dependency rules
 
 **Done when:**
-- The five-route app runs on the engine alone and passes its end-to-end tests
+- The reference app's first pages (home, all countries, one country, 404) run on the engine with the Go templates adapter and pass the shared end-to-end suite
+- API routes and middleware are covered by the engine's integration tests
 - The Go templates adapter passes the conformance suite
 - Contract and engine have at least 90% unit test coverage, and the race detector is clean
 - Route matching meets its performance budget
@@ -34,13 +36,15 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 - Layouts and head handling
 - Test helpers for apps built with the framework
 - Docs written for Go first, plus a **"Coming from Nuxt"** guide that maps Nuxt concepts to ours
-- The Nuxt version of the five-route app, for comparison
+- The full reference app in our framework
+- RealWorld (*Conduit*) in our framework, in its own repository
 
 **Done when:**
-- The five-route app's end-to-end tests pass in both `dev` and the built binary, on Chromium, Firefox and WebKit
-- A Nuxt developer can build the same five-page app in under an hour, without reading the source
-- A Go developer without Nuxt experience can build the same app in under an hour, and the code passes `go vet` and `staticcheck` without warnings
-- The "Coming from Nuxt" guide covers every concept in the five-route app
+- The reference app passes the shared end-to-end suite in both `dev` and the built binary, on Chromium, Firefox and WebKit, just like the Nuxt 4 version
+- RealWorld passes the RealWorld project's own tests
+- A Nuxt developer can build the reference app in under an hour, without reading the source
+- A Go developer without Nuxt experience can build the reference app in under an hour, and the code passes `go vet` and `staticcheck` without warnings
+- The "Coming from Nuxt" guide covers every concept in the reference app
 - `build` produces a single binary within the size budget
 - Startup time and code-generation time are within budget
 - The first comparison with Nuxt has been measured and published
@@ -50,13 +54,14 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 - The Go templates adapter made production-ready as the official no-JavaScript option
 - `generate` for static sites
 - The module system, its conformance suite and the first official modules
-- The large reference app, and load tests on dedicated machines
+- The generated benchmark project, and load tests on dedicated machines against the reference app and RealWorld
 - Release the engine as a standalone package
 
-**Done when:** load tests on the reference apps run every night without breaking any budget.
+**Done when:** load tests on the reference app and RealWorld run every night without breaking any budget.
 
 ## Phase 4: Experiments
-- LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users (the live reference app)
+- LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users
+- **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with `vy-live`
 - Layers
 - Split the contract and the engine into separate Go modules
 

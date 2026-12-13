@@ -23,7 +23,7 @@ The details are in [testing.md](../testing.md).
 ## Consequences
 - Each feature takes longer to start, but less time to fix later.
 - We need dedicated machines for stable load-test results.
-- We have to build and maintain a Nuxt version of the reference app, for comparison.
+- We have to build and maintain a Nuxt version of the reference app, for comparison (see decision 0008).
 - The test helpers become part of the framework's public API.
 
 ## Alternatives considered

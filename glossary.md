@@ -21,7 +21,9 @@ Use these words with these meanings, in docs, code and conversations.
 | **Layer** | A whole app, packaged as a Go module, that another app can extend (pages, layouts and files included). |
 | **Generated code** | Go code and TypeScript types written by the code generator into a generated folder. Readable, never edited by hand. |
 | **Conformance suite** | The test suite that ships with a contract. Every adapter or module must pass it. |
-| **Reference app** | An example app used by every test level, so that results describe the same thing |
+| **Reference app** | The simple content app (REST Countries data) built in both Nuxt 4 and our framework, with one shared end-to-end suite. See decision 0008. |
+| **Twin app** | The same app built in two frameworks and tested with the same suite |
+| **Fixture** | A recorded API response used in tests instead of the live API |
 | **Golden file** | An approved snapshot of generated output. Tests compare new output against it. |
 | **Performance budget** | A measured limit (time, memory, size) that CI enforces |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |
