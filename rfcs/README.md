@@ -4,8 +4,9 @@ An RFC is a written proposal to change a principle, a contract or the architectu
 
 ## Process
 1. Copy the outline below into a new file: `NNNN-short-title.md`.
-2. Open a pull request. Discussion happens on the pull request.
-3. When it's settled, record the outcome in `decisions/` and mark the RFC as accepted or rejected.
+2. Open a pull request. Discussion happens on the pull request, and anyone may comment.
+3. Sebastian Johansson (SebbeJohansson on GitHub) reviews and approves or rejects it. See [decision 0009](../decisions/0009-code-home-and-reviews.md).
+4. When it's settled, record the outcome in `decisions/` and mark the RFC as accepted or rejected.
 
 ## Outline
 - **Summary:** one paragraph
