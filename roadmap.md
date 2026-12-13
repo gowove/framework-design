@@ -24,7 +24,7 @@ Starts once the name and the organization exist, because the repositories' names
 3. The engine: route matching, loaders, route middleware, server middleware, API routes, error handling
 4. The Go templates adapter, in a first version that passes the conformance suite. It proves the contract and becomes the official no-JavaScript option later. Head is limited to the page title in this phase.
 5. Lint check for the dependency rules
-6. Pages written as page declarations (decision 0022), even though they're registered by hand in this phase
+6. Pages written as page declarations (decision 0022), even though they're registered by hand in this phase. **Trying the file structure on the reference app comes first**, and decision 0022 is revisited if it doesn't feel right.
 
 There's no code generator or CLI yet, so the reference app's pages are **registered by hand** in a small `main.go` and run with `go run`.
 

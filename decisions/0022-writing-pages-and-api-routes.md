@@ -28,6 +28,13 @@ A first version of this decision encoded dynamic segments in Go file names (`cod
 - **`app/pages/` is laid out exactly like Nuxt's**, with the same file names, brackets and folders: `index.vue`, `countries/[code].vue`, `about/[...slug].vue`, `regions/[region]/index.vue`.
 - The Go templates adapter uses the same names with its own extension (`countries/[code].html`). Because `go:embed` rejects brackets, the code generator packs the templates into the generated code.
 - **A page without data needs no Go code at all**, like a static page in Nuxt.
+- **The view file's extension must match the adapter the route uses:** `.vue` for the Vue adapter, `.html` for the Go templates adapter. Each adapter declares its extension.
+- **Two view files for the same route** (for example `[code].vue` and `[code].html`) are a build error, unless the route's rule overrides the adapter (decision 0011); then the view matching that adapter is used.
+
+### Views written in Go code
+- Some adapters may write views as Go code instead of template files, for example the LiveView-style adapter, or a future adapter for templ or gomponents. Then there's no view file to carry the route. (templ doesn't help: `[code].templ` generates `[code]_templ.go`, which Go rejects.)
+- **Such a page states its path in its declaration instead**, relative to its folder, in Nuxt syntax: `Path: "[code]"`. This is the same as API handlers, and keeps the rule: brackets only appear in view file names and strings.
+- A declaration has either `View` or `Path`, never both. The code generator checks that no two pages end up with the same route.
 
 ### Go files hold the data and point to their view
 - A page's **page declaration** is a typed value in an **ordinary Go file with any name**, for example `countries/countries.go`. The value can have **any name** too (`var Country = ...`); Go already makes sure names are unique in a package.
@@ -37,7 +44,7 @@ A first version of this decision encoded dynamic segments in Go file names (`cod
 - One Go file can hold the declarations for several pages in the same folder.
 
 ### What a page declaration holds
-- **View:** the view it belongs to.
+- **View:** the view file it belongs to, or **Path** for views written in Go code.
 - **Layout:** `default` unless set, or none.
 - **Middleware:** an ordered list of named route middleware.
 - **Loaders:** an ordered list, each with a name, a function and the flags **required** or **deferred**. **The order of this list is the "declared order"** used when ranking stops (decision 0021). Loader functions are ordinary Go functions.
@@ -69,6 +76,8 @@ Layouts work the same way: `app/layouts/default.vue`, with an optional declarati
 - Route rules live in page declarations, so there's no single overview of all routes' caching. The code generator should be able to print one.
 - In phase 1, pages are registered by hand (decision 0020), but they're still written as page declarations, so nothing changes when the code generator arrives.
 - Decision 0007's Nuxt 4 layout holds fully for views; only Go files follow Go's naming rules.
+- Adapters with views written in Go code get routes from `Path`, which is less visible in the folder tree.
+- **This structure is untested in practice.** Phase 1 should start by trying it on the reference app's pages, and revisit this decision if it doesn't feel right.
 
 ## Alternatives considered
 - **Go-safe spelling in Go file names** (`code_.go`, `slug___.go`, or `code.param.go`) **with names derived from the file name** (`CodeParamPage`): the first version of this decision. Too many rules, and unlike any framework.

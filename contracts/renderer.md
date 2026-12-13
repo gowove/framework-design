@@ -10,7 +10,7 @@ Defines what a renderer adapter must do. This lets the framework support several
 
 1. **Render a page:** take a page (see [page.md](page.md)), each named loader's `{ data, error }`, the shared values and, after a failed form action, the action's result, and write a complete response.
 2. **Render an error:** take a status code and a message, and write an error response in its own style.
-3. **Describe itself:** a name, which route rules it supports, which layouts it can render, and which **optional features** it supports:
+3. **Describe itself:** a name, the file extension of its views (or that its views are written in Go code), which route rules it supports, which layouts it can render, and which **optional features** it supports:
    - **deferred loaders:** fetching them in the browser after the first response ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
    - **partial reruns:** asking the engine to rerun named loaders ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
    - **static generation:** rendering pages to files at build time ([decision 0015](../decisions/0015-static-generation.md))
