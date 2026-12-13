@@ -72,7 +72,7 @@
 
 ## Performance budgets (first draft)
 
-These are starting points, to be confirmed with real measurements in phase 1. A change that breaks a budget fails CI.
+These are starting points, to be confirmed with real measurements in phase 1 ([#15](https://github.com/SebbeJohansson/framework-design/issues/15), postponed to phase 1). A change that breaks a budget fails CI.
 
 | What | Budget |
 |---|---|
