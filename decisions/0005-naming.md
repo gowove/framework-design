@@ -1,6 +1,6 @@
 # 0005: Naming
 
-**Status:** proposed
+**Status:** proposed, comparing finalists
 **Date:** 2026-12-13
 
 ## Context
@@ -9,75 +9,76 @@ The framework is inspired by Nuxt, which was itself inspired by Next.js (the nam
 - **Trademark.** Nuxt is a brand (NuxtLabs was acquired by Vercel in 2025).
 - **Audience.** Many Go developers don't know or care about Nuxt.
 
-There are three main parts to name, possibly four: the **framework**, the **engine**, the **contract** and, optionally, a family name for the **adapters**.
+There are four parts to name: the **framework**, the **engine**, the **contract** and the **adapters** (used as a prefix, for example `x-vue`, `x-live`).
 
 ## What a good name needs
+- **Describes its role**, the way "Nitro" says "a speed boost for the server"
 - Short and easy to say in both Swedish and English
 - Fits Go package naming: lowercase, no hyphens, no å/ä/ö, works as an import path
-- Free on GitHub and on Go's package index
+- Free on GitHub and on Go's package index, with no trademark problems
 - Not confusable with an existing framework or tool
-- Says what the part does, the way "Nitro" says "a speed boost for the server"
 
-## Proposal
+## Finalists
 
-| Part | Name | Origin |
-|---|---|---|
-| Framework | **Byggo** | Swedish *bygga*, "to build". Sounds like "big Go" in English. |
-| Engine | **Kerno** | Esperanto for "core" |
-| Contract | **Ting** | The Old Norse assembly where people met and agreed |
+| | Framework | Engine | Contract | Adapters | CLI |
+|---|---|---|---|---|---|
+| **A. Coined Nordic** | Byggo (*bygga*, to build) | Kerno (Esperanto, core) | Ting (Old Norse assembly) | — | `byggo dev` |
+| **B. Real Nordic** | Timra (to build with timber) | Fors (rapids that powered mills) | Pakt (pact) | Sund (a strait joining two shores) | `timra dev` |
+| **C. Pottery** | Clay (shaped into anything) | Kiln (where work is fired) | Slip (liquid clay that joins pieces) | Glaze (the visible finish) | `clay dev` |
+| **D. Weaving** | Spindle (spins fibre into thread) | Shuttle (shoots across the loom) | Warp (the fixed threads everything weaves through) | Dye (same fabric, different colours) | `spindle dev` |
+| **E. Music** | Score (everyone plays from the same sheet) | Forte (power) | Clef (how every note is read) | Timbre (same note, different instruments) | `score dev` |
+| **F. Printing** | Folio (a sheet folded into pages) | Platen (the plate that presses) | Colophon (how the book was made) | Plates (different plates, different presses) | `folio dev` |
 
-## Main alternatives
+## Comparison
 
-| Name | Origin | Best role |
-|---|---|---|
-| Fulgo | full + Go; Latin *fulgo*, "I flash" | Framework |
-| Corgo | core + Go; echoes corgi and cargo | Framework |
-| Nuvo | from *nuovo* / *nouveau*, "new" | Framework |
-| Tryggo | Swedish *trygg*, "safe, secure" | Framework |
-| Bryggo | Swedish *brygga*, "jetty, bridge" (also "to brew") | Framework or adapters |
-| Flyggo | Swedish *flygg*, "fledged, ready to leave the nest" | Framework |
-| Riggo | Swedish *rigga*, "to rig or set up" | Framework or CLI |
-| Hyggo | *hygge* (cosy) / Swedish *hygglig* (decent, nice) | Framework |
-| Timra | Swedish, "to build with timber" (log houses) | Framework |
-| Grund | Swedish, "foundation"; related to English "ground" | Framework |
-| Pakt | Swedish, "pact" | Contract |
+Ratings are 1–3, where 3 is best. "Known risk" covers only conflicts we already know about; nothing has been checked for availability yet.
 
-## Names that describe each part's job
+| | Fits the roles | Easy to say | Memorable | Known risk | Notes |
+|---|---|---|---|---|---|
+| **A. Coined Nordic** | 2 | 3 | 3 | Low | Byggo is friendly and sounds like "big Go". Kerno and Ting don't share a theme with it. |
+| **B. Real Nordic** | 2 | 2 | 2 | Low | Real words with a coherent story (timber, rapids, pact, strait). Harder for non-Swedes. |
+| **C. Pottery** | 3 | 3 | 3 | **High** | Every name is literal and short. Clay is a popular C UI library; Kiln is a VMware Go tool. |
+| **D. Weaving** | 3 | 2 | 2 | Medium | Warp is the most precise contract metaphor. Warp is also a Rust web framework. |
+| **E. Music** | 3 | 3 | 2 | Medium | Elegant. Timbre is the best adapter metaphor found. Score is generic. |
+| **F. Printing** | 2 | 1 | 2 | Medium | Folio fits pages perfectly, but Platen and Colophon are obscure. |
 
-Like "Nitro" does for Nuxt's engine: each name should say what the part is for.
+## Standout single names
 
-| Part | Its job | Option 1 | Option 2 | Option 3 |
-|---|---|---|---|---|
-| Framework | Give structure and build the whole app | **Byggo** (*bygga*, to build) | **Stomo** (*stomme*, a building's load-bearing frame) | **Riggo** (*rigga*, to set up) |
-| Engine | Drive the server and make it fast | **Gnisto** (*gnista*, spark: the ignition) | **Eldo** (*eld*, fire: the fuel) | **Drivo** (*drivkraft*, driving force) |
-| Contract | The agreement every part keeps | **Ting** (the assembly where agreements were made) | **Fogo** (*fog*, the joint between two boards) | **Lofto** (*löfte*, a promise) |
-| Adapters | Carry the page across to the browser | **Bryggo** (*brygga*, a jetty or bridge) | **Ferjo** (*färja*, a ferry) | **Budo** (*bud*, a messenger) |
+These could be mixed across families if one family doesn't work as a whole.
 
-## Real words, used as they are
-
-Real Swedish and Old Norse words, unchanged, so they don't sound invented. No å, ä or ö.
-
-| Part | Options |
+| Role | Standouts |
 |---|---|
-| Framework | **Timra** (to build with timber), **Gard** (a farmstead: many buildings, one yard), **Grund** (foundation), **Syll** (the sill beam a timber house rests on), **Stav** (the posts a stave church stands on), **Knut** (the corner joint where logs lock together) |
-| Engine | **Gnista** (spark), **Brasa** (a log fire), **Smedja** (forge), **Fors** (rapids, which once powered mills), **Bloss** (a flare or torch), **Eld** (fire) |
-| Contract | **Ting** (assembly), **Pakt** (pact), **Handslag** (a handshake that seals a deal), **Avtal** (agreement), **Ord** (your word, as in giving your word), **Sigill** (a seal) |
-| Adapters | **Brygga** (jetty), **Vad** (ford), **Bud** (messenger), **Sund** (a strait connecting two shores), **Kanal** (channel), **Hamn** (harbour) |
+| Framework | **Folio** (pages), **Clay** (a material you shape), **Byggo** (to build), **Timra** (to build with timber) |
+| Engine | **Kiln**, **Fors**, **Mainspring** (the spring that powers a watch) |
+| Contract | **Warp** (fixed threads), **Slip** (joins pieces), **Clef** (how everything is read), **Ting**, **Pakt** |
+| Adapters | **Timbre**, **Projection** (how the world is drawn flat), **Glaze**, **Sund** |
 
-Clashes to keep in mind: Gard may be read as "guard"; Vad means "what" in Swedish; Knut is also a common first name; Ord also suggests "ordinal" in code; Sund also means "healthy" in Swedish. Lag (Old Norse for "law") was left out because "lag" means slowness in tech.
+## Other candidates
 
-## Earlier rounds (set aside)
+**Coined Nordic:** Fulgo (full + Go; Latin "I flash"), Corgo (core + Go), Nuvo ("new"), Tryggo (*trygg*, safe), Bryggo (*brygga*, jetty), Flyggo (*flygg*, fledged), Riggo (*rigga*, to set up), Hyggo (cosy), Stomo, Gnisto, Eldo, Drivo, Fogo, Lofto, Ferjo, Budo.
 
-| Name | Why it was set aside |
+**Real Nordic:** Grund (foundation), Gard (farmstead), Syll (sill beam), Stav (stave), Knut (log-corner joint), Gnista (spark), Brasa (log fire), Smedja (forge), Bloss (flare), Eld (fire), Handslag (handshake), Avtal (agreement), Ord (your word), Sigill (seal), Brygga (jetty), Vad (ford), Bud (messenger), Kanal (channel), Hamn (harbour).
+
+**Other themes:**
+- Clockwork: Arbor, Mainspring, Jewel, Dial
+- Seafaring: Keelson, Gale, Charter, Pier
+- Cartography: Meridian, Survey, Legend, Projection
+- Beekeeping: Skep, Nectar, Comb, Pollen
+- Mountaineering: Cairn, Ascent, Belay, Summit
+
+## Set aside
+
+| Name | Why |
 |---|---|
 | Anything with "nuxt" | Trademark risk, and it would promise compatibility |
 | Keel, Tern, Burrow, Delve | Already well-known Go tools |
 | Loki, Mimir, Yggdrasil, Heimdall, Bifrost | Already well-known Go projects |
-| Lagom, Odin, Nornir, Valhalla, Wren, Piston, Kiln, Forge, Atlas | Taken by established projects |
+| Lagom, Odin, Nornir, Valhalla, Wren, Piston, Forge, Atlas, Harbor, Tempo, Tapestry, Sails | Taken by established projects |
 | Lygo | Sounds too much like LEGO |
-| Warren, Cairn, Tenon, Ratatosk, Sindri/Brokk, Lya | Good stories; replaced by the coined Nordic style |
+| Lag | Means slowness in tech |
 
-## Before deciding
-1. Choose one name per part.
-2. Check availability on GitHub and Go's package index, and check trademarks. This hasn't been done for any name yet.
-3. Try each name as an import path, a CLI command (for example `byggo dev`) and a package name in code.
+## Next steps
+1. Narrow down to two finalists.
+2. Check availability for those two: GitHub, Go's package index and trademarks.
+3. Try each in real use: import paths, CLI commands, package names in code, a logo sketch.
+4. Decide, and mark this record as accepted.
