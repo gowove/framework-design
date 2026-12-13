@@ -1,6 +1,18 @@
 # Contract: page
 
-**Status:** draft. Becomes accepted in phase 1, once the engine passes its conformance suite ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+
+| Part | Built in | Status |
+|---|---|---|
+| Views, page declarations, named loaders, results, required loaders, panics | Phase 1 | Draft |
+| Stops ranking | Phase 1 (page level); layout level with layouts | Draft |
+| Layouts, head | Phase 2 | Draft |
+| Deferred loaders, partial reruns | Phase 2 | Draft |
+| Actions | Phase 2 | Draft |
+| Generated types | Phase 2 | Draft |
+| Shared values | Not scheduled yet ([review 2](../reviews/0002-fresh-eyes-review.md), finding 3.2) | Draft |
+| Caching and route rules | Phase 3 | Draft |
+| Parameter lists (static generation) | Phase 3 | Draft |
 
 ## Purpose
 

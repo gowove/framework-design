@@ -1,6 +1,15 @@
 # Contract: renderer
 
-**Status:** draft. Becomes accepted in phase 1, once the Go templates adapter passes its conformance suite ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+
+| Part | Built in | Status |
+|---|---|---|
+| Rendering pages and errors, describing itself, mounting assets | Phase 1 (Go templates adapter) | Draft |
+| Running its own process (Node) | Phase 2 (Vue adapter) | Draft |
+| Deferred loaders, partial reruns, writing redirects, action results | Phase 2 | Draft |
+| Static generation | Phase 3 | Draft |
+| Per-route adapters | Phase 3 | Draft |
+| HTML streaming | Phase 4 | Draft |
 
 ## Purpose
 
@@ -59,7 +68,7 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - the declared features match what the adapter actually does
 - an adapter declares a feature only once the engine and CLI support it, so the suite never tests something that can't run yet
 
-The engine's own tests (not the adapter's) check that loaders run in parallel, that stops follow the fixed ranking (decision 0021), that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, that cached routes with route middleware or shared values are rejected, and that duplicate shared-value names fail at startup.
+The **page contract's conformance suite**, run against the engine ([decision 0032](../decisions/0032-contract-parts.md)), checks that loaders run in parallel, that stops follow the fixed ranking (decision 0021), that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, that cached routes with route middleware or shared values are rejected, and that duplicate shared-value names fail at startup.
 
 The suite is published with the contract, so outside authors can run it too. See [testing.md](../testing.md).
 

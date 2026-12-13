@@ -1,6 +1,11 @@
 # Contract: module
 
-**Status:** draft. Becomes accepted in phase 3, once the module system passes its conformance suite ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+
+| Part | Built in | Status |
+|---|---|---|
+| Build part, runtime part, hooks, services, config sections | Phase 3 | Draft |
+| Layers | Phase 4 | Draft |
 
 ## Purpose
 

@@ -18,6 +18,7 @@
 
 ### 2. Conformance tests
 - **The contract comes with a test suite** that every implementation must pass:
+  - the engine, against the page contract ([decision 0032](decisions/0032-contract-parts.md))
   - every renderer adapter (the Go templates adapter, the Vue adapter, the LiveView-style adapter and any adapter from the community)
   - every module, against the module contract
 - An adapter that doesn't pass the conformance suite isn't an adapter.

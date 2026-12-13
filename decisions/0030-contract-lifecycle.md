@@ -1,6 +1,6 @@
 # 0030: When a contract stops being a draft
 
-**Status:** accepted
+**Status:** accepted, amended by [0032](0032-contract-parts.md)
 **Date:** 2026-12-13
 **Related:** decisions 0004 and 0029; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 3.16)
 
@@ -20,6 +20,7 @@ A contract has three statuses:
 
 - **Code starts in phase 1 with the contracts as drafts.** The README is corrected.
 - The status at the top of each contract file says which phase makes it accepted.
+- *Amended by decision 0032:* statuses apply per part of a contract. A part is accepted when it's built and its conformance tests pass, in the phase that builds it.
 
 ## Why
 - A contract can't be called settled before real code has used it; the conformance suite is the proof (principle 11).

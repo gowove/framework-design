@@ -51,6 +51,8 @@ A first version of this decision encoded dynamic segments in Go file names (`cod
 - Precedents: Astro (server code at the top of each `.astro` file), and Remix and Next.js (loaders in the same file as the view). Nuxt has no server code in SFCs; SvelteKit uses a separate `+page.server.ts`, like our base.
 
 ### What a page declaration holds
+The code generator reads the declaration statically, without running it, so it must be a plain value ([decision 0031](0031-code-generator-reads-go.md)).
+
 - **View:** the view file it belongs to, or **Path** for views written in Go code.
 - **Layout:** `default` unless set, or none.
 - **Middleware:** an ordered list of named route middleware.

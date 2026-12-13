@@ -26,7 +26,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Hook** | A named, typed point in the lifecycle where a module can add behavior. |
 | **Layer** | A module whose build part adds a whole app (pages, layouts and files), packaged as a Go module, so another app can extend it. Phase 4. |
 | **Generated code** | Go code and TypeScript types written by the code generator into a generated folder. Readable, never edited by hand. |
-| **Conformance suite** | The test suite that ships with a contract. Every adapter or module must pass it. |
+| **Conformance suite** | The test suite that ships with a contract. The engine must pass the page contract's suite, every adapter the renderer contract's, and every module the module contract's. |
 | **Reference app** | The simple content app (REST Countries data) built in both Nuxt 4 and our framework, with one shared end-to-end suite. See [decision 0008](decisions/0008-test-projects.md). |
 | **Twin app** | The same app built in two frameworks and tested with the same suite. The reference app is our twin app. |
 | **Fixture** | A recorded API response used in tests instead of the live API |
@@ -61,4 +61,5 @@ Use these words with these meanings, in docs, code and conversations.
 | **RealWorld** | The *Conduit* app from the RealWorld project, a well-known benchmark app with login and forms. A test project ([decision 0008](decisions/0008-test-projects.md)). |
 | **Yggdrasil** | Sebastian Johansson's existing Go agent project with a custom Nuxt frontend, converted to our framework in phase 4. A test project ([decision 0008](decisions/0008-test-projects.md)). |
 | **Phase** | One step of the roadmap (0 to 4). A phase starts when the previous one's "done when" is met. |
+| **Build program** | A small program the code generator writes and runs to execute module build parts and build settings. Rebuilt only when the modules list or config changes ([decision 0031](decisions/0031-code-generator-reads-go.md)). |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |
