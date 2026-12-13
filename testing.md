@@ -32,7 +32,7 @@
 - Covers the request flow from start to finish: middleware, route rules, loader, adapter, response.
 
 ### 5. End-to-end tests
-- **A real browser**, using Playwright, against the reference apps.
+- **A real browser**, using Playwright, against the test projects (see below).
 - Run against both `dev` and the binary produced by `build`.
 - Run for every adapter.
 - **Covers at least:**
@@ -53,7 +53,7 @@
 - Measure time **and memory allocations**
 - Compare against the previous version with `benchstat`
 
-**Load tests** (on the reference apps):
+**Load tests** (on the reference app and RealWorld):
 - Throughput, and response times at p50, p95 and p99
 - Memory use under load
 - Concurrent users, especially for `vy-live`, where each user has server-side state
