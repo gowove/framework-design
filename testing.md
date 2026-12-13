@@ -24,7 +24,7 @@
 - The suite is published together with the contract, so outside authors can run it too.
 
 ### 3. Code generator tests
-- **Golden files:** for a set of example projects, the generated Go code and TypeScript types are compared against approved snapshots. Any change to the output has to be reviewed and approved.
+- **Golden files:** for a set of example projects, the generated Go code and TypeScript types are compared against approved snapshots. They live in a `testdata/` folder next to the code generator and are refreshed with an `-update` flag. Any change to the output has to be reviewed and approved in the same pull request (see [decision 0018](decisions/0018-golden-files.md)).
 - **Compile check:** generated code must compile and pass `go vet`, and the generated TypeScript must pass type checking.
 
 ### 4. Integration tests
@@ -67,8 +67,11 @@
 - How fast the code generator reruns after a change in `dev`
 - Time to the first page after `dev` starts
 
-**Comparison with Nuxt:**
+**Comparison with Nuxt** (see [decision 0017](decisions/0017-fair-nuxt-comparison.md)):
 - The reference app built in Nuxt 4, measured the same way, with the same recorded API responses. This is how we show whether we're actually faster, not just say so.
+- Production builds on both sides, pinned versions (latest stable Nuxt 4, Node's long-term-support version), and the shared end-to-end suite passing against both first.
+- Measured twice: **caching off** and **caching on** with the same route rules. Both results are always reported.
+- The method, versions, hardware, scripts, recorded data and raw results are published, and Nuxt developers are invited to point out anything unfair.
 
 ## Performance budgets (first draft)
 
@@ -80,7 +83,7 @@ These are starting points, to be confirmed with real measurements in phase 1 ([#
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
 | Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/SebbeJohansson/framework-design/issues/10)) |
-| Slowdown between versions | No more than 5% on any benchmark without an approved explanation |
+| Slowdown between versions | No more than 5% on any benchmark without an approved explanation. May need loosening, or checking only on side-by-side ratios, because the runners are shared (decision 0016). |
 
 ## Test projects
 Three projects, each in its own repository, used across the test levels so that results describe the same thing. See [decisions/0008-test-projects.md](decisions/0008-test-projects.md).
@@ -100,10 +103,10 @@ Two supporting pieces live inside the framework repository:
 | When | What runs |
 |---|---|
 | Every pull request | Unit tests with the race detector, conformance, golden files, integration, end-to-end on Chromium, micro-benchmarks compared with the main branch |
-| Every night | End-to-end on all browsers, load tests, the Nuxt comparison |
+| Every night | End-to-end on all browsers, load tests, the Nuxt comparison (less often while the framework repository is private, to stay within the free minutes) |
 | Every release | Everything, with results published in the release notes |
 
-Load tests run on **dedicated, consistent machines**. Results from shared CI machines vary too much to compare.
+Performance tests run on **GitHub's free hosted runners**. Because their CPUs are shared, comparisons run **side by side in the same job**, alternating several rounds, and results are reported as **ratios** (for example "2.3× faster"). Absolute numbers are indicative only. See [decision 0016](decisions/0016-performance-machines.md).
 
 ## Testing for people who use the framework
 Apps built with the framework should be easy to test too. The framework ships helpers to:

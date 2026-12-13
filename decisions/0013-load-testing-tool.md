@@ -19,7 +19,7 @@ The testing strategy needs a load-testing tool for throughput, response times, m
 
 ## Consequences
 - Load-test scripts are written in JavaScript, k6's scripting language. They live with each test project.
-- k6 has to be installed on the dedicated performance machines (issue #14).
+- k6 has to be installed on the runners that run load tests (decision 0016).
 - k6 thresholds are kept in line with the performance budgets in testing.md.
 
 ## Alternatives considered

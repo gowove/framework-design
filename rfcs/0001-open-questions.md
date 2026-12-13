@@ -28,10 +28,10 @@ A running list of questions that need answers before or during phase 1. Each que
 
 ## Testing
 - Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13)) **Answered:** k6, with Go benchmarks for micro-level tests. See [decision 0013](../decisions/0013-load-testing-tool.md).
-- Where do the dedicated performance machines run, and who maintains them? ([#14](https://github.com/SebbeJohansson/framework-design/issues/14))
-- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)) **Postponed to phase 1:** the budgets can only be confirmed with real measurements. Until then, the first draft in [testing.md](../testing.md) is the starting point.
-- How do we keep the Nuxt comparison fair (same features, same hardware, same caching)? ([#16](https://github.com/SebbeJohansson/framework-design/issues/16))
-- Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17))
+- Where do the dedicated performance machines run, and who maintains them? ([#14](https://github.com/SebbeJohansson/framework-design/issues/14)) **Answered:** free GitHub runners, with comparisons run side by side and reported as ratios; maintained by Sebastian Johansson. See [decision 0016](../decisions/0016-performance-machines.md).
+- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)) **Postponed to phase 1:** the budgets can only be confirmed with real measurements, on the shared free runners (decision 0016), which may turn some absolute budgets into ratios. Until then, the first draft in [testing.md](../testing.md) is the starting point.
+- How do we keep the Nuxt comparison fair (same features, same hardware, same caching)? ([#16](https://github.com/SebbeJohansson/framework-design/issues/16)) **Answered:** production builds, pinned versions, measured with caching off and on, method and raw data published. See [decision 0017](../decisions/0017-fair-nuxt-comparison.md).
+- Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17)) **Answered:** a `testdata/` folder next to the code generator, refreshed with an `-update` flag. See [decision 0018](../decisions/0018-golden-files.md).
 
 ## Project
 - Name (see decision 0005) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))

@@ -60,7 +60,7 @@ Starts once the name and the organization exist, because the repositories' names
 - The Go templates adapter made production-ready as the official no-JavaScript option
 - `generate` for static sites: following links plus explicit parameter lists, for adapters that declare support
 - The module system, its conformance suite and the first official modules
-- The generated benchmark project, and load tests on dedicated machines against the reference app and RealWorld
+- The generated benchmark project, and load tests on free runners, side by side, against the reference app and RealWorld
 - Release the engine as a standalone package
 
 **Done when:**
