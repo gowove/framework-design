@@ -37,8 +37,8 @@ Exactly one of:
 ### Rules
 - **All loaders for a request run in parallel:** the layout's and the page's. They can't use each other's results.
 - **Loaders run after route middleware.** Login checks and redirects that don't need data belong in middleware.
-- Must respect cancellation through `context.Context`. When the page is stopped, the remaining loaders are cancelled.
-- Must not write to the response directly. Only adapters write responses.
+- Must respect cancellation through `context.Context`. The engine cancels a loader once its result can no longer change which stop wins (see below).
+- Must not write to the response directly. The adapter writes pages and error pages; the engine writes everything else (see "Who writes the response").
 - Loader names must be unique within a page and its layout.
 
 ## Results and failures
@@ -50,10 +50,15 @@ Exactly one of:
 - A loader can be marked **required**. If a required loader returns an ordinary error, the page stops and shows an error page (500, or the status the error carries).
 - A page's main data is usually required. Extras, such as `neighbours`, usually aren't.
 
-### Explicit stops: outermost wins
-- An error page or a redirect stops the page.
-- If several loaders stop the page, the **outermost one wins**: the layout before the page. Within the same file, the first loader in declared order wins.
+### Stops: one fixed ranking
+- An error page or a redirect (an **explicit stop**) stops the page, and so does a failed required loader.
+- When several things stop the page, this ranking decides, from highest to lowest:
+  1. **A panic** always gives a 500.
+  2. **The outermost level wins:** the layout before the page.
+  3. **Within one level, an explicit stop beats a required-loader failure.** A redirect or error page is a deliberate answer; a failure is not.
+  4. **Within the same kind, the first loader in declared order wins.**
 - The result is the same on every request, whichever loader happens to finish first.
+- **The engine waits for outer loaders before deciding**, and cancels a loader only once its result can no longer change the outcome. A cancelled loader can't panic; panics are bugs, so that's accepted. See [decision 0021](../decisions/0021-caching-stops-and-redirects.md).
 
 ### Deferred loaders
 - A loader can be marked **deferred**: it's left out of the first response, and the browser fetches it straight afterwards (see [decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md)).
@@ -71,14 +76,21 @@ Exactly one of:
 - A loader that panics always produces a **500** error page. A panic is never turned into an error value.
 
 ### Caching
-- **A response where any loader returned an error is never cached**, whatever the route rule says. This stops a broken page from being served to everyone.
+- A cached route stores the **whole response**, keyed by path and query, like Nuxt's `routeRules` with Nitro. The time-to-live comes from the route rule, and the cache uses the engine's storage (in memory by default). Only `GET` and `HEAD` requests are cached.
+- A cached response is returned **before route middleware runs and before shared values are added** (only server middleware runs first). So, to make sure personal data can't leak:
+  - **A cached route can't have route middleware.**
+  - **A cached route can't be used in an app that registers shared values.**
+  - The code generator rejects both, and startup checks them again with a clear error.
+- **A response where any loader returned an error is never cached**, whatever the route rule says. Neither is an error page or a redirect. This stops a broken page from being served to everyone.
+- **Deferred loaders aren't part of the cached response.** The browser always fetches them fresh through a partial rerun, which is never cached.
+- See [decision 0021](../decisions/0021-caching-stops-and-redirects.md).
 
 ## Shared values
 
 Data that every page needs, such as the logged-in user or a flash message.
 
 - **Registered once for the whole app.** Each source registers a **named, typed shared value**: for example the app registers `user` and `flash`, and an auth module registers `session`.
-- **Middleware provides the values** by putting them on `context.Context`. A registered function reads them and adds them to every page's response.
+- **Middleware provides the values** by putting them on `context.Context`, usually server middleware, since shared values go on every page. Route middleware can provide them too. A registered function reads them and adds them to every page's response.
 - **Modules use the same mechanism** as the app.
 - **Names must be unique.** If two sources register the same name, startup fails with a clear error.
 - Shared values are added after the loaders have run, and before the response reaches the adapter.
@@ -91,11 +103,27 @@ Data that every page needs, such as the logged-in user or a flash message.
 - **Each shared value generates its own TypeScript type**, available on every page next to the page's own data. This is piece by piece, like Nuxt's `useState` and Pinia stores.
 - Anything in loader data or shared values is sent to the browser. Secrets must never be in them.
 
+## Who writes the response
+
+| Response | Written by |
+|---|---|
+| A page | The adapter |
+| An error page | The adapter |
+| A redirect | The engine, unless the adapter declares that it writes redirects itself (an optional feature; the Vue adapter needs it for Inertia) |
+| A cached response, a 400 for an unknown loader name, an API route | The engine |
+
 ## What the contract guarantees to adapters
 
+When the adapter is asked to **render a page**:
 - The route has already matched and middleware has already passed.
-- All loaders have finished, and no explicit stop or required-loader failure happened. Those are handled before the adapter is called, except that the adapter renders the error page.
+- All loaders have finished, and nothing stopped the page.
 - The data is final: every named loader's `{ data, error }` and every shared value. Nothing changes it after the adapter receives it.
+
+When the adapter is asked to **render an error page**:
+- It receives only a status code and a message. No loader data is passed.
+
+When the adapter is asked to **write a redirect** (only if it declares that feature):
+- It receives the target and the status code, and must not render a page.
 
 ## Planned
 

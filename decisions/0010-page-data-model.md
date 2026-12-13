@@ -1,6 +1,6 @@
 # 0010: The page data model: named loaders, errors as values, shared values
 
-**Status:** accepted
+**Status:** accepted, amended by [0021](0021-caching-stops-and-redirects.md)
 **Date:** 2026-12-13
 **Answers:** issues #3 and #4
 
