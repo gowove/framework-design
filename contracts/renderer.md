@@ -10,7 +10,13 @@ Defines what a renderer adapter must do. This lets the framework support several
 
 1. **Render a page:** take a page (see [page.md](page.md)), each named loader's `{ data, error }` and the shared values, and write a complete response.
 2. **Render an error:** take a status code and a message, and write an error response in its own style.
-3. **Describe itself:** a name, which route rules it supports (for example, whether it can produce static pages), and which layouts it can render.
+3. **Describe itself:** a name, which route rules it supports, which layouts it can render, and which **optional features** it supports:
+   - **deferred loaders:** fetching them in the browser after the first response ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
+   - **partial reruns:** asking the engine to rerun named loaders ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
+   - **static generation:** rendering pages to files at build time ([decision 0015](../decisions/0015-static-generation.md))
+   - **HTML streaming:** later, phase 4
+
+   When an adapter lacks a feature, the engine falls back: deferred loaders run as normal loaders, partial reruns load the whole page again, and a build fails clearly if a static route uses an adapter that can't generate it.
 4. **Mount its assets:** tell the engine which extra routes it needs, such as a JavaScript bundle or a WebSocket endpoint.
 
 ## An adapter may
@@ -33,9 +39,9 @@ Each project has a **default adapter**, and a route can **override** it through 
 
 | Adapter | Status | Notes |
 |---|---|---|
-| Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs a Node process. |
-| LiveView-style | Experiment, phase 3 | State lives on the server, updates travel over a WebSocket, and a tiny JS client applies HTML diffs |
-| Go templates | Official, phase 1 (test use), production-ready in phase 3 | Fully server-rendered, no JavaScript required. The official option for teams that want no frontend build. Also the adapter used to prove the contract in phase 1. |
+| Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs a Node process. Declares deferred loaders and partial reruns (Inertia's deferred props and partial reloads), and static generation. |
+| LiveView-style | Experiment, phase 4 | State lives on the server, updates travel over a WebSocket, and a tiny JS client applies HTML diffs. Doesn't declare static generation. |
+| Go templates | Official, phase 1 (test use), production-ready in phase 3 | Fully server-rendered, no JavaScript required. The official option for teams that want no frontend build. Also the adapter used to prove the contract in phase 1. Declares static generation; deferred loaders and partial reruns fall back. |
 
 ## Conformance suite
 
@@ -47,6 +53,8 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - the adapter never runs loaders or middleware itself
 - assets and extra routes are mounted as declared
 - the adapter starts and stops cleanly, including any Node process
+- for each optional feature the adapter declares: deferred loaders arrive after the first response, partial reruns update only the named loaders, and static generation produces correct pages and saved page data
+- the declared features match what the adapter actually does
 
 The engine's own tests (not the adapter's) check that loaders run in parallel, that the outermost explicit stop wins, that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, and that duplicate shared-value names fail at startup.
 

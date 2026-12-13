@@ -16,8 +16,8 @@ A running list of questions that need answers before or during phase 1. Each que
 
 ## Rendering
 - Is one adapter per project enough, or do we need different adapters for different routes? ([#7](https://github.com/SebbeJohansson/framework-design/issues/7)) **Answered:** a default adapter per project, with per-route overrides from phase 3. See [decision 0011](../decisions/0011-adapters-per-route.md).
-- How do streaming responses and partial page updates work? ([#8](https://github.com/SebbeJohansson/framework-design/issues/8))
-- Can static generation work with every adapter? ([#9](https://github.com/SebbeJohansson/framework-design/issues/9))
+- How do streaming responses and partial page updates work? ([#8](https://github.com/SebbeJohansson/framework-design/issues/8)) **Answered:** deferred loaders and partial reruns by loader name in phase 2; HTML streaming later as an optional adapter feature. See [decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md).
+- Can static generation work with every adapter? ([#9](https://github.com/SebbeJohansson/framework-design/issues/9)) **Answered:** adapters declare support; pages are found by following links plus explicit lists. See [decision 0015](../decisions/0015-static-generation.md).
 
 ## Developer experience
 - How fast must code generation be for `dev` to feel instant? ([#10](https://github.com/SebbeJohansson/framework-design/issues/10))

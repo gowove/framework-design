@@ -17,6 +17,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 | Route middleware | No | An ordered list of named middleware |
 | Route rule | No | How the page renders and is cached, and optionally which adapter renders it instead of the project's default (see [decision 0011](../decisions/0011-adapters-per-route.md)) |
 | Head | No | Title and meta tags |
+| Parameter list | No | For a dynamic page, the parameters to generate at build time when no link reaches them (see [decision 0015](../decisions/0015-static-generation.md)) |
 
 ## Named loaders
 
@@ -54,6 +55,18 @@ Exactly one of:
 - If several loaders stop the page, the **outermost one wins**: the layout before the page. Within the same file, the first loader in declared order wins.
 - The result is the same on every request, whichever loader happens to finish first.
 
+### Deferred loaders
+- A loader can be marked **deferred**: it's left out of the first response, and the browser fetches it straight afterwards (see [decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md)).
+- A deferred loader can only return **data or an error**, never an error page or a redirect.
+- **A required loader can't be deferred.**
+- If the adapter doesn't support deferred loaders, the engine runs them as normal loaders.
+
+### Partial reruns
+- The browser can ask to **rerun only named loaders** of the current page or its layout.
+- Route middleware runs again, and every rule in this section applies as usual. Shared values are sent again.
+- An unknown loader name is rejected (400). Partial rerun responses aren't cached.
+- If the adapter doesn't support partial reruns, the update falls back to loading the whole page again.
+
 ### Panics
 - A loader that panics always produces a **500** error page. A panic is never turned into an error value.
 
@@ -69,11 +82,12 @@ Data that every page needs, such as the logged-in user or a flash message.
 - **Modules use the same mechanism** as the app.
 - **Names must be unique.** If two sources register the same name, startup fails with a clear error.
 - Shared values are added after the loaders have run, and before the response reaches the adapter.
+- **On static pages, shared values are empty**, because there's no request and no logged-in user.
 
 ## Types
 
 - Every loader's data and every shared value must be a Go type that can be serialized to JSON.
-- **Each named loader generates a TypeScript type of `{ data, error }`**, so the frontend has to handle the error case.
+- **Each named loader generates a TypeScript type of `{ data, error }`**, so the frontend has to handle the error case. For a deferred loader, the type also makes clear that the data can be missing at first.
 - **Each shared value generates its own TypeScript type**, available on every page next to the page's own data. This is piece by piece, like Nuxt's `useState` and Pinia stores.
 - Anything in loader data or shared values is sent to the browser. Secrets must never be in them.
 
@@ -85,5 +99,5 @@ Data that every page needs, such as the logged-in user or a flash message.
 
 ## Open questions
 
-- How are streaming responses and partial page updates handled? ([#8](https://github.com/SebbeJohansson/framework-design/issues/8))
+- HTML streaming, as an optional adapter feature, is planned for phase 4. Only deferred loaders may be streamed (see [decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md)).
 - Can a page loader opt in to waiting for a layout loader's result, as SvelteKit allows? Not supported for now.
