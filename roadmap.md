@@ -2,7 +2,7 @@
 
 Each phase has a clear "done" definition. Don't start the next phase until the current one is done. **Tests come first in every phase** (see [testing.md](testing.md)): a phase's tests are written before its code.
 
-## Phase 0: Design (now)
+## Phase 0: Design (done, 2026-12-13)
 - Philosophy, architecture, the three contracts and the first decisions written down ✅
 - Testing strategy, performance budgets and the test projects described ✅
 - Name decided: **Wove** (decision 0005) ✅
@@ -11,7 +11,9 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 
 **Done when:** all items above are complete, and someone who wasn't part of the discussions can read this repository and explain the project back.
 
-## Phase 1: Tests, contract and engine
+✅ Confirmed by the [third fresh-eyes review](reviews/0003-fresh-eyes-review.md).
+
+## Phase 1: Tests, contract and engine (now, from 2026-12-13)
 Starts when phase 0 is done. The name and the organization had to exist first, because the repositories' names become import paths.
 
 1. **Test setup first:**

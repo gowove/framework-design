@@ -6,6 +6,8 @@ This repository holds writing only: philosophy, architecture, contracts, decisio
 
 > **Name:** the framework is called **Wove** (see [decisions/0005-naming.md](decisions/0005-naming.md)). It lives in the GitHub organization [`gowove`](https://github.com/gowove), and its Go module is `github.com/gowove/wove`. Only the framework has a name: these documents refer to the other parts by their role, *the engine*, *the contract* and *adapters*.
 
+**Status:** phase 0 (design) is done; phase 1 (tests, contract and engine) has started. See the [roadmap](roadmap.md).
+
 ## In one paragraph
 
 Go owns the server: routing, data loading, middleware, the API, caching and background work. The browser is handled by a **renderer adapter**. The default adapter is Vue through Inertia. A Go templates adapter, with no JavaScript, is built first to prove the contract, and a server-driven, LiveView-style adapter is the experiment. Conventions (where a file sits decides what it does) are turned into generated, readable Go code and TypeScript types. The result ships as a single binary, plus Node if you use server rendering with the Vue adapter (see [decision 0025](decisions/0025-node-for-server-rendering.md)). It needs Go 1.25 or later.
