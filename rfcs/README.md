@@ -13,6 +13,7 @@ An RFC is a written proposal to change a principle, a contract or the architectu
 - **Motivation:** what problem this solves
 - **Proposal:** the change, described in plain language
 - **Principles affected:** which ones, and how
+- **Testing impact:** does this change a contract, a conformance suite, a performance budget or a test project? See [testing.md](../testing.md).
 - **Alternatives**
 - **Open questions**
 

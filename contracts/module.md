@@ -35,7 +35,7 @@ Defines how a package extends the framework. The framework's own features (for e
 
 ## Rules
 
-- Modules are registered explicitly, in order. Nothing is discovered automatically at runtime.
+- Modules are registered explicitly. Nothing is discovered automatically at runtime. How their order is decided is still open (see below).
 - A module must not depend on how another module is implemented, only on its published services.
 - Setup errors stop startup with a clear message.
 

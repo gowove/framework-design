@@ -97,7 +97,10 @@ Data that every page needs, such as the logged-in user or a flash message.
 - All loaders have finished, and no explicit stop or required-loader failure happened. Those are handled before the adapter is called, except that the adapter renders the error page.
 - The data is final: every named loader's `{ data, error }` and every shared value. Nothing changes it after the adapter receives it.
 
-## Open questions
+## Planned
 
 - HTML streaming, as an optional adapter feature, is planned for phase 4. Only deferred loaders may be streamed (see [decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md)).
+
+## Open questions
+
 - Can a page loader opt in to waiting for a layout loader's result, as SvelteKit allows? Not supported for now.

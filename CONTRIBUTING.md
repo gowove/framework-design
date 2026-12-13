@@ -1,6 +1,6 @@
 # Contributing
 
-This repository holds writing only: philosophy, architecture, contracts, decisions, research and the testing strategy.
+This repository holds writing only: philosophy, architecture, contracts, decisions, RFCs, the roadmap, the testing strategy, the glossary and research.
 
 ## Before you write
 - Read [philosophy.md](philosophy.md). When two designs both work, choose the one that fits the principles better.
@@ -28,3 +28,4 @@ Any change to a contract must also describe how its conformance suite changes. A
 | `decision` | Recording a decision |
 | `research` | Background findings |
 | `question` | Open questions |
+| `postponed` | Open questions answered later on purpose; they also get the milestone of the phase that answers them (see [RFC 0001](rfcs/0001-open-questions.md)) |

@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Answers:** a follow-up to decision 0016
+**Related:** [decision 0016](0016-performance-machines.md)
 
 ## Context
 CI performance results come from shared free runners (decision 0016), which are noisy. Sebastian's local machine is quieter and more controllable, so results from it are useful, but the machine changes over time: new hardware, OS updates, new Go, Node or k6 versions, different power settings. Results are only comparable when the setup is the same.

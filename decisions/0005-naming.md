@@ -2,6 +2,9 @@
 
 **Status:** proposed
 **Date:** 2026-12-13
+**Answers:** issue #18, not decided yet
+
+> This record is a proposal, so it has no Decision or Consequences sections yet. They are added when #18 is decided.
 
 ## Context
 The framework is inspired by Nuxt, which was itself inspired by Next.js (the name is widely read as a play on "Next"). Using "nuxt" in our name would be a mistake:
@@ -99,7 +102,7 @@ These could be mixed across families if one family doesn't work as a whole.
 |---|---|
 | Anything with "nuxt" | Trademark risk, and it would promise compatibility |
 | Keel, Tern, Burrow, Delve | Already well-known Go tools |
-| Loki, Mimir, Yggdrasil, Heimdall, Bifrost | Already well-known Go projects |
+| Loki, Mimir, Yggdrasil, Heimdall, Bifrost | Already well-known Go projects (this Yggdrasil is the Yggdrasil network, not the test project of the same name in decision 0008) |
 | Lagom, Odin, Nornir, Valhalla, Wren, Piston, Forge, Atlas, Harbor, Tempo, Tapestry, Sails | Taken by established projects |
 | Lygo | Sounds too much like LEGO |
 | Lag | Means slowness in tech |
