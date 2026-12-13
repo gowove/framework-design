@@ -37,7 +37,7 @@ The wish is to move load tests and the Nuxt comparison to dedicated machines whe
 - the load generator on a separate machine from the server being tested;
 - stronger public results.
 
-Until then, side-by-side ratios on free runners are the main signal, and absolute numbers are indicative only.
+Until then, side-by-side ratios on free runners are the main signal, and absolute numbers are indicative only. Results from a local machine can complement them (decision 0019).
 
 ## Consequences
 - **Absolute budgets are shaky on shared machines** (for example "startup under 100 ms"). Phase 1 decides, with real measurements, which budgets stay absolute and which become ratios against the main branch ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)). The 5% slowdown limit may need to be looser, or checked only on side-by-side ratios.

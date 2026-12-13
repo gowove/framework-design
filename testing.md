@@ -108,6 +108,8 @@ Two supporting pieces live inside the framework repository:
 
 Performance tests run on **GitHub's free hosted runners**. Because their CPUs are shared, comparisons run **side by side in the same job**, alternating several rounds, and results are reported as **ratios** (for example "2.3× faster"). Absolute numbers are indicative only. This is a stopgap: free runners are noisy, and the goal is to move to **dedicated machines** when funds or sponsors allow. See [decision 0016](decisions/0016-performance-machines.md) for the downsides.
 
+Results from a **local machine** can be saved too, in `benchmarks/results/` in the framework repository. Each result points to a **machine profile** (hardware, OS, tool versions, power mode); any change to the setup means a new profile, and results are only compared within the same profile. Local results are labelled "local", never block a pull request, and are used to follow trends and double-check CI. See [decision 0019](decisions/0019-local-results.md).
+
 ## Testing for people who use the framework
 Apps built with the framework should be easy to test too. The framework ships helpers to:
 - call a loader directly with a fake request
