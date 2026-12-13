@@ -40,3 +40,5 @@ Go owns the server: routing, data loading, middleware, the API, caching and back
 - **To change a principle or contract:** open an RFC in `rfcs/`.
 - **To record a decision:** copy `decisions/0000-template.md`.
 - **To use a term:** check the glossary first. If a term isn't there, add it.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
