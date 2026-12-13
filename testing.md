@@ -53,10 +53,11 @@
 - Measure time **and memory allocations**
 - Compare against the previous version with `benchstat`
 
-**Load tests** (on the reference app and RealWorld):
+**Load tests** with **k6** (on the reference app and RealWorld; see [decision 0013](decisions/0013-load-testing-tool.md)):
 - Throughput, and response times at p50, p95 and p99
 - Memory use under load
 - Concurrent users, especially for `vy-live`, where each user has server-side state
+- The same k6 scripts run against both versions of the reference app, and k6 thresholds match the performance budgets
 
 **Developer experience measurements:**
 - Startup time of the built binary

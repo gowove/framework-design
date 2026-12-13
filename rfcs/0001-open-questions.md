@@ -15,7 +15,7 @@ A running list of questions that need answers before or during phase 1. Each que
 - How is module order decided? ([#6](https://github.com/SebbeJohansson/framework-design/issues/6))
 
 ## Rendering
-- Is one adapter per project enough, or do we need different adapters for different routes? ([#7](https://github.com/SebbeJohansson/framework-design/issues/7))
+- Is one adapter per project enough, or do we need different adapters for different routes? ([#7](https://github.com/SebbeJohansson/framework-design/issues/7)) **Answered:** a default adapter per project, with per-route overrides from phase 3. See [decision 0011](../decisions/0011-adapters-per-route.md).
 - How do streaming responses and partial page updates work? ([#8](https://github.com/SebbeJohansson/framework-design/issues/8))
 - Can static generation work with every adapter? ([#9](https://github.com/SebbeJohansson/framework-design/issues/9))
 
@@ -25,7 +25,7 @@ A running list of questions that need answers before or during phase 1. Each que
 - Which test helpers ship with the framework? ([#12](https://github.com/SebbeJohansson/framework-design/issues/12))
 
 ## Testing
-- Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13))
+- Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13)) **Answered:** k6, with Go benchmarks for micro-level tests. See [decision 0013](../decisions/0013-load-testing-tool.md).
 - Where do the dedicated performance machines run, and who maintains them? ([#14](https://github.com/SebbeJohansson/framework-design/issues/14))
 - Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15))
 - How do we keep the Nuxt comparison fair (same features, same hardware, same caching)? ([#16](https://github.com/SebbeJohansson/framework-design/issues/16))
@@ -33,5 +33,5 @@ A running list of questions that need answers before or during phase 1. Each que
 
 ## Project
 - Name (see decision 0005) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))
-- License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19))
+- License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19)) **Answered:** MIT for code, CC BY 4.0 for this repository once public. See [decision 0012](../decisions/0012-licenses.md).
 - Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20)) **Answered:** a GitHub organization named after the framework, with plain GitHub import paths; this repository stays separate; Sebastian Johansson reviews RFCs for now. See [decision 0009](../decisions/0009-code-home-and-reviews.md).

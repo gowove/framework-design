@@ -10,7 +10,7 @@ Defines what a renderer adapter must do. This lets the framework support several
 
 1. **Render a page:** take a page (see [page.md](page.md)), each named loader's `{ data, error }` and the shared values, and write a complete response.
 2. **Render an error:** take a status code and a message, and write an error response in its own style.
-3. **Describe itself:** a name, and which route rules it supports (for example, whether it can produce static pages).
+3. **Describe itself:** a name, which route rules it supports (for example, whether it can produce static pages), and which layouts it can render.
 4. **Mount its assets:** tell the engine which extra routes it needs, such as a JavaScript bundle or a WebSocket endpoint.
 
 ## An adapter may
@@ -24,6 +24,10 @@ Defines what a renderer adapter must do. This lets the framework support several
 - Run loaders or middleware itself.
 - Depend on the engine or on another adapter.
 - Change loader data or shared values.
+
+## Default and per-route adapters
+
+Each project has a **default adapter**, and a route can **override** it through its route rule (from phase 3). Layouts belong to an adapter, so an overridden route uses a layout written for its adapter, or none. Navigating between routes with different adapters is a full page load. See [decisions/0011-adapters-per-route.md](../decisions/0011-adapters-per-route.md).
 
 ## Planned adapters
 
@@ -50,5 +54,4 @@ The suite is published with the contract, so outside authors can run it too. See
 
 ## Open questions
 
-- Can one project use different adapters for different routes, or only one per project? (Start with one per project.)
 - How does an adapter share layouts with the framework's layout convention?

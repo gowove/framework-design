@@ -1,0 +1,27 @@
+# 0013: k6 for load tests
+
+**Status:** accepted
+**Date:** 2026-12-13
+**Answers:** issue #13
+
+## Context
+The testing strategy needs a load-testing tool for throughput, response times, memory under load and concurrent users. Nuxt doesn't prescribe one; Node benchmarks often use `autocannon`.
+
+## Decision
+- **k6** runs all load tests: against the reference app (both the Nuxt 4 version and ours), RealWorld and, later, `vy-live`.
+- **Go's own benchmarks** (`testing.B`, compared with `benchstat`) stay for micro-level measurements.
+- The same k6 scripts run against both versions of the reference app, so the Nuxt comparison uses identical load.
+
+## Why
+- **Realistic scenarios:** several pages in sequence, ramping up users, and many concurrent connections for `vy-live`.
+- **Pass/fail limits that can fail CI**, which fits the performance budgets in testing.md.
+- Good reports, and a large community. The tool itself is written in Go.
+
+## Consequences
+- Load-test scripts are written in JavaScript, k6's scripting language. They live with each test project.
+- k6 has to be installed on the dedicated performance machines (issue #14).
+- k6 thresholds are kept in line with the performance budgets in testing.md.
+
+## Alternatives considered
+- **vegeta:** written in Go and precise at a constant request rate, but its scenarios are basic.
+- **oha:** fast and simple, but limited scenarios and no CI limits.

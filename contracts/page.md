@@ -15,7 +15,7 @@ Defines what a page is, independent of how it's rendered. Every renderer adapter
 | Named loaders | No | Zero or more server-side functions that each produce one named piece of data |
 | Layout | No | Name of a layout; the default is `default`, and a page can opt out. A layout can have its own named loaders. |
 | Route middleware | No | An ordered list of named middleware |
-| Route rule | No | How the page renders and is cached |
+| Route rule | No | How the page renders and is cached, and optionally which adapter renders it instead of the project's default (see [decision 0011](../decisions/0011-adapters-per-route.md)) |
 | Head | No | Title and meta tags |
 
 ## Named loaders
