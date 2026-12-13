@@ -34,7 +34,7 @@ A running list of the project's open questions. Most are answered in phase 0; po
 - Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17)) **Answered:** a `testdata/` folder next to the code generator, refreshed with an `-update` flag. See [decision 0018](../decisions/0018-golden-files.md).
 
 ## Project
-- Name (see [decision 0005](../decisions/0005-naming.md)) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18)) **Open:** must be decided, through an RFC, before phase 0 is done.
+- Name (see [decision 0005](../decisions/0005-naming.md)) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18)) **Answered:** Wove, with the GitHub organization `gowove` and the Go module `github.com/gowove/wove`. Only the framework gets a name; the other parts are named by role. See [decision 0005](../decisions/0005-naming.md) and [RFC 0005](0005-name.md).
 - License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19)) **Answered:** MIT for code, CC BY 4.0 for this repository once public. See [decision 0012](../decisions/0012-licenses.md).
 - Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20)) **Answered:** a GitHub organization named after the framework, with plain GitHub import paths; this repository stays separate; Sebastian Johansson reviews RFCs for now. See [decision 0009](../decisions/0009-code-home-and-reviews.md).
 

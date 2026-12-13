@@ -32,3 +32,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0002](0002-architecture-gaps.md) | How the code generator reads Go, where modules are registered, how contracts are accepted, and what modules may import | accepted |
 | [0003](0003-plan-gaps.md) | Scheduling the unscheduled features, v1, load-test budgets, and templates in phase 1 | accepted |
 | [0004](0004-route-details.md) | Static routes, unsupported route rules, layouts per adapter, unmatched routes, and build settings from the environment | accepted |
+| [0005](0005-name.md) | The name | accepted |

@@ -1,6 +1,6 @@
 # 0009: Where the code lives, and who reviews RFCs
 
-**Status:** accepted, amended by [0026](0026-shared-test-repository.md)
+**Status:** accepted, amended by [0026](0026-shared-test-repository.md) and [0005](0005-naming.md)
 **Date:** 2026-12-13
 **Answers:** issue #20
 
@@ -11,7 +11,8 @@ In Go, the repository address is also the import path. Wherever the code lives f
 
 ### Where the code lives
 - **A new GitHub organization**, named after the framework, holds all the project's repositories. It's created once the name is decided (issue #18).
-- **Plain GitHub import paths**, for example `github.com/<org>/<framework>/engine`. No custom domain.
+  - *Amended by [0005](0005-naming.md):* the organization is [`gowove`](https://github.com/gowove), because the bare name `wove` isn't available. The framework's repository is `gowove/wove`; other repositories are named by role (for example `gowove/docs`, `gowove/examples`).
+- **Plain GitHub import paths**, for example `github.com/gowove/wove/engine`. No custom domain.
 - **One repository per app**, as decided in 0008: the framework (engine, contract, adapters and framework in one Go module, as decided in 0004), the shared tests for the twin reference apps (decision 0026), the Nuxt 4 reference app, the reference app in our framework, and RealWorld.
 
 ### This design repository
