@@ -39,9 +39,9 @@ Each project has a **default adapter**, and a route can **override** it through 
 
 | Adapter | Status | Notes |
 |---|---|---|
-| Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs a Node process. Declares deferred loaders and partial reruns (Inertia's deferred props and partial reloads), and static generation. |
+| Vue + Inertia | Default, phase 2 | Go sends the component name and props, and Vue renders. Server-side rendering needs a Node process. Declares deferred loaders and partial reruns (Inertia's deferred props and partial reloads), and static generation from phase 3, when `generate` exists. |
 | LiveView-style | Experiment, phase 4 | State lives on the server, updates travel over a WebSocket, and a tiny JS client applies HTML diffs. Doesn't declare static generation. |
-| Go templates | Official, phase 1 (test use), production-ready in phase 3 | Fully server-rendered, no JavaScript required. The official option for teams that want no frontend build. Also the adapter used to prove the contract in phase 1. Declares static generation; deferred loaders and partial reruns fall back. |
+| Go templates | Official, phase 1 (test use), production-ready in phase 3 | Fully server-rendered, no JavaScript required. The official option for teams that want no frontend build. Also the adapter used to prove the contract in phase 1. Declares static generation from phase 3, when `generate` exists; deferred loaders and partial reruns fall back. |
 
 ## Conformance suite
 
@@ -55,6 +55,7 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - the adapter starts and stops cleanly, including any Node process
 - for each optional feature the adapter declares: deferred loaders arrive after the first response, partial reruns update only the named loaders, and static generation produces correct pages and saved page data
 - the declared features match what the adapter actually does
+- an adapter declares a feature only once the engine and CLI support it, so the suite never tests something that can't run yet
 
 The engine's own tests (not the adapter's) check that loaders run in parallel, that the outermost explicit stop wins, that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, and that duplicate shared-value names fail at startup.
 
