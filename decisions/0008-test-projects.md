@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0026](0026-shared-test-repository.md)
 **Date:** 2026-12-13
-**Answers:** issue #2, partly. Finding testers is postponed to phase 1, so #2 stays open.
+**Answers:** issue [#2](https://github.com/gowove/framework-design/issues/2), partly. Finding testers is postponed to phase 1, so [#2](https://github.com/gowove/framework-design/issues/2) stays open.
 
 ## Context
 Example apps that only we design test only what we thought of. We need projects that cover every feature on purpose, allow a fair comparison with Nuxt, and show whether the framework holds up in real use.

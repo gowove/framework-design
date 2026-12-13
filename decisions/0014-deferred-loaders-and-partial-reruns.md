@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0021](0021-caching-stops-and-redirects.md)
 **Date:** 2026-12-13
-**Answers:** issue #8
+**Answers:** issue [#8](https://github.com/gowove/framework-design/issues/8)
 
 ## Context
 Some data is slow, some pages need only part of their data updated, and HTML streaming can send the top of a page before everything is ready.
@@ -26,6 +26,7 @@ Real streaming sends the status code and headers before every loader has finishe
 - The browser can ask the engine to **rerun only named loaders**, for example only `countries` after a filter changes. This matches Nuxt's `refresh()` and Inertia's partial reloads.
 - A partial rerun goes through **route middleware again**, so login checks still apply.
 - **The usual rules apply** (decision 0010): required loaders, outermost explicit stop wins, panics give a 500. A redirect from a rerun is followed by the browser.
+  > *Amended by decision 0021:* one fixed ranking decides: a panic first, then the outermost level, then an explicit stop before a required-loader failure, then declared order.
 - **Shared values are sent again** with every partial rerun, so the user and flash messages stay current.
 - Only loaders that belong to the page or its layout can be named. **An unknown name is rejected** (400).
 - **Partial rerun responses aren't cached**, unless a later decision adds a rule for it. On a cached route, deferred loaders are left out of the cached response and always fetched fresh ([decision 0021](0021-caching-stops-and-redirects.md)).

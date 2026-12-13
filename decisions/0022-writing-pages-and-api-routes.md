@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0003, 0007 and 0010; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 3.3, 3.4, 4.4 and part of 3.10)
+**Related:** decisions [0003](0003-codegen-over-reflection.md), [0007](0007-primary-audience.md) and [0010](0010-page-data-model.md); the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 3.3, 3.4, 4.4 and part of 3.10)
 
 ## Context
 Nothing said how a page declares its loaders, layout, middleware, route rule, head and parameter list, or how an API route is written.

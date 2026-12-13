@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Answers:** issue #19
+**Answers:** issue [#19](https://github.com/gowove/framework-design/issues/19)
 
 ## Context
 The code and the design documents need licenses before anything becomes public. Related projects: Nuxt, Nitro, Vue, Laravel and Inertia use MIT; Go uses BSD-3-Clause; Kubernetes uses Apache-2.0.

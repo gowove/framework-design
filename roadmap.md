@@ -3,16 +3,16 @@
 Each phase has a clear "done" definition. Don't start the next phase until the current one is done. **Tests come first in every phase** (see [testing.md](testing.md)): a phase's tests are written before its code.
 
 ## Phase 0: Design (now)
-- Philosophy, architecture, the three contracts and the first decisions written down
-- Testing strategy, performance budgets and the test projects described
+- Philosophy, architecture, the three contracts and the first decisions written down ✅
+- Testing strategy, performance budgets and the test projects described ✅
 - Name decided: **Wove** (decision 0005) ✅
 - GitHub organization created under that name (`gowove`), and this repository moved into it ✅
-- Open questions in RFC 0001 answered, or deliberately postponed (postponed questions carry the `postponed` label and their phase's milestone)
+- Open questions in RFC 0001 answered, or deliberately postponed (postponed questions carry the `postponed` label and their phase's milestone) ✅
 
 **Done when:** all items above are complete, and someone who wasn't part of the discussions can read this repository and explain the project back.
 
 ## Phase 1: Tests, contract and engine
-Starts once the name and the organization exist, because the repositories' names become import paths.
+Starts when phase 0 is done. The name and the organization had to exist first, because the repositories' names become import paths.
 
 1. **Test setup first:**
    - CI that runs unit tests with the race detector, fuzz tests, end-to-end tests and benchmarks

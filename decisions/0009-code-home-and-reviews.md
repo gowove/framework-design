@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0026](0026-shared-test-repository.md) and [0005](0005-naming.md)
 **Date:** 2026-12-13
-**Answers:** issue #20
+**Answers:** issue [#20](https://github.com/gowove/framework-design/issues/20)
 
 ## Context
 In Go, the repository address is also the import path. Wherever the code lives first is what every user's `import` lines will say, and moving it later breaks their code. The project will have several repositories (the framework, the reference app in Nuxt 4 and in ours, RealWorld; the engine stays in the framework repository, as its own Go module from phase 4), and someone has to approve RFCs.

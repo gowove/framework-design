@@ -68,7 +68,7 @@ Every adapter must pass the contract's conformance suite before it counts as an 
 - the declared features match what the adapter actually does
 - an adapter declares a feature only once the engine and CLI support it, so the suite never tests something that can't run yet
 
-The **page contract's conformance suite**, run against the engine ([decision 0032](../decisions/0032-contract-parts.md)), checks that loaders run in parallel, that stops follow the fixed ranking (decision 0021), that a failed required loader gives an error page, that a panic gives a 500, that responses with loader errors aren't cached, that cached routes with route middleware or shared values are rejected, and that duplicate shared-value names fail at startup.
+The engine is tested by the **page contract's own conformance suite** (see [the page contract](page.md#conformance-suite)), not by this one.
 
 The suite is published with the contract, so outside authors can run it too. See [testing.md](../testing.md).
 

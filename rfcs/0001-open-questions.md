@@ -44,3 +44,8 @@ These are smaller questions written down where they belong. They have no issue y
 - Can a page loader opt in to waiting for a layout loader's result? Not supported for now. ([contracts/page.md](../contracts/page.md))
 - Could partial rerun responses ever be cached? Not for now. ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
 - Could shared values marked as not personal (site settings, feature flags) be allowed on cached routes? To be looked at in phase 3. ([decision 0021](../decisions/0021-caching-stops-and-redirects.md))
+- Which expressions count as plain values in a page declaration? Settled with golden files in phase 2. ([decision 0031](../decisions/0031-code-generator-reads-go.md))
+- Is a partial rerun asked for through its own endpoint or a request header? Settled in phase 2. ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
+- Does the file structure for page declarations feel right in practice? Tried on the reference app at the start of phase 1, and revisited if not. ([decision 0022](../decisions/0022-writing-pages-and-api-routes.md))
+- How do background tasks work? Needs its own RFC before phase 3. ([decision 0034](../decisions/0034-feature-schedule.md))
+- How is a contract part marked experimental after v1? ([decision 0035](../decisions/0035-v1.md))

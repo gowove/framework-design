@@ -17,7 +17,7 @@ Routing, data, middleware, caching and rendering decisions belong to Go. How the
 The Go types a page loader returns generate TypeScript types. The frontend never has to guess what the server sends it.
 
 ### 5. Every route chooses how it renders
-Server-rendered, static, cached (stale-while-revalidate) or client-only, set per route. Caching is a first-class feature, not something bolted on later.
+Server-rendered, static, cached (stale-while-revalidate) or client-only, set per route. Caching is a first-class feature, not something bolted on later. The trade-off: page caching can't be used in an app with shared values, such as a logged-in user; those apps cache inside loaders and API routes instead ([decision 0021](decisions/0021-caching-stops-and-redirects.md)).
 
 ### 6. One binary, deploy anywhere
 `build` produces one executable with its assets embedded. There's no runtime to install and no `node_modules` in production, except where an adapter needs a Node process for server-side rendering. Then the binary starts Node itself, and turning server rendering off gives a true single binary again.

@@ -5,6 +5,9 @@
 ## Summary
 Answers the route details from the [second fresh-eyes review](../reviews/0002-fresh-eyes-review.md): what a static route rule does in a running server and what `generate` does with cached and client-only routes (3.7), route rules an adapter doesn't support (3.7), where layouts for overridden routes live (3.9), who renders the 404 for an unmatched URL (3.10), and whether environment variables override build settings (4.9).
 
+## Motivation
+Without these answers, phase 3 can't build route rules, overrides and `generate` consistently, and phase 2 can't say how config is read at build time.
+
 ## Proposal
 
 | Question | How Nuxt does it | Options | Recommended |
