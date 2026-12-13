@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Answers:** issue #17
+**Answers:** issue [#17](https://github.com/gowove/framework-design/issues/17)
 
 ## Context
 The code generator is tested with golden files: approved snapshots of the generated Go code and TypeScript types (testing.md). They have to live somewhere. Nuxt's own tests use Vitest snapshots in `__snapshots__` folders next to the tests. The Go convention is a `testdata/` folder next to the package.

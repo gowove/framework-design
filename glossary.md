@@ -38,7 +38,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Vue adapter** | The default adapter: Vue through Inertia, with server-side rendering through Node. Phase 2. |
 | **LiveView-style adapter** | The experimental, server-driven adapter: the server keeps per-user state and sends updates over a live connection. Phase 4. |
 | **Default adapter** | The adapter a project uses for every route unless a route rule overrides it |
-| **Optional adapter feature** | A feature an adapter declares it supports, such as deferred loaders, partial reruns, layouts or static generation. The engine falls back when it's missing. |
+| **Optional adapter feature** | A feature an adapter declares it supports, such as deferred loaders, partial reruns, writing redirects or static generation. The engine falls back when it's missing. Layouts aren't optional features: a missing layout is a build error ([decision 0038](decisions/0038-layouts-per-adapter-and-unmatched-routes.md)). |
 | **Inertia** | A protocol, from the Laravel world, where the server sends a component name and props and a frontend framework (here Vue) renders them, without a separate API |
 | **Hydration** | The browser taking over server-rendered HTML and making it interactive |
 | **Stale-while-revalidate** | A caching rule: serve the cached response straight away, and refresh it in the background |
@@ -66,4 +66,9 @@ Use these words with these meanings, in docs, code and conversations.
 | **Build program** | A small program the code generator writes and runs to execute module build parts and build settings. Rebuilt only when the modules list or config changes ([decision 0031](decisions/0031-code-generator-reads-go.md)). |
 | **v1** | The first stable release, after phase 3. Contract parts built by then become stable ([decision 0035](decisions/0035-v1.md)). |
 | **Experimental** | A feature released after v1 that may still change; its contract parts aren't stable yet. |
+| **Build part** | The part of a module that runs in the code generator, during `dev`, `build` and `generate`. See [decision 0028](decisions/0028-module-build-and-runtime.md). |
+| **Runtime part** | The part of a module that runs once at startup, and registers services, middleware and hooks. See [decision 0028](decisions/0028-module-build-and-runtime.md). |
+| **Build setting** | A config field read when the code generator and `build` run, such as the default adapter. Fixed in the binary ([decision 0039](decisions/0039-build-settings-from-environment.md)). |
+| **Runtime value** | A config field read at startup, which environment variables can override then ([decision 0039](decisions/0039-build-settings-from-environment.md)). |
+| **Empty shell** | The HTML an adapter sends for a client-only route: the page's frame and data, without the rendered view. |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |

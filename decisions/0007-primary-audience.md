@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0022](0022-writing-pages-and-api-routes.md)
 **Date:** 2026-12-13
-**Answers:** issue #1
+**Answers:** issue [#1](https://github.com/gowove/framework-design/issues/1)
 
 ## Context
 The framework could be aimed at Nuxt developers who want a Go backend, at Go developers who want conventions, or at both. The choice affects the docs, the defaults, the folder layout and what counts as success.

@@ -2,7 +2,7 @@
 
 **Status:** accepted, amended by [0021](0021-caching-stops-and-redirects.md)
 **Date:** 2026-12-13
-**Answers:** issues #3 and #4
+**Answers:** issues [#3](https://github.com/gowove/framework-design/issues/3) and [#4](https://github.com/gowove/framework-design/issues/4)
 
 ## Context
 A page often needs data from several sources, and some data, such as the logged-in user, is needed on every page. We had to decide how loaders are structured, what happens when they fail, and where shared data comes from.

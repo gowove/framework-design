@@ -17,7 +17,7 @@ How others do it: Nuxt has no formal RFC process; it uses issues, Discussions an
   3. Sebastian Johansson approves or rejects it (decision 0009).
   4. Before merging, the same pull request marks the RFC as accepted or rejected, adds the decision record (for an accepted RFC), and closes the issue.
 - **Not every pull request is a decision.** Typo fixes, broken links and cleanups that change no decision need no RFC.
-- **Decisions 0001–0030**, including this one, were made through issues and pull requests during phase 0. They stay as they are, and get no RFC files after the fact.
+- **Decisions 0001–0030**, including this one, were made through issues and pull requests during phase 0. They stay as they are, and get no RFC files after the fact. The exception is decision 0005, which was still proposed and was accepted through [RFC 0005](../rfcs/0005-name.md).
 - **RFC 0001** stays as the index of open questions.
 
 ## Why

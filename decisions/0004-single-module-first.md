@@ -1,4 +1,4 @@
-# 0004: One Go module first; split into separate modules later
+# 0004: One Go module first; split into separate Go modules later
 
 **Status:** accepted, amended by [0020](0020-phase-plan.md)
 **Date:** 2026-12-13

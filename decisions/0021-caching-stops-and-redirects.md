@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Related:** decisions 0010 and 0014; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 2.9, 2.10, 3.1, 3.7, 3.9, 4.2 and 4.3)
+**Related:** decisions [0010](0010-page-data-model.md) and [0014](0014-deferred-loaders-and-partial-reruns.md); the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (findings 2.9, 2.10, 3.1, 3.7, 3.9, 4.2 and 4.3)
 
 ## Context
 The review found four gaps in the request flow:
