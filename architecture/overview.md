@@ -48,7 +48,8 @@ The layout follows Nuxt 4: the app lives in `app/`, while `server/`, `shared/`, 
 | Folder | Meaning |
 |---|---|
 | `app/pages/` | Page routes, laid out exactly like Nuxt's: the view files decide the route (`index.vue`, `countries/[code].vue`, `about/[...slug].vue`). Pages with data have a page declaration in an ordinary Go file with any name, in the nearest folder, starting with the view's own, whose path contains no brackets, pointing to its view (`View: "[code]"`). Go rejects `[` in Go file and folder names, so brackets only appear in view files and strings. See [decision 0022](../decisions/0022-writing-pages-and-api-routes.md). |
-| `app/layouts/` | Layouts; `default` is used unless a page chooses another. |
+| `app/layouts/` | Layouts, one file per adapter with the same name (`default.vue`, `default.html`); `default` is used unless a page chooses another ([decision 0038](../decisions/0038-layouts-per-adapter-and-unmatched-routes.md)). |
+| `app/error.vue` | The error page, used for unmatched URLs and other errors of the default adapter (`app/error.html` for Go templates). |
 | `app/middleware/` | Named route middleware. |
 | `app/components/` | Shared view components used by the adapter (for example Vue components). |
 | `server/api/` | API routes: ordinary Go files with any name. The folder gives the start of the path, and each typed handler states the method and the rest (`Get("[code]", ...)` in `server/api/countries/`). |
@@ -64,7 +65,7 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 ## Request flow for a page
 
 1. Server middleware runs.
-2. The engine matches the route (static segments beat dynamic ones, and dynamic ones beat catch-all).
+2. The engine matches the route (static segments beat dynamic ones, and dynamic ones beat catch-all). A URL that matches no route gets a 404 from the default adapter's error page ([decision 0038](../decisions/0038-layouts-per-adapter-and-unmatched-routes.md)).
 3. Route rules are checked. A cached response may be returned straight away. A cached route can't have route middleware and can't be used in an app that registers shared values, so nothing personal is skipped or leaked ([decision 0021](../decisions/0021-caching-stops-and-redirects.md)).
 4. Route middleware runs. It can let the request continue, redirect it or return an error. It can also put values on `context.Context` for shared values.
 5. All named loaders for the page and its layout run in parallel, except deferred ones when the adapter supports them. Each returns data, an error, an error page or a redirect.
