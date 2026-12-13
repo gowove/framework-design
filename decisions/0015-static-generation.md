@@ -1,6 +1,6 @@
 # 0015: Static generation: adapters declare support; links plus explicit lists
 
-**Status:** accepted, amended by [0027](0027-static-build-errors.md)
+**Status:** accepted, amended by [0027](0027-static-build-errors.md) and [0037](0037-route-rules-in-practice.md)
 **Date:** 2026-12-13
 **Answers:** issue #9
 

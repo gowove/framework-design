@@ -71,7 +71,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - The postponed questions [#10](https://github.com/SebbeJohansson/framework-design/issues/10) (code-generation speed), [#11](https://github.com/SebbeJohansson/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/SebbeJohansson/framework-design/issues/12) (test helpers) are answered
 
 ## Phase 3: Production features
-- Route rules: cached (stale-while-revalidate), static, client-only, and per-route adapter overrides, each with end-to-end tests
+- Route rules: cached (stale-while-revalidate), static (prerendered during `build`), client-only, and per-route adapter overrides, each with end-to-end tests; unsupported rules are build errors ([decision 0037](decisions/0037-route-rules-in-practice.md))
 - The full reference app, including its route-rule pages, and its first overridden route: a page rendered by the Go templates adapter inside the Vue app
 - The Go templates adapter made production-ready as the official no-JavaScript option
 - `generate` for static sites: following links plus explicit parameter lists, for adapters that declare support

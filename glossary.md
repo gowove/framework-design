@@ -21,6 +21,8 @@ Use these words with these meanings, in docs, code and conversations.
 | **API route** | A handler that returns data (usually JSON), not a view. Lives in `server/api/`. |
 | **Route middleware** | Named logic that runs before a page, such as `auth`. It can let the request continue, redirect it or return an error. |
 | **Server middleware** | Standard `net/http` middleware that runs on every request. |
+| **Static route** | A route rule: the page is rendered during `build` and served from the binary as a file; its loaders don't run at runtime ([decision 0037](decisions/0037-route-rules-in-practice.md)). |
+| **Error page** | The page an adapter renders for errors; for unmatched URLs, the default adapter's, customisable with `app/error.vue` ([decision 0038](decisions/0038-layouts-per-adapter-and-unmatched-routes.md)). |
 | **Route rule** | A per-route setting for rendering and caching (server-rendered, static, cached or client-only), and optionally which adapter renders the route instead of the project's default. |
 | **Module** | A Go package that extends the framework through a setup function and hooks. Not the same as a **Go module**, Go's unit of versioning; always write "Go module" for that. |
 | **Hook** | A named, typed point in the lifecycle where a module can add behavior. |

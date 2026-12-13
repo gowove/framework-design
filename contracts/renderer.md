@@ -26,7 +26,7 @@ Defines what a renderer adapter must do. This lets the framework support several
    - **writing redirects:** writing the redirect response itself instead of the engine, for example Inertia's in-app redirects ([decision 0021](../decisions/0021-caching-stops-and-redirects.md))
    - **HTML streaming:** later, phase 4
 
-   When an adapter lacks a feature, the engine falls back: deferred loaders run as normal loaders, partial reruns load the whole page again, the engine writes redirects, and a build fails clearly if a static route uses an adapter that can't generate it.
+   When an adapter lacks a feature, the engine falls back: deferred loaders run as normal loaders, partial reruns load the whole page again, the engine writes redirects, and a build fails clearly if a static route uses an adapter that can't generate it. **Any route rule the adapter doesn't support is a build error** ([decision 0037](../decisions/0037-route-rules-in-practice.md)).
 4. **Mount its assets:** tell the engine which extra routes it needs, such as a JavaScript bundle or a WebSocket endpoint.
 
 ## An adapter may
@@ -74,4 +74,4 @@ The suite is published with the contract, so outside authors can run it too. See
 
 ## Open questions
 
-- How are layouts for a non-default adapter named and placed? For example, does an overridden Go templates route use `app/layouts/default.html` next to `default.vue`?
+None at the moment. Layouts per adapter are answered by [decision 0038](../decisions/0038-layouts-per-adapter-and-unmatched-routes.md): one file per adapter with the same name (`default.vue`, `default.html`).
