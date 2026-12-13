@@ -41,7 +41,7 @@ Every feature starts with its tests: unit, end-to-end and performance. Claims su
 
 | Nuxt has | We don't, because |
 |---|---|
-| The same code running on server and in the browser | Go in the browser costs too much (see research) |
+| The same code running on server and in the browser | Go in the browser costs too much (see [research/go-in-the-browser.md](research/go-in-the-browser.md)) |
 | Auto-imports | They conflict with Go's explicit imports (principle 2) |
 | Implicit global context (`useX()` anywhere) | We pass `context.Context` explicitly (principle 7) |
 

@@ -11,7 +11,7 @@ In Go, the repository address is also the import path. Wherever the code lives f
 
 ### Where the code lives
 - **A new GitHub organization**, named after the framework, holds all the project's repositories. It's created once the name is decided (issue #18).
-- **Plain GitHub import paths**, for example `github.com/<org>/<framework>/kerno`. No custom domain.
+- **Plain GitHub import paths**, for example `github.com/<org>/<framework>/engine`. No custom domain.
 - **One repository per app**, as decided in 0008: the framework (engine, contract, adapters and framework in one Go module, as decided in 0004), the Nuxt 4 reference app, the reference app in our framework, and RealWorld.
 
 ### This design repository
@@ -35,8 +35,8 @@ In Go, the repository address is also the import path. Wherever the code lives f
 - With one reviewer, the project depends on one person's time. That's acceptable for now.
 
 ## Alternatives considered
-- **Your personal account:** ties the import path to a username, and is harder to hand over.
+- **The maintainer's personal account:** ties the import path to a username, and is harder to hand over.
 - **Personal account now, organization later:** the move would change the import path and break users.
-- **A custom import path on your own domain** (for example `byggo.dev/kerno`): makes moving painless, but needs a domain and a small web page. Rejected for now in favour of simplicity.
+- **A custom import path on the project's own domain** (for example `<name>.dev/engine`): makes moving painless, but needs a domain and a small web page. Rejected for now in favour of simplicity.
 - **Design docs inside the code repository:** keeps them together, but mixes discussion with code. Can be revisited when going public.
 - **A core group, or open review with a final say:** needs contributors first.

@@ -12,7 +12,7 @@ Load-test results are only comparable when they come from stable hardware. Ordin
 - **Comparisons run side by side in the same job, on the same machine:** Nuxt against ours, and the main branch against a pull request. The two sides alternate several times (A, B, A, B...).
 - **Results are reported as ratios** between the two sides, for example "2.3× faster" or "4% slower", with the median and spread over all rounds.
 - **Absolute numbers** (requests per second, milliseconds) are published as **indicative only**, together with the runner's hardware.
-- **Maintained by Sebastian Johansson**, as part of the CI setup (decision 0009).
+- **Maintained by Sebastian Johansson**, as part of the CI setup.
 - **This is a stopgap.** The goal is to move to **dedicated, consistent machines** once funds, sponsors or a suitable free option (such as Oracle Cloud's Always Free tier) appear. Free runners are what we can afford now, not what we'd choose.
 
 ## Why
@@ -48,6 +48,6 @@ Until then, side-by-side ratios on free runners are the main signal, and absolut
 ## Alternatives considered
 - **A dedicated-CPU cloud server:** stable and cheap, but not free.
 - **GitHub's larger hosted runners:** paid, and still shared hardware.
-- **Your own physical machine:** not practical.
+- **A physical machine owned by the maintainer, used as the CI machine:** not practical. (Local results from it are still useful as a complement, see decision 0019.)
 - **Oracle Cloud Always Free:** dedicated cores for free, but needs a credit card at sign-up, free capacity can be scarce, idle servers can be reclaimed, and it needs maintaining.
 - **Counting CPU instructions** (for example CodSpeed): almost no noise, but only for micro-benchmarks, and its Go support needs checking. Could be added later as a complement.

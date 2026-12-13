@@ -2,13 +2,13 @@
 
 **Status:** open
 
-A running list of questions that need answers before or during phase 1. Each question is tracked as a GitHub issue with the `question` label; discuss it there. A question that needs a bigger change can become its own RFC.
+A running list of the project's open questions. Most are answered in phase 0; postponed ones name the phase that answers them. Each question is tracked as a GitHub issue with the `question` label; discuss it there. A question that needs a bigger change can become its own RFC.
 
 **Postponed questions** are answered later, on purpose. They keep their issue open, get the `postponed` label and the milestone of the phase that answers them, and that phase's "done when" in [roadmap.md](../roadmap.md) lists them.
 
 ## Audience and positioning
 - Who is the primary audience: Nuxt developers moving to Go, or Go developers who want conventions? ([#1](https://github.com/SebbeJohansson/framework-design/issues/1)) **Answered:** both, Nuxt developers first; Go idioms win conflicts. See [decision 0007](../decisions/0007-primary-audience.md).
-- Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Answered:** three test projects, a reference app, RealWorld and Yggdrasil. See [decision 0008](../decisions/0008-test-projects.md). Still open under #2: finding testers for the phase 2 success tests. **Postponed to phase 1:** the testers must be identified before phase 2 starts. Needed: at least one Nuxt developer and one Go developer without Nuxt experience.
+- Is the first real-world use an internal project? If so, which one? ([#2](https://github.com/SebbeJohansson/framework-design/issues/2)) **Partly answered:** three test projects, a reference app, RealWorld and Yggdrasil (see [decision 0008](../decisions/0008-test-projects.md)). **Testers postponed to phase 1:** at least one Nuxt developer and one Go developer without Nuxt experience must be identified before phase 2 starts.
 
 ## Contracts
 - Should a page be able to have several loaders that run in parallel? ([#3](https://github.com/SebbeJohansson/framework-design/issues/3)) **Answered:** pages and layouts can each have several named loaders, all run in parallel; errors are values by default. See [decision 0010](../decisions/0010-page-data-model.md).
@@ -29,11 +29,17 @@ A running list of questions that need answers before or during phase 1. Each que
 ## Testing
 - Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/SebbeJohansson/framework-design/issues/13)) **Answered:** k6, with Go benchmarks for micro-level tests. See [decision 0013](../decisions/0013-load-testing-tool.md).
 - Where do the dedicated performance machines run, and who maintains them? ([#14](https://github.com/SebbeJohansson/framework-design/issues/14)) **Answered:** free GitHub runners, with comparisons run side by side and reported as ratios; maintained by Sebastian Johansson. A stopgap: the goal is dedicated machines when possible. See [decision 0016](../decisions/0016-performance-machines.md).
-- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)) **Postponed to phase 1:** the budgets can only be confirmed with real measurements, on the shared free runners (decision 0016), which may turn some absolute budgets into ratios. Until then, the first draft in [testing.md](../testing.md) is the starting point.
+- Are the first-draft performance budgets the right ones? ([#15](https://github.com/SebbeJohansson/framework-design/issues/15)) **Postponed to phase 1:** the budgets can only be confirmed with real measurements, on the shared free runners ([decision 0016](../decisions/0016-performance-machines.md)), which may turn some absolute budgets into ratios. Until then, the first draft in [testing.md](../testing.md) is the starting point.
 - How do we keep the Nuxt comparison fair (same features, same hardware, same caching)? ([#16](https://github.com/SebbeJohansson/framework-design/issues/16)) **Answered:** production builds, pinned versions, measured with caching off and on, method and raw data published. See [decision 0017](../decisions/0017-fair-nuxt-comparison.md).
 - Do generated golden files belong in the main repository or in a separate test-data folder? ([#17](https://github.com/SebbeJohansson/framework-design/issues/17)) **Answered:** a `testdata/` folder next to the code generator, refreshed with an `-update` flag. See [decision 0018](../decisions/0018-golden-files.md).
 
 ## Project
-- Name (see decision 0005) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))
+- Name (see [decision 0005](../decisions/0005-naming.md)) ([#18](https://github.com/SebbeJohansson/framework-design/issues/18))
 - License ([#19](https://github.com/SebbeJohansson/framework-design/issues/19)) **Answered:** MIT for code, CC BY 4.0 for this repository once public. See [decision 0012](../decisions/0012-licenses.md).
 - Where the code repository lives, and who reviews RFCs ([#20](https://github.com/SebbeJohansson/framework-design/issues/20)) **Answered:** a GitHub organization named after the framework, with plain GitHub import paths; this repository stays separate; Sebastian Johansson reviews RFCs for now. See [decision 0009](../decisions/0009-code-home-and-reviews.md).
+
+## Open questions in other documents
+These are smaller questions written down where they belong. They have no issue yet.
+- How does an adapter share layouts with the framework's layout convention? ([contracts/renderer.md](../contracts/renderer.md))
+- Can a page loader opt in to waiting for a layout loader's result? Not supported for now. ([contracts/page.md](../contracts/page.md))
+- Could partial rerun responses ever be cached? Not for now. ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))

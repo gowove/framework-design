@@ -11,7 +11,7 @@ The structure mirrors how Nuxt is built: Nitro (server engine) + Vue (view) + Nu
                │                          │
        ┌───────▼───────┐        ┌─────────▼─────────┐
        │    Engine     │        │ Renderer adapters │
-       │ (like Nitro)  │        │ vue · live · ...  │
+       │ (like Nitro)  │        │ tmpl · vue · live │
        └───────┬───────┘        └─────────┬─────────┘
                │                          │
                └────────────┬─────────────┘
@@ -19,6 +19,8 @@ The structure mirrors how Nuxt is built: Nitro (server engine) + Vue (view) + Nu
                      │  Contract   │
                      └─────────────┘
 ```
+
+The adapters: **Go templates** (`tmpl`, no JavaScript, built first in phase 1), **Vue + Inertia** (`vue`, the default, phase 2) and **LiveView-style** (`live`, the experiment, phase 4). See [contracts/renderer.md](../contracts/renderer.md).
 
 ### Dependency rules
 1. The **contract** depends on nothing except the standard library.
@@ -68,7 +70,7 @@ All Go code in these folders must still be idiomatic Go. Where a Nuxt convention
 9. The adapter writes the response. If any loader returned an error, the response is not cached.
 10. If there are deferred loaders, the browser fetches them straight afterwards, through a partial rerun.
 
-A **partial rerun** follows the same flow from step 4, but runs only the named loaders. A **static build** runs the flow once per page at build time, with empty shared values, and fails on a required-loader failure, an explicit stop or a panic.
+A **partial rerun** follows the same flow, including server middleware and route middleware, but never uses the cache (step 3) and runs only the named loaders. A **static build** runs the flow once per page at build time, with empty shared values, and fails on a required-loader failure, an explicit stop or a panic.
 
 ## Code generation
 

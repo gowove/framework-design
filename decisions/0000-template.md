@@ -1,7 +1,11 @@
 # NNNN: Title
 
-**Status:** proposed | accepted | replaced by NNNN
+**Status:** proposed | accepted | accepted, amended by NNNN | replaced by NNNN
 **Date:** YYYY-MM-DD
+**Answers:** issue #N (leave out if it answers no issue)
+**Related:** decision NNNN (optional)
+
+<!-- Add extra sections (for example "Downsides") when they help. When a later decision changes this one, update the status to "amended by" and add a short note. -->
 
 ## Context
 What situation or question led to this decision?

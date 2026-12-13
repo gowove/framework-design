@@ -1,6 +1,6 @@
 # Testing strategy
 
-**Rule: test first.** Every feature starts with its tests: unit, end-to-end and performance. Code is written to make those tests pass. A feature isn't done until all three levels are green. See [decisions/0006-test-first.md](decisions/0006-test-first.md).
+**Rule: test first.** Every feature starts with its tests. Every feature must have unit, end-to-end and performance tests; the full list of test levels, including conformance, golden-file and integration tests, is below. Code is written to make those tests pass. A feature isn't done until all of its tests are green. See [decisions/0006-test-first.md](decisions/0006-test-first.md).
 
 ## Why
 - The contract is the most important interface in the project. Tests are the only reliable proof that the engine and every adapter honour it.
@@ -18,7 +18,7 @@
 
 ### 2. Conformance tests
 - **The contract comes with a test suite** that every implementation must pass:
-  - every renderer adapter (`vy-vue`, `vy-live` and any adapter from the community)
+  - every renderer adapter (the Go templates adapter, the Vue adapter, the LiveView-style adapter and any adapter from the community)
   - every module, against the module contract
 - An adapter that doesn't pass the conformance suite isn't an adapter.
 - The suite is published together with the contract, so outside authors can run it too.
@@ -58,7 +58,7 @@
 **Load tests** with **k6** (on the reference app and RealWorld; see [decision 0013](decisions/0013-load-testing-tool.md)):
 - Throughput, and response times at p50, p95 and p99
 - Memory use under load
-- Concurrent users, especially for `vy-live`, where each user has server-side state
+- Concurrent users, especially for the LiveView-style adapter, where each user has server-side state
 - The same k6 scripts run against both versions of the reference app, and k6 thresholds match the performance budgets
 
 **Developer experience measurements:**
@@ -83,7 +83,7 @@ These are starting points, to be confirmed with real measurements in phase 1 ([#
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
 | Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/SebbeJohansson/framework-design/issues/10)) |
-| Slowdown between versions | No more than 5% on any benchmark without an approved explanation. May need loosening, or checking only on side-by-side ratios, because the runners are shared (decision 0016). |
+| Slowdown between versions | No more than 5% on any benchmark without an approved explanation. May need loosening, or checking only on side-by-side ratios, because the runners are shared ([decision 0016](decisions/0016-performance-machines.md)). |
 
 ## Test projects
 Three projects, each in its own repository, used across the test levels so that results describe the same thing. See [decisions/0008-test-projects.md](decisions/0008-test-projects.md).
@@ -92,7 +92,7 @@ Three projects, each in its own repository, used across the test levels so that 
 |---|---|---|
 | **The reference app** | Simple content pages from the REST Countries API: static, dynamic and catch-all pages, layouts, head, route rules, about 250 pages. Built in Nuxt 4 **and** in our framework, with one shared end-to-end suite. | From phase 1 |
 | **RealWorld** (*Conduit*) | Login, route middleware, forms, API routes, create/read/update/delete, and comparison with other frameworks | Phase 2 |
-| **Yggdrasil** | Real use: an existing Go project whose Nuxt frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for `vy-live`. | Phase 4 |
+| **Yggdrasil** | Real use: Sebastian Johansson's existing Go agent project, whose custom Nuxt frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for the LiveView-style adapter. | Phase 4 |
 
 Two supporting pieces live inside the framework repository:
 - **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale.

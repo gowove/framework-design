@@ -8,12 +8,12 @@
 The testing strategy needs a load-testing tool for throughput, response times, memory under load and concurrent users. Nuxt doesn't prescribe one; Node benchmarks often use `autocannon`.
 
 ## Decision
-- **k6** runs all load tests: against the reference app (both the Nuxt 4 version and ours), RealWorld and, later, `vy-live`.
+- **k6** runs all load tests: against the reference app (both the Nuxt 4 version and ours), RealWorld and, later, pages using the LiveView-style adapter.
 - **Go's own benchmarks** (`testing.B`, compared with `benchstat`) stay for micro-level measurements.
 - The same k6 scripts run against both versions of the reference app, so the Nuxt comparison uses identical load.
 
 ## Why
-- **Realistic scenarios:** several pages in sequence, ramping up users, and many concurrent connections for `vy-live`.
+- **Realistic scenarios:** several pages in sequence, ramping up users, and many concurrent connections for the LiveView-style adapter.
 - **Pass/fail limits that can fail CI**, which fits the performance budgets in testing.md.
 - Good reports, and a large community. The tool itself is written in Go.
 

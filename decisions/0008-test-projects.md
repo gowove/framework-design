@@ -2,7 +2,7 @@
 
 **Status:** accepted
 **Date:** 2026-12-13
-**Answers:** issue #2
+**Answers:** issue #2, partly. Finding testers is postponed to phase 1, so #2 stays open.
 
 ## Context
 Example apps that only we design test only what we thought of. We need projects that cover every feature on purpose, allow a fair comparison with Nuxt, and show whether the framework holds up in real use.
@@ -14,7 +14,7 @@ Three projects, each with a different job. Each lives in **its own repository**.
 |---|---|---|---|
 | **Reference app** | Complete coverage of page features, and a fair comparison with Nuxt | Nuxt 4 **and** our framework (a twin app) | From phase 1, growing each phase |
 | **RealWorld** | An external, well-known benchmark: the *Conduit* app from the RealWorld project | Our framework (Nuxt versions already exist) | Phase 2 |
-| **Yggdrasil** | Real-world use: an existing Go agent project whose custom Nuxt frontend is converted to our framework | Our framework | Phase 4 |
+| **Yggdrasil** | Real-world use: Sebastian Johansson's existing Go agent project, whose custom Nuxt frontend is converted to our framework | Our framework | Phase 4 |
 
 ### The reference app
 - **Deliberately simple:** content pages that pull from a public API. The content itself doesn't matter.
@@ -42,12 +42,12 @@ Three projects, each with a different job. Each lives in **its own repository**.
 | Static, dynamic and catch-all pages | Yes | Yes | Yes |
 | Layouts, head and SEO | Yes | Yes | Yes |
 | Loaders that fetch external data | Yes | Yes | Yes |
-| Route rules: cached, static, client-only | Yes | No | — |
+| Route rules: cached, static, client-only | Yes | No | Not known yet |
 | Many pages | Yes (about 250) | No | No |
 | Fair comparison with Nuxt 4 | Yes (twin app) | Yes (existing Nuxt versions) | No (only the old UI as "before") |
 | Login, route middleware, redirects | No | Yes | Yes |
 | Forms, API routes, create/read/update/delete | No | Yes | Yes |
-| Real-time updates (`vy-live`) | No | No | Likely |
+| Real-time updates (LiveView-style adapter) | No | No | Likely |
 | Existing Go code plugging into the engine | No | No | Yes |
 | Migrating a Nuxt frontend | No | No | Yes |
 

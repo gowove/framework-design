@@ -9,7 +9,7 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 - GitHub organization created under that name, and this repository moved into it
 - Open questions in RFC 0001 answered, or deliberately postponed (postponed questions carry the `postponed` label and their phase's milestone)
 
-**Done when:** someone who wasn't part of the discussions can read this repository and explain the project back.
+**Done when:** all items above are complete, and someone who wasn't part of the discussions can read this repository and explain the project back.
 
 ## Phase 1: Tests, contract and engine
 Starts once the name and the organization exist, because the repositories' names become import paths.
@@ -70,11 +70,11 @@ Starts once the name and the organization exist, because the repositories' names
 
 ## Phase 4: Experiments
 - LiveView-style adapter, passing the conformance suite, load-tested with many concurrent users, and used on at least one overridden route in the reference app
-- **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with `vy-live`
+- **Yggdrasil:** convert its Nuxt frontend to our framework, the first real-world use, and the source for real-time testing with the LiveView-style adapter
 - HTML streaming as an optional adapter feature, for deferred loaders only
 - Layers
 - Split the contract and the engine into separate Go modules
 
 ## Not planned
-- Go compiled to WebAssembly (see research)
+- Go compiled to WebAssembly (see [research/go-in-the-browser.md](research/go-in-the-browser.md))
 - Compatibility with existing Nuxt projects
