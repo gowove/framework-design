@@ -62,5 +62,5 @@ A layer is a module that brings along a whole app: pages, layouts, components an
 
 ## Open questions
 
-- Are hooks typed functions or named events? ([#5](https://github.com/SebbeJohansson/framework-design/issues/5), postponed to phase 3.) Leaning: one typed registration function per hook.
-- How is module order decided? ([#6](https://github.com/SebbeJohansson/framework-design/issues/6), postponed to phase 3.) Leaning: registration order, plus modules declaring the modules they require; startup fails clearly if one is missing or out of order.
+- Are hooks typed functions or named events? ([#5](https://github.com/gowove/framework-design/issues/5), postponed to phase 3.) Leaning: one typed registration function per hook.
+- How is module order decided? ([#6](https://github.com/gowove/framework-design/issues/6), postponed to phase 3.) Leaning: registration order, plus modules declaring the modules they require; startup fails clearly if one is missing or out of order.

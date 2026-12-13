@@ -77,14 +77,14 @@
 
 ## Performance budgets (first draft)
 
-These are starting points, to be confirmed with real measurements in phase 1 ([#15](https://github.com/SebbeJohansson/framework-design/issues/15), postponed to phase 1). A change that breaks a budget fails CI.
+These are starting points, to be confirmed with real measurements in phase 1 ([#15](https://github.com/gowove/framework-design/issues/15), postponed to phase 1). A change that breaks a budget fails CI.
 
 | What | Budget |
 |---|---|
 | Matching a static route | Under 1 µs, with no memory allocations |
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
-| Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/SebbeJohansson/framework-design/issues/10)) |
+| Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/gowove/framework-design/issues/10)) |
 | Throughput (load test, reference app) | At least the Nuxt 4 version's, side by side on the same runner. Number set in phase 1 ([decision 0036](decisions/0036-load-test-budgets.md)). |
 | p95 latency (load test, reference app) | No worse than the Nuxt 4 version's. Set in phase 1. |
 | Memory per instance (load test, reference app) | Lower than the Nuxt 4 version's. Set in phase 1. |
@@ -123,7 +123,7 @@ Apps built with the framework should be easy to test too. The framework ships he
 - call an API route without starting a server
 - run an end-to-end test against the app with one command
 
-Which helpers ship is decided in phase 2 ([#12](https://github.com/SebbeJohansson/framework-design/issues/12)). The current leaning is these four, plus one for partial reruns and deferred loaders.
+Which helpers ship is decided in phase 2 ([#12](https://github.com/gowove/framework-design/issues/12)). The current leaning is these four, plus one for partial reruns and deferred loaders.
 
 ## The definition of done
 A feature is done when:

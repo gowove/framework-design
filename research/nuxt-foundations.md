@@ -11,7 +11,7 @@ Nuxt is less one framework than a stack of smaller layers held together by conve
 | Nitro | Server engine: API, caching, storage, tasks, deploy presets | **The engine** |
 | h3 | Minimal HTTP layer | The standard `net/http` package |
 | unjs | Small libraries that also work outside Nuxt | Standalone Go packages |
-| hookable | Lifecycle hooks; Nuxt's core is built from modules | Hooks, registered at startup (typed functions is the leaning, [#5](https://github.com/SebbeJohansson/framework-design/issues/5)) |
+| hookable | Lifecycle hooks; Nuxt's core is built from modules | Hooks, registered at startup (typed functions is the leaning, [#5](https://github.com/gowove/framework-design/issues/5)) |
 | `.nuxt/` folder | Generated routes, types and config | The generated folder |
 | `nuxt.config` | One layered config file | Typed config in Go, with env overrides |
 | Modules | Extend the framework | Module contract |
