@@ -12,4 +12,4 @@ Which part does it affect (framework, engine, contract, adapters, testing)? Whic
 ## Options so far
 
 ## Related
-Links to RFCs, decisions or research.
+Links to RFCs, decisions or research. Answering this question takes an RFC (see decision 0029).

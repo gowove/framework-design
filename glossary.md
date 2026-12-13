@@ -49,4 +49,6 @@ Use these words with these meanings, in docs, code and conversations.
 | **Client-only** | A route rule: the view isn't rendered on the server. Loaders still run on the server, and their data is sent with the adapter's empty shell; the browser renders the page. Like Nuxt's `ssr: false`. Only adapters that render in the browser support it. |
 | **Service** | A typed value, such as a database pool, that a module's runtime part registers and the app and other modules receive explicitly. See decision 0028. |
 | **`add`** | The CLI command that creates files from templates (a page, an API route, a module), like `nuxi add`. |
+| **RFC** | A written proposal for a decision, in `rfcs/`. Every decision starts as one (decision 0029). |
+| **Contract status** | Draft (until proven by a real implementation), accepted (changes need an RFC that covers the conformance suite), stable (from v1, no breaking changes). See decision 0030. |
 | **Convention** | A rule about where a file sits and what that means. Conventions are listed in the architecture overview. |

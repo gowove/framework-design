@@ -1,12 +1,13 @@
 # RFCs
 
-An RFC is a written proposal to change a principle, a contract or the architecture, or to answer an open question.
+An RFC is a written proposal for a decision: changing a principle, a contract or the architecture, or answering an open question. **Every decision starts as an RFC** ([decision 0029](../decisions/0029-rfcs-for-every-decision.md)); decisions 0001–0030, made during phase 0, are the exception.
 
 ## Process
-1. Copy the outline below into a new file: `NNNN-short-title.md`.
+All in one pull request:
+1. Copy the outline below into a new file: `NNNN-short-title.md`, with the options and a recommendation. Link the question's issue, if there is one.
 2. Open a pull request. Discussion happens on the pull request, and anyone may comment.
 3. Sebastian Johansson (SebbeJohansson on GitHub) reviews and approves or rejects it. See [decision 0009](../decisions/0009-code-home-and-reviews.md).
-4. When it's settled, record the outcome in `decisions/` and mark the RFC as accepted or rejected.
+4. Before merging, mark the RFC as accepted or rejected, add the decision record in `decisions/` (for an accepted RFC), and close the issue.
 
 ## Outline
 - **Summary:** one paragraph
