@@ -1,6 +1,11 @@
 # Contract: module
 
-**Status:** draft. Becomes accepted in phase 3, once the module system passes its conformance suite ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+
+| Part | Built in | Status |
+|---|---|---|
+| Build part, runtime part, hooks, services, config sections | Phase 3 | Draft |
+| Layers | Phase 4 | Draft |
 
 ## Purpose
 
@@ -11,7 +16,7 @@ Defines how a package extends the framework. The framework's own features (for e
 | Part | Description |
 |---|---|
 | Name | Unique, used in logs and in config |
-| Build part | Optional. Runs in the code generator, during `dev`, `build` and `generate` ([decision 0028](../decisions/0028-module-build-and-runtime.md)). |
+| Build part | Optional. Runs in the code generator's build program ([decision 0031](../decisions/0031-code-generator-reads-go.md)), during `dev`, `build` and `generate` ([decision 0028](../decisions/0028-module-build-and-runtime.md)). |
 | Runtime part | Optional. Runs once at startup. |
 | Config | Both parts receive the module's typed config section ([decision 0023](../decisions/0023-config.md)). |
 | Hooks | Optional. The lifecycle points it wants to act on. |
@@ -42,7 +47,8 @@ Defines how a package extends the framework. The framework's own features (for e
 
 ## Rules
 
-- Modules are registered explicitly. Nothing is discovered automatically at runtime. How their order is decided is still open (see below).
+- Modules are registered explicitly, in the **modules list in config**; its order is the registration order ([decision 0031](../decisions/0031-code-generator-reads-go.md)). Nothing is discovered automatically. How order conflicts are handled is still open (see below).
+- A module may depend on the contract, the engine and the modules it declares as required, never on the framework layer or an adapter ([decision 0033](../decisions/0033-module-dependencies.md)).
 - A module must not depend on how another module is implemented, only on its published services.
 - Setup errors stop startup with a clear message.
 

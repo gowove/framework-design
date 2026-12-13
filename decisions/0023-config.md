@@ -14,7 +14,8 @@ How Nuxt does it: `nuxt.config.ts` holds build settings, and `runtimeConfig` hol
 - **Environment variables override fields by name**, with a prefix (for example `APP_API_SECRET` for the field `APISecret`; the actual prefix follows from the framework's name). Nested fields join their names with underscores.
 - **Startup validates the config** and fails with a clear message that names the field and the variable.
 - **Each module gets its own typed section**, overridden the same way (for example `APP_AUTH_...`). The module receives its section in setup, and the "Config loaded" hook runs after everything has been read and validated.
-- **Build settings live in the same struct** (for example the default adapter), and the code generator reads them.
+- **Build settings live in the same struct** (for example the default adapter), and the code generator reads them by running them in its build program (decision 0031).
+- **The modules list lives in the same struct**; its order is the registration order (decision 0031).
 - **Config is server-only by default.** A separate public section can be sent to the browser, like Nuxt's `runtimeConfig.public`, and generates a TypeScript type.
 - **Secrets only come from the environment**, never from the file's defaults.
 
