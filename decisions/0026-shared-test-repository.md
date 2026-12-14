@@ -1,6 +1,6 @@
 # 0026: The twin reference apps share a separate test repository
 
-**Status:** accepted
+**Status:** accepted, amended by [0049](0049-countries-data-and-api.md)
 **Date:** 2026-12-13
 **Related:** decisions 0008, 0009, 0013 and 0020; the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 2.13)
 
@@ -12,6 +12,7 @@ The Nuxt 4 reference app and ours live in separate repositories (decisions 0008 
   - the shared end-to-end suite, with its tags per phase and feature (decision 0020)
   - the k6 scripts for the reference app
   - the recorded API responses (fixtures), and the nightly smoke test against the live REST Countries API
+    > *Amended by decision 0049:* the countries API and its data, built from the pinned mledoze/countries dataset. There's no nightly smoke test.
 - **Both reference-app repositories pull a pinned version** of it in CI, so a change to the tests is a deliberate update on both sides.
 - RealWorld and Yggdrasil keep their own tests and k6 scripts in their own repositories.
 - The framework repository keeps only what's about the framework itself, such as the generated benchmark project and golden files.

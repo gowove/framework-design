@@ -1,6 +1,6 @@
 # 0008: Three test projects: a reference app, RealWorld and Yggdrasil
 
-**Status:** accepted, amended by [0026](0026-shared-test-repository.md)
+**Status:** accepted, amended by [0026](0026-shared-test-repository.md) and [0049](0049-countries-data-and-api.md)
 **Date:** 2026-12-13
 **Answers:** issue [#2](https://github.com/gowove/framework-design/issues/2), partly. Finding testers is postponed to phase 1, so [#2](https://github.com/gowove/framework-design/issues/2) stays open.
 
@@ -19,6 +19,7 @@ Three projects, each with a different job. Each lives in **its own repository**.
 ### The reference app
 - **Deliberately simple:** content pages that pull from a public API. The content itself doesn't matter.
 - **Data source: [REST Countries](https://restcountries.com)**, which is free, needs no key, is safe for work and changes rarely.
+  > *Amended by decision 0049:* REST Countries v3.1 no longer answers and v5 needs a key. The data comes from the open dataset mledoze/countries, pinned to a commit and served by our own countries API.
 - **Pages (first draft):**
 
 | Page | Exercises |
@@ -34,6 +35,7 @@ Three projects, each with a different job. Each lives in **its own repository**.
 
 - **One shared end-to-end test suite** that tests behaviour only, and runs against both the Nuxt 4 version and ours.
 - **Recorded API responses** (fixtures) are used in end-to-end and performance tests, so results don't depend on the API's speed or uptime. A nightly smoke test against the live API catches changes to it.
+  > *Amended by decision 0049:* there's no live API. The countries API serves pre-built answers from the pinned dataset, and the nightly smoke test is dropped.
 
 ### What each project covers
 

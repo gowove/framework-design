@@ -1,6 +1,6 @@
 # 0046: Recorded responses, served by a fake REST Countries API
 
-**Status:** accepted
+**Status:** replaced by [0049](0049-countries-data-and-api.md)
 **Date:** 2026-12-14
 **Answers:** [RFC 0007](../rfcs/0007-test-setup.md), points 2 and 3
 **Related:** decisions [0008](0008-test-projects.md), [0017](0017-fair-nuxt-comparison.md) and [0026](0026-shared-test-repository.md)

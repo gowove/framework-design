@@ -15,7 +15,7 @@ The `gowove` organization holds:
 |---|---|---|
 | `gowove/wove` | The framework, engine, contract and adapters, in one Go module (decision 0004), and the engine's standalone example (phase 3) | Phase 1 |
 | `gowove/framework-design` | This design repository | Done |
-| `gowove/reference-tests` | The shared end-to-end suite, k6 scripts and recorded API responses for the twin reference apps (decision 0026) | Phase 1 |
+| `gowove/reference-tests` | The shared end-to-end suite, k6 scripts, page spec and countries API for the twin reference apps (decisions 0026 and 0049) | Phase 1 |
 | `gowove/reference-nuxt` | The Nuxt 4 reference app | Phase 1 |
 | `gowove/reference-wove` | The reference app in Wove | Phase 1 |
 | `gowove/realworld` | RealWorld in Wove, with its own tests | Phase 2 |

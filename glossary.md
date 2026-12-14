@@ -29,10 +29,10 @@ Use these words with these meanings, in docs, code and conversations.
 | **Layer** | A module whose build part adds a whole app (pages, layouts and files), packaged as a Go module, so another app can extend it. Phase 4. |
 | **Generated code** | Go code in `internal/wovegen/` and TypeScript types in `.wove/types/`, written by the code generator. Readable, never edited by hand, and not committed; `wove prepare` regenerates them after a fresh clone ([decision 0043](decisions/0043-generated-code-and-config-names.md)). |
 | **Conformance suite** | The test suite that ships with a contract. The engine must pass the page contract's suite, every adapter the renderer contract's, and every module the module contract's. |
-| **Reference app** | The simple content app (REST Countries data) built in both Nuxt 4 and our framework, with one shared end-to-end suite. See [decision 0008](decisions/0008-test-projects.md). |
+| **Reference app** | The simple content app (country data from an open dataset) built in both Nuxt 4 and our framework, with one shared end-to-end suite. See [decision 0008](decisions/0008-test-projects.md). |
 | **Twin app** | The same app built in two frameworks and tested with the same suite. The reference app is our twin app. |
-| **Fixture** | A recorded API response used in tests instead of the live API |
-| **Fake API** | The small server in `gowove/reference-tests` that serves recorded REST Countries responses to both reference apps during tests ([decision 0046](decisions/0046-recorded-responses-and-fake-api.md)) |
+| **Fixture** | Prepared data used in tests instead of a live service, such as the countries API's built answers |
+| **Countries API** | The small server in `gowove/reference-tests` that serves both reference apps pre-built answers from the open dataset mledoze/countries, in tests and when they run for real ([decision 0049](decisions/0049-countries-data-and-api.md)) |
 | **Page spec** | The short written description of each reference-app page (URL, what it shows, which fields) that the shared suite tests ([decision 0045](decisions/0045-shared-suite-tags-markup-and-pinning.md)) |
 | **Golden file** | An approved snapshot of generated output. Tests compare new output against it. |
 | **Performance budget** | A measured limit (time, memory, size) that CI enforces |
@@ -44,7 +44,7 @@ Use these words with these meanings, in docs, code and conversations.
 | **Inertia** | A protocol, from the Laravel world, where the server sends a component name and props and a frontend framework (here Vue) renders them, without a separate API |
 | **Hydration** | The browser taking over server-rendered HTML and making it interactive |
 | **Stale-while-revalidate** | A caching rule: serve the cached response straight away, and refresh it in the background |
-| **Smoke test** | A quick check that something works at all, such as the nightly run against the live REST Countries API |
+| **Smoke test** | A quick check that something works at all |
 | **Machine profile** | A file describing one benchmark setup (hardware, OS, tool versions, power mode). Results are only compared within the same profile. See [decision 0019](decisions/0019-local-results.md). |
 | **Page declaration** | A typed Go value that points to a page's view and holds its loaders, layout, middleware, actions, route rule, head and parameter list. Lives in an ordinary Go file with any name. See [decision 0022](decisions/0022-writing-pages-and-api-routes.md). |
 | **Dynamic segment** | A part of a route that matches any value, written `[code]` as in Nuxt. A catch-all is `[...slug]`. Brackets appear in view file names and strings, never in Go file or folder names. |
