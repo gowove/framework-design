@@ -20,6 +20,8 @@ Typo fixes, broken links and cleanups that change no decision need no RFC.
 
 This applies to every repository in the `gowove` organization: decisions for the code repositories also go through an RFC here, and their pull requests carry them out, with the same commit and label rules ([decision 0047](decisions/0047-decisions-for-code-repositories.md)).
 
+Every code repository uses the same supply-chain protections: exact versions, a 7-day minimum release age, no install scripts, GitHub Actions pinned to commit SHAs, vulnerability checks in CI and monthly Dependabot updates ([decision 0048](decisions/0048-supply-chain-protections.md)).
+
 Decisions 0001–0030 were made during phase 0 through issues and pull requests, without RFC files, except decision 0005, which was accepted through [RFC 0005](rfcs/0005-name.md).
 
 ## Testing comes first
