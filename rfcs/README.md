@@ -34,3 +34,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0004](0004-route-details.md) | Static routes, unsupported route rules, layouts per adapter, unmatched routes, and build settings from the environment | accepted |
 | [0005](0005-name.md) | The name | accepted |
 | [0006](0006-phase-0-gaps.md) | Repositories, phase checks, `generate` without a server, generated names, and the copyright holder | accepted |
+| [0007](0007-test-setup.md) | The shared reference-app tests: tags, recorded responses, pinning, shared markup, and the process in code repositories | accepted |
