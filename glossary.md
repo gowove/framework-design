@@ -32,6 +32,8 @@ Use these words with these meanings, in docs, code and conversations.
 | **Reference app** | The simple content app (REST Countries data) built in both Nuxt 4 and our framework, with one shared end-to-end suite. See [decision 0008](decisions/0008-test-projects.md). |
 | **Twin app** | The same app built in two frameworks and tested with the same suite. The reference app is our twin app. |
 | **Fixture** | A recorded API response used in tests instead of the live API |
+| **Fake API** | The small server in `gowove/reference-tests` that serves recorded REST Countries responses to both reference apps during tests ([decision 0046](decisions/0046-recorded-responses-and-fake-api.md)) |
+| **Page spec** | The short written description of each reference-app page (URL, what it shows, which fields) that the shared suite tests ([decision 0045](decisions/0045-shared-suite-tags-markup-and-pinning.md)) |
 | **Golden file** | An approved snapshot of generated output. Tests compare new output against it. |
 | **Performance budget** | A measured limit (time, memory, size) that CI enforces |
 | **Go templates adapter** | The official adapter with no JavaScript, built on Go's `html/template`. Built first, in phase 1, to prove the contract. |

@@ -35,7 +35,8 @@
 ### 5. End-to-end tests
 - **A real browser**, using Playwright, against the test projects (see below).
 - Run against both `dev` and the binary produced by `build`, from phase 2. In phase 1 they run against the hand-wired reference app.
-- **Tagged by phase and feature**, so each phase runs only the tests that should pass by then ([decision 0020](decisions/0020-phase-plan.md)).
+- **Tagged by phase and feature**, so each phase runs only the tests that should pass by then ([decision 0020](decisions/0020-phase-plan.md)). Tags look like `@phase1 @loaders`, and phase N runs every test tagged `@phase1` to `@phaseN` ([decision 0045](decisions/0045-shared-suite-tags-markup-and-pinning.md)).
+- **Elements are found by accessible role and visible text**, with `data-testid` only as a fallback, so the same tests work against any adapter and also check accessibility.
 - Run for every adapter.
 - **Covers at least:**
   - first page load (server-rendered HTML is correct and complete)
@@ -102,7 +103,7 @@ Three projects, each in its own repositories (the reference app has three: the N
 
 Supporting pieces:
 - **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale. It lives inside the framework repository.
-- **A shared test repository** for the twin reference apps, with the shared end-to-end suite, the k6 scripts and the **recorded API responses** (fixtures), so end-to-end and performance results don't depend on the live API. A nightly smoke test runs against the live API to catch changes. Both reference-app repositories pull a pinned version of it ([decision 0026](decisions/0026-shared-test-repository.md)).
+- **A shared test repository** for the twin reference apps, with the shared end-to-end suite, the k6 scripts and the **recorded API responses** (fixtures), so end-to-end and performance results don't depend on the live API. A nightly smoke test runs against the live API to catch changes. Both reference-app repositories pull a pinned version of it ([decision 0026](decisions/0026-shared-test-repository.md)): a tagged release, run through a reusable workflow ([decision 0045](decisions/0045-shared-suite-tags-markup-and-pinning.md)). The recorded responses are served by a **fake REST Countries API**, which both apps reach through an API base URL setting ([decision 0046](decisions/0046-recorded-responses-and-fake-api.md)). A short **page spec** in the same repository says what each page shows.
 
 ## When the tests run
 
