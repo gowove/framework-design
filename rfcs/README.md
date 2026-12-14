@@ -36,3 +36,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0006](0006-phase-0-gaps.md) | Repositories, phase checks, `generate` without a server, generated names, and the copyright holder | accepted |
 | [0007](0007-test-setup.md) | The shared reference-app tests: tags, recorded responses, pinning, shared markup, and the process in code repositories | accepted |
 | [0008](0008-supply-chain.md) | Supply-chain protections for every repository | accepted |
+| [0009](0009-countries-data.md) | Country data from an open dataset, served by our own countries API | accepted |

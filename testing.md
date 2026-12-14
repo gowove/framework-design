@@ -71,10 +71,10 @@
 - Time to the first page after `dev` starts
 
 **Comparison with Nuxt** (see [decision 0017](decisions/0017-fair-nuxt-comparison.md)):
-- The reference app built in Nuxt 4, measured the same way, with the same recorded API responses. This is how we show whether we're actually faster, not just say so.
+- The reference app built in Nuxt 4, measured the same way, with the same countries API and data. This is how we show whether we're actually faster, not just say so.
 - Production builds on both sides, pinned versions (latest stable Nuxt 4, Node's long-term-support version), and the shared end-to-end suite passing against both first.
 - Measured twice: **caching off** and **caching on** with the same route rules. Both results are always reported.
-- The method, versions, hardware, scripts, recorded data and raw results are published, and Nuxt developers are invited to point out anything unfair.
+- The method, versions, hardware, scripts, country data and raw results are published, and Nuxt developers are invited to point out anything unfair.
 
 ## Performance budgets (first draft)
 
@@ -97,13 +97,13 @@ Three projects, each in its own repositories (the reference app has three: the N
 
 | Project | What it exercises | When |
 |---|---|---|
-| **The reference app** | Simple content pages from the REST Countries API: static, dynamic and catch-all pages, layouts, head, route rules, about 250 pages. Built in Nuxt 4 **and** in our framework, with one shared end-to-end suite. | From phase 1 |
+| **The reference app** | Simple content pages about every country, from an open dataset ([decision 0049](decisions/0049-countries-data-and-api.md)): static, dynamic and catch-all pages, layouts, head, route rules, about 250 pages. Built in Nuxt 4 **and** in our framework, with one shared end-to-end suite. | From phase 1 |
 | **RealWorld** (*Conduit*) | Login, route middleware, forms, API routes, create/read/update/delete, and an informal comparison with other frameworks (the published Nuxt comparison uses the reference app) | Phase 2 |
 | **Yggdrasil** | Real use: Sebastian Johansson's existing Go agent project (a Go backend with a custom Nuxt frontend), whose frontend is converted. Existing Go code plugging into the engine, and likely real-time updates for the LiveView-style adapter. | Phase 4 |
 
 Supporting pieces:
 - **A generated benchmark project** with 1,000+ pages and no external data, for code-generator speed and route matching at scale. It lives inside the framework repository.
-- **A shared test repository** for the twin reference apps, with the shared end-to-end suite, the k6 scripts and the **recorded API responses** (fixtures), so end-to-end and performance results don't depend on the live API. A nightly smoke test runs against the live API to catch changes. Both reference-app repositories pull a pinned version of it ([decision 0026](decisions/0026-shared-test-repository.md)): a tagged release, run through a reusable workflow ([decision 0045](decisions/0045-shared-suite-tags-markup-and-pinning.md)). The recorded responses are served by a **fake REST Countries API**, which both apps reach through an API base URL setting ([decision 0046](decisions/0046-recorded-responses-and-fake-api.md)). A short **page spec** in the same repository says what each page shows.
+- **A shared test repository** for the twin reference apps, `gowove/reference-tests`, with the shared end-to-end suite, the k6 scripts, the page spec and the **countries API**. The countries API serves pre-built answers from the open dataset mledoze/countries, pinned to a commit, so end-to-end and performance results never depend on an outside service ([decision 0049](decisions/0049-countries-data-and-api.md)). Both apps reach it through an API base URL setting, and pull a pinned, tagged release of the repository through a reusable workflow ([decision 0045](decisions/0045-shared-suite-tags-markup-and-pinning.md)). A short **page spec** in the same repository says what each page shows.
 
 ## When the tests run
 
