@@ -1,6 +1,6 @@
 # 0045: The shared suite: tags, selectors, a page spec, and pinned releases
 
-**Status:** accepted
+**Status:** accepted, amended by [0050](0050-run-suite-action.md)
 **Date:** 2026-12-14
 **Answers:** [RFC 0007](../rfcs/0007-test-setup.md), points 1, 4 and 5
 **Related:** decisions [0020](0020-phase-plan.md), [0026](0026-shared-test-repository.md) and [0040](0040-repositories.md)
@@ -19,6 +19,7 @@ Decision 0020 asks for end-to-end tests tagged by phase and feature, and decisio
 
 ### Pinning
 - `reference-tests` **tags releases** (`v0.1.0` and so on) and offers **a reusable GitHub Actions workflow** that runs the suite against an app.
+  > *Amended by decision 0050:* a composite action, `.github/actions/run-suite`, replaces the reusable workflow. Each app sets itself up, then calls the action at a release tag.
 - Each reference app calls that workflow with a release tag. Moving the pin is a one-line change in each app.
 
 ## Why

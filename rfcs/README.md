@@ -37,3 +37,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0007](0007-test-setup.md) | The shared reference-app tests: tags, recorded responses, pinning, shared markup, and the process in code repositories | accepted |
 | [0008](0008-supply-chain.md) | Supply-chain protections for every repository | accepted |
 | [0009](0009-countries-data.md) | Country data from an open dataset, served by our own countries API | accepted |
+| [0010](0010-run-suite-action.md) | A composite action, not a reusable workflow, runs the shared suite | accepted |
