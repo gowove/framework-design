@@ -1,6 +1,6 @@
 # RFC 0012: Loaders that need the same data
 
-**Status:** proposed
+**Status:** accepted. Recorded in [decision 0052](../decisions/0052-loaders-share-requests.md).
 **Related:** decisions [0010](../decisions/0010-page-data-model.md) and [0021](../decisions/0021-caching-stops-and-redirects.md); the open question in [contracts/page.md](../contracts/page.md#open-questions)
 
 ## Summary
@@ -48,4 +48,7 @@ Details to settle:
 See the table above.
 
 ## Open questions
-- Should `Once` live in the contract package (so every engine must support it) or in the engine only?
+None. `Once` lives in the contract package, so every engine must support it and the conformance suite checks it.
+
+## Outcome
+Accepted as recommended: option A, with `Once` in the contract.

@@ -41,7 +41,7 @@ A running list of the project's open questions. Most are answered in phase 0; po
 ## Open questions in other documents
 These are smaller questions written down where they belong. They have no issue yet.
 - ~~How are layouts for a non-default adapter named and placed?~~ **Answered:** one file per adapter with the same name ([decision 0038](../decisions/0038-layouts-per-adapter-and-unmatched-routes.md)).
-- Can a page loader opt in to waiting for a layout loader's result? Not supported for now. ([contracts/page.md](../contracts/page.md))
+- ~~Can a page loader opt in to waiting for a layout loader's result?~~ **Answered:** loaders share requests with `Once` ([decision 0052](../decisions/0052-loaders-share-requests.md)).
 - Could partial rerun responses ever be cached? Not for now. ([decision 0014](../decisions/0014-deferred-loaders-and-partial-reruns.md))
 - Could shared values marked as not personal (site settings, feature flags) be allowed on cached routes? To be looked at in phase 3. ([decision 0021](../decisions/0021-caching-stops-and-redirects.md))
 - Which expressions count as plain values in a page declaration? Settled with golden files in phase 2. ([decision 0031](../decisions/0031-code-generator-reads-go.md))
