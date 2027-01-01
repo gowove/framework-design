@@ -13,6 +13,7 @@
 | Actions | Phase 2 | Draft |
 | Generated types | Phase 2 | Draft |
 | Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | Draft |
+| Shared requests within a request (`Once`) | Phase 1 ([decision 0052](../decisions/0052-loaders-share-requests.md)) | Draft |
 | Caching and route rules | Phase 3 | Draft |
 | Parameter lists (static generation) | Phase 3 | Draft |
 
@@ -59,6 +60,11 @@ Exactly one of:
 - Must respect cancellation through `context.Context`. The engine cancels a loader once its result can no longer change which stop wins (see below).
 - Must not write to the response directly. The adapter writes pages and error pages; the engine writes everything else (see "Who writes the response").
 - Loader names must be unique within a page and its layout.
+
+### Sharing a request
+- Two loaders that need the same data, such as a country's details for both `country` and `neighbours`, share one call with **`Once(ctx, key, fn)`**: `fn` runs once per key per request, and every loader asking for that key waits for it and gets the same result, error or panic.
+- The shared call runs on the **request's context**, not the loader's that started it, so cancelling one loader doesn't cancel it for the others.
+- It works the same between a layout's loaders and a page's. Sharing lasts one request only; caching across requests is for route rules. See [decision 0052](../decisions/0052-loaders-share-requests.md).
 
 ## Results and failures
 
@@ -156,6 +162,7 @@ When the adapter is asked to **write a redirect** (only if it declares that feat
 
 The page contract has its own conformance suite, run against the engine and published with the contract, so another engine could run it too ([decision 0032](../decisions/0032-contract-parts.md)). Each part's tests are added in the phase that builds it. It checks at least:
 - loaders run in parallel, and stops follow the fixed ranking, including the layout level (decision 0021)
+- loaders sharing a key with `Once` call its function once per request, see the same error, and don't cancel it for each other
 - a failed required loader gives an error page, and a panic gives a 500
 - layouts and their loaders run with the page
 - responses with loader errors aren't cached, and cached routes with route middleware or shared values are rejected
@@ -171,4 +178,4 @@ See [testing.md](../testing.md).
 
 ## Open questions
 
-- Can a page loader opt in to waiting for a layout loader's result, as SvelteKit allows? Not supported for now.
+- ~~Can a page loader opt in to waiting for a layout loader's result, as SvelteKit allows?~~ **Answered:** loaders that need the same data share the request with `Once` ([decision 0052](../decisions/0052-loaders-share-requests.md)).
