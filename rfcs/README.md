@@ -39,3 +39,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0009](0009-countries-data.md) | Country data from an open dataset, served by our own countries API | accepted |
 | [0010](0010-run-suite-action.md) | A composite action, not a reusable workflow, runs the shared suite | accepted |
 | [0011](0011-shared-stylesheet.md) | One shared stylesheet for both reference apps | accepted |
+| [0012](0012-loaders-sharing-requests.md) | Loaders that need the same data | proposed |
