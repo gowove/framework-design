@@ -1,6 +1,6 @@
 # RFC 0014: How loaders reach their dependencies
 
-**Status:** proposed
+**Status:** accepted. Recorded in [decision 0054](../decisions/0054-loader-dependencies.md).
 **Related:** decisions [0022](../decisions/0022-writing-pages-and-api-routes.md), [0028](../decisions/0028-module-build-and-runtime.md) and [0031](../decisions/0031-code-generator-reads-go.md)
 
 ## Summary
@@ -59,3 +59,6 @@ See the table above.
 
 ## Open questions
 None.
+
+## Outcome
+Accepted as recommended: option A. Middleware gets its typed form later, when an app needs one; loaders and API routes get it now.

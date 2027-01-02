@@ -41,4 +41,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0011](0011-shared-stylesheet.md) | One shared stylesheet for both reference apps | accepted |
 | [0012](0012-loaders-sharing-requests.md) | Loaders that need the same data | accepted |
 | [0013](0013-performance-budgets.md) | Performance budgets, confirmed with measurements | accepted |
-| [0014](0014-loader-dependencies.md) | How loaders reach their dependencies | proposed |
+| [0014](0014-loader-dependencies.md) | How loaders reach their dependencies | accepted |
