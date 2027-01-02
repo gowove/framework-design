@@ -1,6 +1,6 @@
 # RFC 0017: How the Vue + Inertia adapter works
 
-**Status:** proposed
+**Status:** accepted. Recorded in [decision 0058](../decisions/0058-vue-adapter.md).
 **Related:** decisions [0002](../decisions/0002-vue-inertia-default-adapter.md), [0014](../decisions/0014-deferred-loaders-and-partial-reruns.md), [0022](../decisions/0022-writing-pages-and-api-routes.md), [0025](../decisions/0025-node-for-server-rendering.md), [0043](../decisions/0043-generated-code-and-config-names.md), [0048](../decisions/0048-supply-chain-protections.md), [0055](../decisions/0055-phase-2-answers.md) and [0056](../decisions/0056-api-route-declarations.md); the [renderer contract](../contracts/renderer.md)
 
 ## Summary
@@ -85,3 +85,6 @@ See the tables above.
 
 ## Open questions
 None beyond the six above.
+
+## Outcome
+Accepted as recommended: option A for all six questions.
