@@ -96,12 +96,15 @@ Exactly one of:
 - A deferred loader can only return **data or an error**, never an error page or a redirect.
 - **A required loader can't be deferred.**
 - If the adapter doesn't support deferred loaders, the engine runs them as normal loaders.
+- A deferred loader's error page or redirect counts as an ordinary error of its result.
+- The adapter is told which loaders were deferred (`RenderedPage.Deferred`), and fetches them with a partial rerun. The generated TypeScript marks them optional.
 
 ### Partial reruns
 - The browser can ask to **rerun only named loaders** of the current page or its layout.
 - Route middleware runs again, and every rule in this section applies as usual. Shared values are sent again.
 - An unknown loader name is rejected (400). Partial rerun responses aren't cached.
 - If the adapter doesn't support partial reruns, the update falls back to loading the whole page again.
+- **How it's asked for** ([decision 0055](../decisions/0055-phase-2-answers.md)): a `GET` to the page's own URL with the header `X-Wove-Loaders`, naming the loaders separated by commas. The answer is JSON, `{"loaders": {name: {data, error}}, "shared": {...}}`, with `Cache-Control: no-store`. An error page becomes a JSON error with its status, `{"error": {status, message}}`; a redirect is a redirect, which the browser follows. Pages that can be rerun send `Vary: X-Wove-Loaders`.
 
 ### Panics
 - A loader that panics always produces a **500** error page. A panic is never turned into an error value.
