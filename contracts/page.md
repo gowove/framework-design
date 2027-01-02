@@ -1,19 +1,19 @@
 # Contract: page
 
-**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)). The phase 1 parts are built in [`gowove/wove`](https://github.com/gowove/wove) (`contract` and `engine`) and pass the conformance suite in `contract/conformance`; changing them now needs an RFC that covers the suite.
 
 | Part | Built in | Status |
 |---|---|---|
-| Views, page declarations, named loaders, results, required loaders, panics | Phase 1 | Draft |
-| Stops ranking, including the layout level | Phase 1 | Draft |
-| Layouts, with their loaders | Phase 1 | Draft |
-| Head: the page title | Phase 1 | Draft |
+| Views, page declarations, named loaders, results, required loaders, panics | Phase 1 | **Accepted** |
+| Stops ranking, including the layout level | Phase 1 | **Accepted** |
+| Layouts, with their loaders | Phase 1 | **Accepted** |
+| Head: the page title | Phase 1 | **Accepted** |
 | Head: everything else (meta tags, SEO) | Phase 2 | Draft |
 | Deferred loaders, partial reruns | Phase 2 | Draft |
 | Actions | Phase 2 | Draft |
 | Generated types | Phase 2 | Draft |
-| Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | Draft |
-| Shared requests within a request (`Once`) | Phase 1 ([decision 0052](../decisions/0052-loaders-share-requests.md)) | Draft |
+| Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | **Accepted** |
+| Shared requests within a request (`Once`) | Phase 1 ([decision 0052](../decisions/0052-loaders-share-requests.md)) | **Accepted** |
 | Caching and route rules | Phase 3 | Draft |
 | Parameter lists (static generation) | Phase 3 | Draft |
 
