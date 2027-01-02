@@ -1,6 +1,6 @@
 # RFC 0016: How API routes are declared
 
-**Status:** proposed
+**Status:** accepted. Recorded in [decision 0056](../decisions/0056-api-route-declarations.md).
 **Related:** decisions [0022](../decisions/0022-writing-pages-and-api-routes.md), [0031](../decisions/0031-code-generator-reads-go.md), [0043](../decisions/0043-generated-code-and-config-names.md) and [0054](../decisions/0054-loader-dependencies.md)
 
 ## Summary
@@ -50,3 +50,6 @@ See the tables above.
 
 ## Open questions
 None.
+
+## Outcome
+Accepted as recommended: option A for both questions.
