@@ -10,7 +10,7 @@
 | Head: the page title | Phase 1 | **Accepted** |
 | Head: everything else (meta tags, SEO) | Phase 2 | Draft |
 | Deferred loaders, partial reruns | Phase 2 | Draft |
-| Actions | Phase 2 | Draft |
+| Actions | Phase 2 | Draft: built in `gowove/wove` and passing the conformance suite; waiting for acceptance |
 | Generated types | Phase 2 | Draft |
 | Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | **Accepted** |
 | Shared requests within a request (`Once`) | Phase 1 ([decision 0052](../decisions/0052-loaders-share-requests.md)) | **Accepted** |
@@ -126,6 +126,7 @@ Exactly one of:
 - The action receives typed form input and returns a **redirect** (303, post-redirect-get), **validation errors** (the page is rendered again with status 422, its loaders run, and the action's result reaches the view as a typed value), or an **error page**.
 - Cross-origin protection is on by default. Action responses are never cached.
 - See [decision 0024](../decisions/0024-page-actions.md).
+- **As built:** actions are `contract.Act[In]` or `contract.ActWith[D, In]` values in the page's `Actions`, and a form names one with `?action=create` (a page's only action may be unnamed). `Func` returns `nil` to redirect back to the page with 303, `contract.Redirect` to go elsewhere (the status becomes 303), `contract.Invalid(contract.FieldErrors{...})` for the 422 render, or `contract.ErrorPage`; any other error is a 500, and input that can't be decoded is a 400. Input is decoded from an HTML form by `form` tags or from a JSON body (Inertia's forms) by `json` tags, plus `path` and `query` tags. The view receives `RenderedPage.Action` (the action's name, an error per field and the submitted values) with `RenderedPage.Status` 422. Cross-origin protection is the standard library's `http.CrossOriginProtection`; `engine.Options.TrustedOrigins` lists other origins that may post. The generated TypeScript has `PageActions`, with each action's form fields and errors.
 
 ## Shared values
 
