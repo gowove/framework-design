@@ -76,9 +76,9 @@
 - Measured twice: **caching off** and **caching on** with the same route rules. Both results are always reported.
 - The method, versions, hardware, scripts, country data and raw results are published, and Nuxt developers are invited to point out anything unfair.
 
-## Performance budgets (first draft)
+## Performance budgets
 
-These are starting points, to be confirmed with real measurements in phase 1 ([#15](https://github.com/gowove/framework-design/issues/15), postponed to phase 1). A change that breaks a budget fails CI.
+Confirmed with measurements in phase 1 ([decision 0053](decisions/0053-performance-budgets.md), which answers [#15](https://github.com/gowove/framework-design/issues/15)). A change that breaks a budget fails CI.
 
 | What | Budget |
 |---|---|
@@ -86,11 +86,11 @@ These are starting points, to be confirmed with real measurements in phase 1 ([#
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
 | Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/gowove/framework-design/issues/10)) |
-| Throughput (load test, reference app) | At least the Nuxt 4 version's, side by side on the same runner. Number set in phase 1 ([decision 0036](decisions/0036-load-test-budgets.md)). |
-| p95 latency (load test, reference app) | No worse than the Nuxt 4 version's. Set in phase 1. |
-| Memory per instance (load test, reference app) | Lower than the Nuxt 4 version's. Set in phase 1. |
+| Throughput (load test, reference app) | At least 0.95× the Nuxt 4 version's, side by side on the same runner, as the median of 5 alternating rounds; enforced nightly ([decisions 0036](decisions/0036-load-test-budgets.md) and [0053](decisions/0053-performance-budgets.md)) |
+| p95 latency (load test, reference app) | At most 1.05× the Nuxt 4 version's, measured the same way |
+| Memory per instance (load test, reference app) | At most 0.9× the Nuxt 4 version's, measured the same way |
 | Concurrent users (LiveView-style adapter) | A number of users with server-side state, at a p95 latency limit. Set in phase 4. |
-| Slowdown between versions | No more than 5% on any benchmark without an approved explanation. May need loosening, or checking only on side-by-side ratios, because the runners are shared ([decision 0016](decisions/0016-performance-machines.md)). |
+| Slowdown between versions | No more than 10% on any benchmark without an approved explanation, checked only side by side: a pull request against its base, on the same runner ([decisions 0016](decisions/0016-performance-machines.md) and [0053](decisions/0053-performance-budgets.md)) |
 
 ## Test projects
 Three projects, each in its own repositories (the reference app has three: the Nuxt 4 version, ours, and their shared tests), used across the test levels so that results describe the same thing. See [decisions/0008-test-projects.md](decisions/0008-test-projects.md).
