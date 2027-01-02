@@ -14,7 +14,7 @@
 | Generated types | Phase 2 | Draft |
 | Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | **Accepted** |
 | Shared requests within a request (`Once`) | Phase 1 ([decision 0052](../decisions/0052-loaders-share-requests.md)) | **Accepted** |
-| Dependencies (`LoadWith`, provided at startup) | Phase 1 ([decision 0054](../decisions/0054-loader-dependencies.md)) | Draft |
+| Dependencies (`LoadWith`, provided at startup) | Phase 1 ([decision 0054](../decisions/0054-loader-dependencies.md)) | **Accepted** |
 | Caching and route rules | Phase 3 | Draft |
 | Parameter lists (static generation) | Phase 3 | Draft |
 
