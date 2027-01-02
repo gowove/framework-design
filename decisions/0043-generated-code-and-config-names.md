@@ -1,6 +1,6 @@
 # 0043: Where generated code goes, the config file's name, and the shape of loader errors
 
-**Status:** accepted
+**Status:** accepted, amended by [0057](0057-config-package.md) (the config lives in `config/config.go`)
 **Date:** 2026-12-13
 **Answers:** [RFC 0006](../rfcs/0006-phase-0-gaps.md), point 4
 **Related:** decisions [0003](0003-codegen-over-reflection.md), [0010](0010-page-data-model.md) and [0023](0023-config.md); [third fresh-eyes review](../reviews/0003-fresh-eyes-review.md), finding 3.5
