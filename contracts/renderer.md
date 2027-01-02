@@ -1,10 +1,10 @@
 # Contract: renderer
 
-**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)).
+**Status:** accepted part by part, once each part is built and passes its conformance tests ([decision 0032](../decisions/0032-contract-parts.md)). Stable with v1 ([decision 0030](../decisions/0030-contract-lifecycle.md)). The phase 1 part is built in [`gowove/wove`](https://github.com/gowove/wove), and the Go templates adapter (`adapter/tmpl`) passes the conformance suite in `contract/conformance`.
 
 | Part | Built in | Status |
 |---|---|---|
-| Rendering pages and errors, describing itself, mounting assets | Phase 1 (Go templates adapter) | Draft |
+| Rendering pages and errors, describing itself, mounting assets | Phase 1 (Go templates adapter) | **Accepted** |
 | Running its own process (Node) | Phase 2 (Vue adapter) | Draft |
 | Deferred loaders, partial reruns, writing redirects, action results | Phase 2 | Draft |
 | Static generation | Phase 3 | Draft |

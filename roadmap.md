@@ -31,15 +31,15 @@ Starts when phase 0 is done. The name and the organization had to exist first, b
 There's no code generator or CLI yet, so the reference app's pages are **registered by hand** in a small `main.go` and run with `go run`. The Go templates are **read from disk** at runtime, which accepts names like `[code].html` ([decision 0034](decisions/0034-feature-schedule.md)).
 
 **Done when:**
-- The reference app's first pages (home, all countries, one country, 404) run on the engine with the Go templates adapter, registered by hand, and pass the shared end-to-end tests tagged for phase 1
-- API routes and middleware are covered by the engine's integration tests
-- The Go templates adapter passes the conformance suite
-- The parts of the page and renderer contracts built in phase 1 are marked **accepted**, after passing their conformance suites ([decision 0032](decisions/0032-contract-parts.md))
-- Contract and engine have at least 90% unit test coverage, and the race detector is clean
-- The dependency lint check runs in CI and fails on a forbidden import
-- In-memory storage is covered by the engine's integration tests
-- Route matching meets its performance budget
-- Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile
+- The reference app's first pages (home, all countries, one country, 404) run on the engine with the Go templates adapter, registered by hand, and pass the shared end-to-end tests tagged for phase 1 ✅
+- API routes and middleware are covered by the engine's integration tests ✅
+- The Go templates adapter passes the conformance suite ✅
+- The parts of the page and renderer contracts built in phase 1 are marked **accepted**, after passing their conformance suites ([decision 0032](decisions/0032-contract-parts.md)) ✅
+- Contract and engine have at least 90% unit test coverage, and the race detector is clean ✅
+- The dependency lint check runs in CI and fails on a forbidden import ✅
+- In-memory storage is covered by the engine's integration tests ✅
+- Route matching meets its performance budget ✅
+- Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile ✅
 - The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/gowove/framework-design/issues/15)
 - Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/gowove/framework-design/issues/2)
 
