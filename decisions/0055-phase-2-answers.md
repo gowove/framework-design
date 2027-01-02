@@ -11,7 +11,7 @@ Five questions were postponed to phase 2, where the code that depends on them is
 ## Decision
 1. **Code-generation speed (#10):** two budgets, measured on the generated benchmark project. Adding, removing or renaming a view file updates the routes **within 200 ms for 100 pages**. Changes that need type information (loader types, TypeScript) finish **within 2 s**, in the background, while `dev` keeps serving.
 2. **Go and Vite (#11):** **one command, one port.** `wove dev` starts the Go server and Vite in the background, and forwards Vite's requests (the client, modules, hot updates) to it.
-3. **Test helpers (#12):** a **`wovetest` package** with five helpers: build the app in memory, request a page and read its props and title, run one loader with fake input and dependencies, check shared values, and make a partial rerun.
+3. **Test helpers (#12):** a **`wovetest` package** with the helpers [testing.md](../testing.md) lists, plus partial reruns: build the app in memory and request a page, reading its view, title, props and shared values; run one loader with fake input and dependencies; call an API route without a server; and make a partial rerun. The fourth helper in testing.md, an end-to-end run with one command, comes with the CLI.
 4. **Environment variable prefix (decision 0023):** **`WOVE_`**, as in `WOVE_API_SECRET` for the field `APISecret`.
 5. **Partial reruns (decision 0014):** a `GET` to the page's own URL with the header **`X-Wove-Loaders: countries,neighbours`** reruns only those loaders and answers with their results as JSON. Route middleware runs as for the page.
 
