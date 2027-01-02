@@ -14,6 +14,7 @@
 | Generated types | Phase 2 | Draft |
 | Shared values | Phase 1 ([decision 0034](../decisions/0034-feature-schedule.md)) | **Accepted** |
 | Shared requests within a request (`Once`) | Phase 1 ([decision 0052](../decisions/0052-loaders-share-requests.md)) | **Accepted** |
+| Dependencies (`LoadWith`, provided at startup) | Phase 1 ([decision 0054](../decisions/0054-loader-dependencies.md)) | Draft |
 | Caching and route rules | Phase 3 | Draft |
 | Parameter lists (static generation) | Phase 3 | Draft |
 
@@ -60,6 +61,11 @@ Exactly one of:
 - Must respect cancellation through `context.Context`. The engine cancels a loader once its result can no longer change which stop wins (see below).
 - Must not write to the response directly. The adapter writes pages and error pages; the engine writes everything else (see "Who writes the response").
 - Loader names must be unique within a page and its layout.
+
+### Dependencies
+- A loader that needs a dependency, such as an API client or a database pool, declares it in its signature: **`LoadWith[D, T]`**, whose function receives the request context, a value of type `D` and the input. `D` is usually the app's own struct of services.
+- The app **provides** each dependency type once at startup. Building fails with a clear error if a loader needs a type nobody provided, or if one type is provided twice.
+- Declarations stay plain values, and the code generator reads `D` like it reads `T`. `Load[T]` stays for loaders without dependencies. See [decision 0054](../decisions/0054-loader-dependencies.md).
 
 ### Sharing a request
 - Two loaders that need the same data, such as a country's details for both `country` and `neighbours`, share one call with **`Once(ctx, key, fn)`**: `fn` runs once per key per request, and every loader asking for that key waits for it and gets the same result, error or panic.
@@ -163,6 +169,7 @@ When the adapter is asked to **write a redirect** (only if it declares that feat
 The page contract has its own conformance suite, run against the engine and published with the contract, so another engine could run it too ([decision 0032](../decisions/0032-contract-parts.md)). Each part's tests are added in the phase that builds it. It checks at least:
 - loaders run in parallel, and stops follow the fixed ranking, including the layout level (decision 0021)
 - loaders sharing a key with `Once` call its function once per request, see the same error, and don't cancel it for each other
+- a loader declared with `LoadWith` receives the provided value, and building fails when its type isn't provided
 - a failed required loader gives an error page, and a panic gives a 500
 - layouts and their loaders run with the page
 - responses with loader errors aren't cached, and cached routes with route middleware or shared values are rejected
