@@ -43,3 +43,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0013](0013-performance-budgets.md) | Performance budgets, confirmed with measurements | accepted |
 | [0014](0014-loader-dependencies.md) | How loaders reach their dependencies | accepted |
 | [0015](0015-phase-2-questions.md) | Phase 2's open questions | accepted |
+| [0016](0016-api-route-declarations.md) | How API routes are declared | accepted |
