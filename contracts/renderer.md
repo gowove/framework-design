@@ -6,7 +6,7 @@
 |---|---|---|
 | Rendering pages and errors, describing itself, mounting assets | Phase 1 (Go templates adapter) | **Accepted** |
 | Running its own process (Node) | Phase 2 (Vue adapter) | Draft |
-| Deferred loaders, partial reruns, writing redirects, action results | Phase 2 | Draft. The engine's side of deferred loaders and partial reruns is built; the adapter learns which loaders were deferred from `RenderedPage.Deferred` |
+| Deferred loaders, partial reruns, writing redirects, action results | Phase 2 | Draft. The engine's side of deferred loaders and partial reruns is built; the adapter learns which loaders were deferred from `RenderedPage.Deferred`. Action results are built: the adapter writes `RenderedPage.Status` and gives the view `RenderedPage.Action`, and the Go templates adapter passes the suite's check |
 | Static generation | Phase 3 | Draft |
 | Per-route adapters | Phase 3 | Draft |
 | HTML streaming | Phase 4 | Draft |
