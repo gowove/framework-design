@@ -11,7 +11,7 @@ How Nuxt does it: `nuxt.config.ts` holds build settings, and `runtimeConfig` hol
 
 ## Decision
 - **The app defines its config as a Go struct** in one file at the project root, with **defaults in code**.
-- **Environment variables override fields by name**, with a prefix (for example `APP_API_SECRET` for the field `APISecret`; the actual prefix is chosen in phase 2, when config is built). Nested fields join their names with underscores.
+- **Environment variables override fields by name**, with a prefix (`WOVE_API_SECRET` for the field `APISecret`; the prefix is `WOVE_`, [decision 0055](0055-phase-2-answers.md)). Nested fields join their names with underscores.
 - **Startup validates the config** and fails with a clear message that names the field and the variable.
 - **Each module gets its own typed section**, overridden the same way (for example `APP_AUTH_...`). The module receives its section in setup, and the "Config loaded" hook runs after everything has been read and validated.
 - **Build settings live in the same struct** (for example the default adapter), and the code generator reads them by running them in its build program (decision 0031). Environment variables override them only at build time ([decision 0039](0039-build-settings-from-environment.md)).
