@@ -13,7 +13,7 @@ Each phase has a clear "done" definition. Don't start the next phase until the c
 
 ✅ Confirmed by the [third fresh-eyes review](reviews/0003-fresh-eyes-review.md).
 
-## Phase 1: Tests, contract and engine (now, from 2026-12-13)
+## Phase 1: Tests, contract and engine (done except testers, 2026-12-13 to 2027-01-02)
 Starts when phase 0 is done. The name and the organization had to exist first, because the repositories' names become import paths.
 
 1. **Test setup first:**
@@ -43,7 +43,10 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/gowove/framework-design/issues/15) ✅
 - Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/gowove/framework-design/issues/2)
 
-## Phase 2: Framework and Vue adapter
+## Phase 2: Framework and Vue adapter (now, from 2027-01-02)
+
+Started before phase 1's last check, the testers for phase 2's success tests ([#2](https://github.com/gowove/framework-design/issues/2)), by Sebastian Johansson's choice: the testers are only needed for the success tests at the end of phase 2.
+
 - Code generator, with golden-file tests: folders become routes, and props become TypeScript types
 - The generated benchmark project (1,000+ pages), for code-generator speed and route matching at scale
 - CLI: `dev` (with hot reload), `build` (one binary), and `prepare`, which regenerates code after a fresh clone ([decision 0043](decisions/0043-generated-code-and-config-names.md))

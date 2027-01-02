@@ -6,7 +6,7 @@ This repository holds writing only: philosophy, architecture, contracts, decisio
 
 > **Name:** the framework is called **Wove** (see [decisions/0005-naming.md](decisions/0005-naming.md)). It lives in the GitHub organization [`gowove`](https://github.com/gowove), and its Go module is `github.com/gowove/wove`. Only the framework has a name: these documents refer to the other parts by their role, *the engine*, *the contract* and *adapters*.
 
-**Status:** phase 0 (design) is done; phase 1 (tests, contract and engine) has started. See the [roadmap](roadmap.md).
+**Status:** phases 0 and 1 are done, except naming phase 2's testers; phase 2 (the code generator, CLI and Vue adapter) has started. See the [roadmap](roadmap.md).
 
 ## In one paragraph
 
