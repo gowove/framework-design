@@ -44,4 +44,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0014](0014-loader-dependencies.md) | How loaders reach their dependencies | accepted |
 | [0015](0015-phase-2-questions.md) | Phase 2's open questions | accepted |
 | [0016](0016-api-route-declarations.md) | How API routes are declared | accepted |
-| [0017](0017-vue-adapter.md) | How the Vue + Inertia adapter works | proposed |
+| [0017](0017-vue-adapter.md) | How the Vue + Inertia adapter works | accepted |
