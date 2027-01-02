@@ -47,9 +47,9 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 
 Started before phase 1's last check, the testers for phase 2's success tests ([#2](https://github.com/gowove/framework-design/issues/2)), by Sebastian Johansson's choice: the testers are only needed for the success tests at the end of phase 2.
 
-- Code generator, with golden-file tests: folders become routes, and props become TypeScript types. *Started:* pages, layouts and API routes ([decision 0056](decisions/0056-api-route-declarations.md)), with the TypeScript types of loaders and API routes, and `wove prepare`, used by `gowove/reference-wove`. Still to come: packing the templates into the generated code, shared values' types, and the typed fetch helper, which comes with the Vue adapter's browser code
+- Code generator, with golden-file tests: folders become routes, and props become TypeScript types. *Started:* pages, layouts and API routes ([decision 0056](decisions/0056-api-route-declarations.md)), with the TypeScript types of loaders and API routes, and `wove prepare`, used by `gowove/reference-wove`; the view files are packed into the generated code, so the app is one binary. Still to come: shared values' types, and the typed fetch helper, which comes with the Vue adapter's browser code
 - The generated benchmark project (1,000+ pages), for code-generator speed and route matching at scale
-- CLI: `dev` (with hot reload), `build` (one binary), and `prepare`, which regenerates code after a fresh clone ([decision 0043](decisions/0043-generated-code-and-config-names.md))
+- CLI: `dev` (with hot reload), `build` (one binary), and `prepare`, which regenerates code after a fresh clone ([decision 0043](decisions/0043-generated-code-and-config-names.md)). *Started:* `prepare`, and `dev` on one port, which regenerates, rebuilds and restarts the app on every change and reloads the browser; build errors show in the browser. Vite joins `dev` with the Vue adapter. Still to come: `build`
 - The Vue + Inertia adapter, including server-side rendering through Node. It must pass the conformance suite.
 - Head handling (layouts arrive in phase 1)
 - The `add` command ([decision 0034](decisions/0034-feature-schedule.md))
