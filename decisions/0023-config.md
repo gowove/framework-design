@@ -1,6 +1,6 @@
 # 0023: Config is a typed Go struct with environment overrides
 
-**Status:** accepted, amended by [0039](0039-build-settings-from-environment.md)
+**Status:** accepted, amended by [0039](0039-build-settings-from-environment.md) and [0057](0057-config-package.md) (the struct lives in a `config` package)
 **Date:** 2026-12-13
 **Related:** the [first fresh-eyes review](../reviews/0001-fresh-eyes-review.md) (finding 3.5)
 
