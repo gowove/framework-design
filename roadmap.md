@@ -40,7 +40,7 @@ There's no code generator or CLI yet, so the reference app's pages are **registe
 - In-memory storage is covered by the engine's integration tests ✅
 - Route matching meets its performance budget ✅
 - Load tests run side by side on free runners against the Nuxt 4 reference app and our first pages, and local results can be saved with a machine profile ✅
-- The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/gowove/framework-design/issues/15)
+- The first draft of the performance budgets, including the load-test ratios against Nuxt ([decision 0036](decisions/0036-load-test-budgets.md)), has been confirmed or adjusted with real measurements, which answers [#15](https://github.com/gowove/framework-design/issues/15) ✅
 - Testers for phase 2's success tests are identified (at least one Nuxt developer and one Go developer without Nuxt experience), which answers [#2](https://github.com/gowove/framework-design/issues/2)
 
 ## Phase 2: Framework and Vue adapter

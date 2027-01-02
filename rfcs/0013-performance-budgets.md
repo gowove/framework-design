@@ -1,6 +1,6 @@
 # RFC 0013: Performance budgets, confirmed with measurements
 
-**Status:** proposed
+**Status:** accepted. Recorded in [decision 0053](../decisions/0053-performance-budgets.md).
 **Answers:** issue [#15](https://github.com/gowove/framework-design/issues/15)
 **Related:** decisions [0016](../decisions/0016-performance-machines.md), [0019](../decisions/0019-local-results.md) and [0036](../decisions/0036-load-test-budgets.md); [testing.md](../testing.md#performance-budgets-first-draft)
 
@@ -64,3 +64,6 @@ See the tables above.
 
 ## Open questions
 None.
+
+## Outcome
+Accepted as recommended on all three points.

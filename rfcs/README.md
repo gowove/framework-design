@@ -40,4 +40,4 @@ RFC numbers and decision numbers are separate sequences.
 | [0010](0010-run-suite-action.md) | A composite action, not a reusable workflow, runs the shared suite | accepted |
 | [0011](0011-shared-stylesheet.md) | One shared stylesheet for both reference apps | accepted |
 | [0012](0012-loaders-sharing-requests.md) | Loaders that need the same data | accepted |
-| [0013](0013-performance-budgets.md) | Performance budgets, confirmed with measurements | proposed |
+| [0013](0013-performance-budgets.md) | Performance budgets, confirmed with measurements | accepted |
