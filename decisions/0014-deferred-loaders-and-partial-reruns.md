@@ -45,7 +45,7 @@ Real streaming sends the status code and headers before every loader has finishe
 ## Consequences
 - The page contract gains a **deferred** marker on loaders.
 - The renderer contract gains **declared features**: deferred loaders, partial reruns and streaming.
-- The engine needs an endpoint (or request header) for partial reruns, which must be protected like any page request.
+- The engine needs an endpoint (or request header) for partial reruns, which must be protected like any page request. It's a request header on the page's own URL ([decision 0055](0055-phase-2-answers.md)).
 - The conformance suite, the engine's tests and the end-to-end tests must cover deferred loaders, partial reruns and the fallbacks.
 - The generated TypeScript for a deferred loader must make clear that its data can be missing at first.
 

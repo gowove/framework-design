@@ -76,7 +76,7 @@ Started before phase 1's last check, the testers for phase 2's success tests ([#
 - Startup time and code-generation time are within budget
 - A **first, preliminary comparison with Nuxt, with caching off**, has been measured and published. It's labelled preliminary, because the caching-on half needs route rules (phase 3).
 - The parts of the page and renderer contracts built in phase 2 are marked **accepted**
-- The postponed questions [#10](https://github.com/gowove/framework-design/issues/10) (code-generation speed), [#11](https://github.com/gowove/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/gowove/framework-design/issues/12) (test helpers) are answered
+- The postponed questions [#10](https://github.com/gowove/framework-design/issues/10) (code-generation speed), [#11](https://github.com/gowove/framework-design/issues/11) (running Go and Vite together) and [#12](https://github.com/gowove/framework-design/issues/12) (test helpers) are answered ✅ [decision 0055](decisions/0055-phase-2-answers.md)
 
 ## Phase 3: Production features
 - Route rules: cached (stale-while-revalidate), static (prerendered during `build`), client-only, and per-route adapter overrides, each with end-to-end tests; unsupported rules are build errors ([decision 0037](decisions/0037-route-rules-in-practice.md))

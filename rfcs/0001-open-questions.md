@@ -22,9 +22,9 @@ A running list of the project's open questions. Most are answered in phase 0; po
 - Can static generation work with every adapter? ([#9](https://github.com/gowove/framework-design/issues/9)) **Answered:** adapters declare support; pages are found by following links plus explicit lists. See [decision 0015](../decisions/0015-static-generation.md).
 
 ## Developer experience
-- How fast must code generation be for `dev` to feel instant? ([#10](https://github.com/gowove/framework-design/issues/10)) **Postponed to phase 2**, when the code generator and `dev` are built. *Leaning:* keep the 200 ms budget for 100 pages, and regenerate only when files are added, removed or renamed, as Nuxt does.
-- How are the Go dev server and Vite run together? ([#11](https://github.com/gowove/framework-design/issues/11)) **Postponed to phase 2**, when `dev` and the Vue adapter are built. *Leaning:* one command and one port, like Nuxt: `dev` starts Vite in the background and forwards asset requests to it.
-- Which test helpers ship with the framework? ([#12](https://github.com/gowove/framework-design/issues/12)) **Postponed to phase 2**, when the test helpers are built. *Leaning:* the four helpers in [testing.md](../testing.md), plus one for partial reruns and deferred loaders.
+- How fast must code generation be for `dev` to feel instant? ([#10](https://github.com/gowove/framework-design/issues/10)) **Answered in phase 2:** two budgets, 200 ms for 100 pages when view files change, 2 s for type information and TypeScript. See [decision 0055](../decisions/0055-phase-2-answers.md).
+- How are the Go dev server and Vite run together? ([#11](https://github.com/gowove/framework-design/issues/11)) **Answered in phase 2:** one command and one port. See [decision 0055](../decisions/0055-phase-2-answers.md).
+- Which test helpers ship with the framework? ([#12](https://github.com/gowove/framework-design/issues/12)) **Answered in phase 2:** a `wovetest` package with five helpers. See [decision 0055](../decisions/0055-phase-2-answers.md).
 
 ## Testing
 - Which load-testing tool should we use (for example k6 or vegeta)? ([#13](https://github.com/gowove/framework-design/issues/13)) **Answered:** k6, with Go benchmarks for micro-level tests. See [decision 0013](../decisions/0013-load-testing-tool.md).

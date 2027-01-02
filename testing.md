@@ -85,7 +85,7 @@ Confirmed with measurements in phase 1 ([decision 0053](decisions/0053-performan
 | Matching a static route | Under 1 µs, with no memory allocations |
 | Startup time of the built binary | Under 100 ms |
 | Binary size (reference app) | Under 20 MB, not counting the Node process for server-side rendering |
-| Rerunning the code generator for 100 pages | Under 200 ms (to be confirmed in phase 2, [#10](https://github.com/gowove/framework-design/issues/10)) |
+| Rerunning the code generator for 100 pages | Routes under 200 ms when view files change; type information and TypeScript under 2 s ([decision 0055](decisions/0055-phase-2-answers.md)) |
 | Throughput (load test, reference app) | At least 0.95× the Nuxt 4 version's, side by side on the same runner, as the median of 5 alternating rounds; enforced nightly ([decisions 0036](decisions/0036-load-test-budgets.md) and [0053](decisions/0053-performance-budgets.md)) |
 | p95 latency (load test, reference app) | At most 1.05× the Nuxt 4 version's, measured the same way |
 | Memory per instance (load test, reference app) | At most 0.9× the Nuxt 4 version's, measured the same way |
@@ -124,7 +124,7 @@ Apps built with the framework should be easy to test too. The framework ships he
 - call an API route without starting a server
 - run an end-to-end test against the app with one command
 
-Which helpers ship is decided in phase 2 ([#12](https://github.com/gowove/framework-design/issues/12)). The current leaning is these four, plus one for partial reruns and deferred loaders.
+These four ship in a `wovetest` package, plus one for partial reruns ([decision 0055](decisions/0055-phase-2-answers.md)).
 
 ## The definition of done
 A feature is done when:

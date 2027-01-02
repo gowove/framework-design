@@ -1,6 +1,6 @@
 # RFC 0015: Phase 2's open questions
 
-**Status:** proposed
+**Status:** accepted. Recorded in [decision 0055](../decisions/0055-phase-2-answers.md).
 **Answers:** issues [#10](https://github.com/gowove/framework-design/issues/10), [#11](https://github.com/gowove/framework-design/issues/11) and [#12](https://github.com/gowove/framework-design/issues/12)
 **Related:** decisions [0014](../decisions/0014-deferred-loaders-and-partial-reruns.md), [0023](../decisions/0023-config.md), [0031](../decisions/0031-code-generator-reads-go.md) and [0043](../decisions/0043-generated-code-and-config-names.md)
 
@@ -69,3 +69,6 @@ See the tables above.
 
 ## Open questions
 None.
+
+## Outcome
+Accepted as recommended: option A for all five questions.
